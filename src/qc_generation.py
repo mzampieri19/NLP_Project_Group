@@ -17,8 +17,8 @@ REVIEW flags (pair kept; listed for Nikhil's audit and Michael's spot checks):
   identical_conditions     Neutral and Empathy text are identical
   neutral_equals_original / empathy_equals_original
   length_ratio_<cond>      rewrite < 0.5x or > 2x the original word count (and >= 6 words diff)
-  meta_text_<cond>         looks like commentary ("Here is", "Rewritten", "Neutral:", JSON or
-                           markdown fences) instead of a reply
+  meta_text_<cond>         looks like commentary ("Here is", "Rewritten", "Neutral:", JSON, braces
+                           or markdown fences) instead of a reply
   encoding_<cond>          mojibake or replacement characters
   role_label_<cond>        starts with "Supporter:" / "User:" / "Assistant:"
 
@@ -39,7 +39,7 @@ REQUIRED = ("example_id", "condition", "teacher_id", "status", "rewritten_respon
 TARGET = {"ESConv": "supporter", "EmpatheticDialogues": "listener"}
 PAIR_001 = "esc-tr-c0853-b003"
 META = re.compile(r"^(here('s| is)|rewritten|sure[,!]|neutral( response)?:|empath(y|ic)( "
-                  r"response)?:)|```|^\s*\{", re.I)
+                  r"response)?:)|```|^\s*\{|[{}]", re.I)
 MOJIBAKE = re.compile(r"â€|Ã.|Â|�")
 ROLE = re.compile(r"^\s*(supporter|user|assistant|listener|seeker)\s*:", re.I)
 
