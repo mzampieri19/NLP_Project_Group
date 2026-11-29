@@ -2,7 +2,7 @@
   "release_commit": "e9e373e314225f7c773006f861f6b8a6230b87f2",
   "manifest_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
   "formal_inference_status": "awaiting_frozen_evaluation_inputs_and_settings",
-  "modal_apps_stopped": true,
+  "modal_apps_stopped": false,
   "seed42_matched_groups": {
     "qwen": {
       "model": "qwen",
@@ -4342,7 +4342,7 @@
       "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
       "condition": "neutral",
       "seed": 42,
-      "status": "pending",
+      "status": "running",
       "volume_path": "runs/mistral/neutral/seed-42"
     },
     {
@@ -4526,28 +4526,28 @@
       "volume_path": "runs/mistral/original/seed-44"
     }
   ],
-  "all_round_containers_released": true,
+  "all_round_containers_released": false,
   "billing": {
-    "observed_at": "2026-11-29T13:51:32.688692-05:00",
+    "observed_at": "2026-11-29T13:54:02.187296-05:00",
     "billing_cycle": "2026-11",
     "amounts_usd": {
-      "metered_cost": "21.86452707",
+      "metered_cost": "21.58452707",
       "billed_cost": "0E-8",
       "adjustments": {
         "network_egress_allowance": "-0.05452707",
-        "credits": "-21.81000000",
-        "reservation_adjustment": "-0E-8",
         "plan_cost": "0E-8",
-        "free_storage": "-0E-8"
+        "free_storage": "-0E-8",
+        "credits": "-21.53000000",
+        "reservation_adjustment": "-0E-8"
       },
       "metered_cost_breakdown": {
-        "volumes": "0E-8",
+        "network_egress": "0.05452707",
         "llm_tokens": "0E-8",
-        "ephemeral_apps": "21.81388364",
-        "network_egress": "0.05452707"
+        "volumes": "0E-8",
+        "ephemeral_apps": "21.53212690"
       }
     },
-    "estimated_unused_monthly_credits_usd": "8.19000000",
+    "estimated_unused_monthly_credits_usd": "8.47000000",
     "usage_limit_verified_before_launch_usd": 30,
     "effective_spend_limit_verified_before_launch_usd": 0,
     "compute_budget_for_round_usd": 19.4,
