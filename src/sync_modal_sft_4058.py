@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 import time
@@ -15,6 +16,7 @@ from formal_sft_4058 import (
     ROWS,
     STEPS_PER_EPOCH,
     digest,
+    file_digest,
     read_json,
     verify_final_adapter,
 )
@@ -66,28 +68,57 @@ def verify_backups(destination, prefix, seed, conditions):
     summaries = {}
     checkpoint_interval = STEPS_PER_EPOCH // 2
     checkpoint_steps = range(checkpoint_interval, STEPS_PER_EPOCH * EPOCHS + 1, checkpoint_interval)
-    checkpoint_files = ("adapter_model.safetensors", "adapter_config.json", "trainer_state.json")
+    checkpoint_files = ("adapter_model.safetensors", "adapter_config.json", "trainer_state.json", "sample_order.json")
+    repo = Path(__file__).resolve().parents[1]
+    _, model, *_ = prefix.strip("/").split("/")
+    sampler = read_json(repo / "config/formal_sft_4058/cpu_sampler_validation.json")
+    expected_order = sampler["models"][model][str(seed)]["sample_order_sha256_by_epoch"]
+    checkpoint_hashes = {}
     for condition in conditions:
-        run = destination / prefix.strip("/") / condition / f"seed-{seed}"
+        run = destination / "runs" / model / condition / f"seed-{seed}"
         summary = verify_final_adapter(run)
         order = read_json(run / "sample_order.json")
         if len(order) != ROWS * EPOCHS:
             raise RuntimeError(f"Incorrect sample order size: {run}")
         order_hashes = [digest("\n".join(order[i:i + ROWS]).encode()) for i in range(0, len(order), ROWS)]
-        if order_hashes != summary["sample_order_sha256_by_epoch"]:
+        if order_hashes != summary["sample_order_sha256_by_epoch"] or order_hashes != expected_order:
             raise RuntimeError(f"Sample order failed integrity checks: {run}")
+        losses = [entry["loss"] for entry in summary["loss_curve"] if "loss" in entry]
+        if not losses or not all(
+            math.isfinite(loss) for loss in [*losses, summary["metrics"]["train_loss"]]
+        ):
+            raise RuntimeError(f"Loss failed integrity checks: {run}")
+        config = read_json(run / "run_config.json")
+        if (
+            config["code_sha256"] != sampler["training_script_sha256"]
+            or config["release_sha256"] != file_digest(repo / "formal/release/v0.1/train_4058/MANIFEST.json")
+        ):
+            raise RuntimeError(f"Source and release hashes failed integrity checks: {run}")
+        checkpoint_hashes[condition] = {}
         for step in checkpoint_steps:
             checkpoint = run / f"checkpoint-{step}"
-            if read_json(checkpoint / "complete.json")["step"] != step or not all(
+            marker = read_json(checkpoint / "complete.json")
+            if marker["step"] != step or not all(
                 (checkpoint / name).stat().st_size > 0 for name in checkpoint_files
             ):
                 raise RuntimeError(f"Checkpoint backup is incomplete: {checkpoint}")
+            checkpoint_order = read_json(checkpoint / "sample_order.json")
+            if (
+                read_json(checkpoint / "trainer_state.json")["global_step"] != step
+                or marker["samples_seen"] != len(checkpoint_order)
+                or checkpoint_order != order[: len(checkpoint_order)]
+            ):
+                raise RuntimeError(f"Checkpoint sampling or trainer progress differs: {checkpoint}")
+            checkpoint_hashes[condition][step] = {
+                **marker,
+                "adapter_sha256": file_digest(checkpoint / "adapter_model.safetensors"),
+            }
         summaries[condition] = summary
     if len({tuple(summary["sample_order_sha256_by_epoch"]) for summary in summaries.values()}) != 1:
         raise RuntimeError("The backed up runs have different sample orders")
     keys = ("epoch", "global_steps", "samples_seen", "adapter_sha256", "sample_order_sha256_by_epoch")
     return {
-        condition: {key: summary[key] for key in keys}
+        condition: {**{key: summary[key] for key in keys}, "checkpoints": checkpoint_hashes[condition]}
         for condition, summary in summaries.items()
     }
 
@@ -99,7 +130,9 @@ def main():
     parser.add_argument("--prefix", default="/runs/qwen")
     parser.add_argument("--interval", default=60, type=int)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--verify-conditions", nargs="+", choices=("original", "neutral", "empathy"))
+    verification = parser.add_mutually_exclusive_group()
+    verification.add_argument("--verify-conditions", nargs="+", choices=("original", "neutral", "empathy"))
+    verification.add_argument("--verify-completed", action="store_true")
     args = parser.parse_args()
     if args.interval < 15:
         parser.error("Use a sync interval of at least 15 seconds")
@@ -129,10 +162,16 @@ def main():
         else:
             if app["state"] == "stopped":
                 print(f"Finished syncing stopped app {args.app}", flush=True)
-                if args.verify_conditions:
+                conditions = args.verify_conditions
+                if args.verify_completed:
+                    model = args.prefix.strip("/").split("/")[1]
+                    root = args.destination / "runs" / model
+                    conditions = [condition for condition in ("original", "neutral", "empathy")
+                                  if (root / condition / f"seed-{args.seed}" / "run_summary.json").is_file()]
+                if conditions:
                     try:
                         runs = verify_backups(
-                            args.destination, args.prefix, args.seed, args.verify_conditions
+                            args.destination, args.prefix, args.seed, conditions
                         )
                         result = {"verified": True, "runs": runs}
                     except (OSError, ValueError, KeyError, RuntimeError) as exc:

@@ -493,7 +493,11 @@ def seed42_llama_followup(previous_call: str, round_cap: float, git_commit: str)
                 raise RuntimeError(f"Invalid worker time in {path}")
             reserved += (seconds + BOOT_ALLOWANCE + 60) * GPU_RUN_SECOND
             for step in range(127, sft.EPOCHS * sft.STEPS_PER_EPOCH + 1, 127):
-                if not sft.checkpoint_complete(path / f"checkpoint-{step}"):
+                checkpoint = path / f"checkpoint-{step}"
+                if sft.read_json(checkpoint / "complete.json")["step"] != step or not all(
+                    (checkpoint / name).stat().st_size > 0
+                    for name in sft.CHECKPOINT_FILES if name != "optimizer.pt"
+                ):
                     raise RuntimeError(f"Checkpoint {step} is incomplete in {path}")
 
         remaining = round_cap - reserved
