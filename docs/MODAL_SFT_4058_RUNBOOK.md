@@ -17,6 +17,8 @@ modal app list
 
 每批启动前，在 [Modal 账单页](https://modal.com/settings/ronghuang14/usage)核对本期剩余 credits、已使用金额和总用量上限。2026-11-29 查到 Nov 1–30 账期剩余 $30、已用 $0、Usage limit $30。以实际启动时的余额为准。`--credits` 填当时可用的免费余额。调度器留出至少 10%，并用 GPU、CPU、内存和最大任务时长计算整批预留额度。镜像构建、下载和持久存储也可能消耗额度。应用内估算需要和 Modal 实际账单核对。[Modal 价格](https://modal.com/pricing) · [Modal 预算说明](https://modal.com/docs/guide/budgets)
 
+`seed42_second_round` 先完成 Qwen Original，可以同时启动 Llama Reduced。GPU 容器在加载权重前检查实际的 A100 型号。Modal 有时会分配到 80GB A100，此时该任务会提前退出并保留日志。把本批日志里的 `controller_call` 传给 `seed42_llama_followup`，后续 CPU 控制器会等待第一批成功，再核验已保存的结果。`--round-cap` 是两批合计可用的预算，填入扣除账单延迟和安全余量后的金额。控制器根据第一批记录的用时与两批资源预留，决定是否启动 Llama Enhanced 和 Original。第二批只在完整训练的预留费用足够时开始，最多同时运行两个任务。
+
 当前挂牌价为 A100 40GB $0.000583/秒、CPU $0.0000131/物理核/秒、内存 $0.00000222/GiB/秒。官网列出 Volume 每月 1 TiB 免费，超额 $0.09/GiB/月。Starter 每月含 1 TiB 网络出站流量，超额 $0.04/GiB。[Modal 价格](https://modal.com/pricing)
 
 ## 无卡准备和独立校验

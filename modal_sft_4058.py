@@ -29,6 +29,7 @@ PREP_SECOND = CPU_CORE_SECOND + 4 * GI_B_SECOND
 BOOT_ALLOWANCE = 120
 SAVE_ALLOWANCE = 360
 BATCH_TIMEOUT = 2 * (TRAIN_TIMEOUT + BOOT_ALLOWANCE) + 600
+FOLLOWUP_TIMEOUT = BATCH_TIMEOUT + TRAIN_TIMEOUT + 900
 OVERNIGHT_TIMEOUT = (
     BATCH_TIMEOUT + 6 * (CPU_PREP_TIMEOUT + BOOT_ALLOWANCE) + 3 * (SMOKE_TIMEOUT + BOOT_ALLOWANCE)
 )
@@ -227,6 +228,12 @@ def smoke(model: str, credits: float, micro_batch: int = 1, git_commit: str = ""
 @app.function(**gpu_worker, timeout=TRAIN_TIMEOUT)
 def _train_worker(job: dict):
     started = time.monotonic()
+    if expected_gpu := job.get("expected_gpu"):
+        import torch
+
+        actual_gpu = torch.cuda.get_device_name(0)
+        if actual_gpu != expected_gpu:
+            raise RuntimeError(f"Expected {expected_gpu}, got {actual_gpu}")
     sft = pipeline()
     result = sft.gpu_run(
         RELEASE,
@@ -294,6 +301,28 @@ def run_batch(
     owner,
     conditions=("neutral", "empathy", "original"),
 ):
+    jobs = build_jobs(model, seed, micro_batch, git_commit, conditions)
+    run_jobs(jobs, spendable, owner)
+    sft = pipeline()
+    outputs.reload()
+    if set(conditions) == set(sft.CONDITIONS):
+        print(json.dumps(sft.verify_matched_group(OUTPUT, model, seed), indent=2))
+        return
+    summaries = [
+        sft.verify_final_adapter(OUTPUT / "runs" / model / c / f"seed-{seed}") for c in conditions
+    ]
+    orders = {tuple(summary["sample_order_sha256_by_epoch"]) for summary in summaries}
+    if len(orders) != 1:
+        raise RuntimeError("Selected conditions sampled data in a different order")
+    print(json.dumps({
+        "model": model,
+        "seed": seed,
+        "conditions": conditions,
+        "sample_order_sha256_by_epoch": list(orders.pop()),
+    }, indent=2))
+
+
+def build_jobs(model, seed, micro_batch, git_commit, conditions):
     sft = pipeline()
     if model not in sft.MODELS or seed not in sft.SEEDS:
         raise ValueError("Unknown model or seed")
@@ -343,32 +372,43 @@ def run_batch(
                 "git_commit": git_commit,
             }
         )
-    # Cap billed GPU time at the measured projection plus headroom and checkpoint time.
-    cap = batch_cap(len(jobs), limit)
+    return jobs
+
+
+def job_waves(jobs):
+    waves = [jobs[index : index + 2] for index in range(0, len(jobs), 2)]
+    duration = sum(max(job["limit_seconds"] for job in wave) + BOOT_ALLOWANCE for wave in waves) + 600
+    cap = sum((job["limit_seconds"] + BOOT_ALLOWANCE) * GPU_RUN_SECOND for job in jobs)
+    cap += duration * CONTROLLER_SECOND
+    return waves, duration, cap
+
+
+def run_jobs(jobs, spendable, owner):
+    # Include setup, shutdown and a controller allowance in the batch cap.
+    waves, duration, cap = job_waves(jobs)
     if cap > spendable:
         raise RuntimeError(
             f"The selected conditions require ${cap:.2f} reserved; ${spendable:.2f} is available"
         )
-    if math.ceil(len(jobs) / 2) * (limit + BOOT_ALLOWANCE) + 600 > BATCH_TIMEOUT:
+    if duration > BATCH_TIMEOUT:
         raise RuntimeError("Estimated duration exceeds the controller timeout")
     print(
         json.dumps(
             {
                 "jobs": jobs,
-                "estimated_soft_seconds_per_run": limit,
                 "reserved_upper_estimate_usd": cap,
                 "controller_call": owner,
             },
             indent=2,
         )
     )
-    bounded_worker = _train_worker.with_options(timeout=limit)
-    for index in range(0, len(jobs), 2):
+    for wave in waves:
         pending = []
         failed = []
         try:
-            for job in jobs[index : index + 2]:
-                pending.append((job, bounded_worker.spawn(job)))
+            for job in wave:
+                worker = _train_worker.with_options(timeout=job["limit_seconds"])
+                pending.append((job, worker.spawn(job)))
         except Exception as exc:
             failed.append(str(exc))
         for job, call in pending:
@@ -381,27 +421,115 @@ def run_batch(
                 failed.append(f"{job['condition']}: {exc}")
         if failed:
             raise RuntimeError(f"Batch stopped after current jobs settled: {failed}")
-    outputs.reload()
-    if set(conditions) == set(sft.CONDITIONS):
-        print(json.dumps(sft.verify_matched_group(OUTPUT, model, seed), indent=2))
-        return
-    summaries = [
-        sft.verify_final_adapter(OUTPUT / "runs" / model / c / f"seed-{seed}") for c in conditions
-    ]
-    orders = {tuple(summary["sample_order_sha256_by_epoch"]) for summary in summaries}
-    if len(orders) != 1:
-        raise RuntimeError("Reduced and Enhanced sampled data in a different order")
-    print(
-        json.dumps(
-            {
-                "model": model,
-                "seed": seed,
-                "conditions": conditions,
-                "sample_order_sha256_by_epoch": list(orders.pop()),
-            },
-            indent=2,
+
+
+@app.function(**controller, timeout=BATCH_TIMEOUT)
+def seed42_second_round(credits: float, git_commit: str, with_llama: bool = True):
+    """Finish Qwen Original with the optional parallel Llama Reduced run."""
+    owner = acquire_controller_lock()
+    try:
+        sft = pipeline()
+        qwen = OUTPUT / "runs" / "qwen"
+        configs = []
+        for condition in ("neutral", "empathy"):
+            run = qwen / condition / "seed-42"
+            sft.verify_final_adapter(run)
+            configs.append(sft.read_json(run / "run_config.json"))
+        keys = (
+            "gpu", "python", "software", "cuda", "revision", "arguments", "lora",
+            "code_sha256", "release_sha256",
         )
-    )
+        if any(configs[0][key] != configs[1][key] for key in keys):
+            raise RuntimeError("Prior Qwen runs do not have matching configurations")
+        jobs = build_jobs("qwen", 42, FORMAL_MICRO_BATCH, git_commit, ("original",))
+        if with_llama:
+            interrupted = OUTPUT / "runs" / "llama" / "neutral" / "seed-42"
+            if interrupted.exists() and not (interrupted / "run_summary.json").exists():
+                report = sft.read_json(interrupted / "task_state.json")
+                if (
+                    report["status"] == "interrupted"
+                    and not report["checkpoint_available"]
+                    and not any(interrupted.glob("checkpoint-*"))
+                ):
+                    archive = OUTPUT / "archived-attempts" / "llama" / "neutral" / report["app_id"]
+                    archive.parent.mkdir(parents=True, exist_ok=True)
+                    if archive.exists():
+                        raise FileExistsError(archive)
+                    interrupted.rename(archive)
+                    outputs.commit()
+            jobs += build_jobs("llama", 42, FORMAL_MICRO_BATCH, git_commit, ("neutral",))
+        for job in jobs:
+            job["expected_gpu"] = configs[0]["gpu"]
+        run_jobs(jobs, check_budget(credits), owner)
+        outputs.reload()
+        print(json.dumps(sft.verify_matched_group(OUTPUT, "qwen", 42), indent=2))
+    finally:
+        locks.pop("gpu-controller", None)
+
+
+@app.function(**controller, timeout=FOLLOWUP_TIMEOUT)
+def seed42_llama_followup(previous_call: str, round_cap: float, git_commit: str):
+    """Wait for the detached Qwen/Llama batch and admit one finite Llama batch."""
+    if not math.isfinite(round_cap) or not 0 < round_cap <= 21:
+        raise ValueError("Pass the verified cap for this entire round (0 < USD <= 21)")
+    if locks.get("gpu-controller") != previous_call:
+        raise RuntimeError("The specified first batch is not the current GPU controller")
+    print(json.dumps({"status": "waiting_for_first_batch", "round_cap_usd": round_cap}))
+    modal.FunctionCall.from_id(previous_call).get(timeout=BATCH_TIMEOUT)
+
+    owner = acquire_controller_lock()
+    try:
+        sft = pipeline()
+        outputs.reload()
+        print(json.dumps(sft.verify_matched_group(OUTPUT, "qwen", 42), indent=2))
+        llama = OUTPUT / "runs" / "llama"
+        prior_runs = (OUTPUT / "runs" / "qwen" / "original" / "seed-42", llama / "neutral" / "seed-42")
+        # Reserve both controllers' full time and extra worker startup/finalization.
+        reserved = (BATCH_TIMEOUT + FOLLOWUP_TIMEOUT) * CONTROLLER_SECOND
+        for path in prior_runs:
+            summary = sft.verify_final_adapter(path)
+            seconds = summary["gpu_function_seconds"]
+            if not math.isfinite(seconds) or seconds <= 0:
+                raise RuntimeError(f"Invalid worker time in {path}")
+            reserved += (seconds + BOOT_ALLOWANCE + 60) * GPU_RUN_SECOND
+            for step in range(127, sft.EPOCHS * sft.STEPS_PER_EPOCH + 1, 127):
+                if not sft.checkpoint_complete(path / f"checkpoint-{step}"):
+                    raise RuntimeError(f"Checkpoint {step} is incomplete in {path}")
+
+        remaining = round_cap - reserved
+        if remaining <= 0:
+            print(json.dumps({"status": "budget_stop", "reserved_usd": reserved}))
+            return
+        interrupted = llama / "empathy" / "seed-42"
+        if interrupted.exists() and not (interrupted / "run_summary.json").exists():
+            state_file = interrupted / "task_state.json"
+            report = sft.read_json(state_file)
+            if (
+                report["status"] == "interrupted"
+                and report["checkpoint_available"] is False
+                and not any(interrupted.glob("checkpoint-*"))
+            ):
+                archive = OUTPUT / "archived-attempts" / "llama" / "empathy" / report["app_id"]
+                archive.parent.mkdir(parents=True, exist_ok=True)
+                if archive.exists():
+                    raise FileExistsError(archive)
+                interrupted.rename(archive)
+                outputs.commit()
+        jobs = build_jobs("llama", 42, FORMAL_MICRO_BATCH, git_commit, ("empathy", "original"))
+        expected_gpu = sft.read_json(llama / "neutral" / "seed-42" / "run_config.json")["gpu"]
+        for job in jobs:
+            job["expected_gpu"] = expected_gpu
+        while jobs and job_waves(jobs)[2] > remaining:
+            jobs.pop()
+        print(json.dumps({"remaining_batch_budget_usd": remaining, "admitted_jobs": len(jobs)}))
+        if not jobs:
+            return
+        run_jobs(jobs, remaining, owner)
+        outputs.reload()
+        if (llama / "original" / "seed-42" / "run_summary.json").is_file():
+            print(json.dumps(sft.verify_matched_group(OUTPUT, "llama", 42), indent=2))
+    finally:
+        locks.pop("gpu-controller", None)
 
 
 @app.function(**controller, timeout=OVERNIGHT_TIMEOUT)
