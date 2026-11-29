@@ -102,6 +102,24 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 任务接近按实测速率估算的时间上限时，会在下个 optimizer step 后保存断点并退出。重新运行上面的 `batch` 命令会自动跳过合法的完成结果，并恢复已写入的断点。手动取消前先通过 Volume 确认最近完整 checkpoint，再执行 `modal app stop APP_ID`。强制结束可能留下调度锁。先在 Modal 确认所有对应调用已结束，再清理 `nlp-4058-job-locks` 中 `gpu-controller` 项。
 
+### 正式结果与独立下载
+
+[运行报告](../config/formal_sft_4058/seed42_run_status.json)记录全部 27 项任务，包括已验证任务的 GPU 时间、训练步数、损失、峰值显存、六个 checkpoint 和最终 adapter 的 SHA-256。`neutral` 对应 Reduced；`empathy` 对应 Enhanced。`completed` 条目中的 `volume_path` 是 Modal 输出卷内的路径。损失和显存来自训练日志，单任务费用是按记录用时和资源单价计算的估算；账单是工作区层面的实际计量快照。
+
+需要在另一台机器补下载时，从报告选出对应的 `volume_path`，下载到一个未使用的目标目录。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
+
+```bash
+export SFT_ROOT=/mnt/persistent/nlp-4058
+run_path=runs/qwen/original/seed-42
+mkdir -p "$SFT_ROOT/$(dirname "$run_path")"
+test ! -e "$SFT_ROOT/$run_path" && modal volume get --env main \
+  nlp-4058-output "/$run_path" "$SFT_ROOT/$run_path"
+python -c 'import sys; from pathlib import Path; from src.formal_sft_4058 import verify_final_adapter; print(verify_final_adapter(Path(sys.argv[1]))["adapter_sha256"])' \
+  "$SFT_ROOT/$run_path"
+```
+
+把输出与报告中的 `integrity.adapter_sha256` 比较。每个 `checkpoint-<step>/adapter_model.safetensors` 也应与同一条记录的 `integrity.checkpoints` 匹配。对于中断的任务，保留其整个运行目录和最新完整 checkpoint。已完成任务使用各自的 `final_adapter`；最终权重、优化器文件和私有评测映射不提交 Git。
+
 ## 迁移到 Linux A100
 
 复制冻结数据、训练代码和 Linux 依赖锁文件到持久磁盘。先在 CPU 实例准备模型和 token 缓存。每张卡运行一个独立任务，设置 `CUDA_VISIBLE_DEVICES` 只暴露对应 GPU。正式配置使用三个模型均通过测试的同一个 micro batch。
@@ -156,6 +174,17 @@ bash src/run_seed42_sft_4058.sh "$SFT_ROOT"
 双卡跑完 seed 42 的 9 次训练可用 `bash src/run_seed42_sft_4058.sh "$SFT_ROOT"`。启动器从 Qwen 配对开始，第二轮并行跑 Qwen Original 和 Llama Reduced，完成各模型后核对三组采样顺序。Qwen 评测推理由独立流程交接。启动器已验证调用顺序，普通 Linux 双卡尚待实测。
 
 中断后用同一条 `train` 命令加 `--resume`。第三个条件成功后运行 `python src/formal_sft_4058.py verify-group --model qwen --seed 42 --root "$SFT_ROOT"`。用 `python src/report_sft_4058_runs.py --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
+
+如果使用此前已校验的 Modal 缓存、相同的锁定环境及现有 smoke 报告，复制相应目录并执行 `validate-cache` 后可以直接运行缺少的条件。无需重复下载、重做分词或重跑 smoke。例如，下列命令只用于此前从未启动的 Mistral Enhanced seed 42：
+
+```bash
+python src/formal_sft_4058.py validate-cache --root "$SFT_ROOT" --model mistral
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  python src/formal_sft_4058.py train --root "$SFT_ROOT" \
+  --model mistral --condition empathy --seed 42 --micro-batch 1
+```
+
+如果这个条件已有完整中断断点，使用相同命令并加 `--resume`；如果已有 `run_summary.json`，先校验最终权重并跳过这项训练。保持单任务单张 A100 40GB，先补齐同一模型的 seed 42 三组，再开始 43 和 44。其他平台的 CUDA 恢复仍须在目标机验证。
 
 ## 首批结果与验收记录
 
