@@ -106,21 +106,66 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 迁移已经开始的任务时，保留完整 `runs/<model>/<condition>/seed-<seed>` 目录及其 `run_config.json`。从 Modal 复制 `/prepared/<model>` 的原始 gzip 缓存文件和报告，以及 `/smoke/<model>/batch-1.json`。缓存的 gzip 字节哈希参与断点校验，即使用同样的数据和 tokenizer 重新压缩也可能得到不同哈希。2026-11-29 从 Modal 导出的三组缓存、权重哈希记录和 smoke 报告保存在本地 `runs/modal-4058-portable/`，包含 `sha256.json`。用原始仓库和固定 revision 在目标平台的 CPU 环境下载权重，并核对每个 shard 的 SHA-256。复制缓存和报告后执行 `validate-cache`，再确认配置里的 Python 版本（这批为 3.12.16）、PyTorch CUDA 构建（12.8）、GPU 名称（`NVIDIA A100-SXM4-40GB`）和库版本与现有 run 匹配。续训校验允许驱动版本不同。
 
+在目标机器的 CPU 阶段校验基座权重时，使用原任务 `run_config.json` 中记录的哈希。`validate-cache` 另外检查权重文件大小和分词缓存哈希。以下示例使用迁移包内 Qwen Reduced 的记录。
+
+```bash
+python - "$SFT_ROOT" <<'PY'
+from pathlib import Path
+import sys
+
+from src.formal_sft_4058 import file_digest, read_json, workspace_paths
+
+root = Path(sys.argv[1])
+config = read_json(root / "runs/qwen/neutral/seed-42/run_config.json")
+snapshot, _ = workspace_paths(root, "qwen")
+if snapshot.name != config["revision"]:
+    raise SystemExit(f"Unexpected model revision: {snapshot.name}")
+for name, expected in config["weights"].items():
+    shard = snapshot / name
+    if shard.stat().st_size != expected["size"] or file_digest(shard) != expected["sha256"]:
+        raise SystemExit(f"Weight verification failed: {name}")
+print("All model shards match the original run configuration.")
+PY
+python src/formal_sft_4058.py validate-cache --model qwen --root "$SFT_ROOT"
+```
+
+新 Linux 环境可以先无卡准备三个模型，再为正式启动器准备 smoke 报告。按组织要求登录 Hugging Face 后运行以下命令。
+
 ```bash
 python3.12 -m venv .venv-4058
 source .venv-4058/bin/activate
 python -m pip install -r requirements-sft-4058-linux.lock.txt
 export SFT_ROOT=/mnt/persistent/nlp-4058
-python src/formal_sft_4058.py prepare --model qwen --root "$SFT_ROOT"
-CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 python src/formal_sft_4058.py smoke \
-  --model qwen --root "$SFT_ROOT" --micro-batch 1
-CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 python src/formal_sft_4058.py train \
-  --model qwen --condition neutral --seed 42 --root "$SFT_ROOT" --micro-batch 1 &
-CUDA_VISIBLE_DEVICES=1 HF_HUB_OFFLINE=1 python src/formal_sft_4058.py train \
-  --model qwen --condition empathy --seed 42 --root "$SFT_ROOT" --micro-batch 1 &
-wait
+for model in qwen llama mistral; do
+  python src/formal_sft_4058.py prepare --model "$model" --root "$SFT_ROOT" || exit
+done
+```
+
+在已准备好持久盘的 A100 实例上验证三模型，再执行双卡启动器。
+
+```bash
+for model in qwen llama mistral; do
+  CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 python src/formal_sft_4058.py smoke \
+    --model "$model" --root "$SFT_ROOT" --micro-batch 1 || exit
+done
+bash src/run_seed42_sft_4058.sh "$SFT_ROOT"
 ```
 
 双卡跑完 seed 42 的 9 次训练可用 `bash src/run_seed42_sft_4058.sh "$SFT_ROOT"`。启动器从 Qwen 配对开始，第二轮并行跑 Qwen Original 和 Llama Reduced，完成各模型后核对三组采样顺序。Qwen 评测推理由独立流程交接。启动器已验证调用顺序，普通 Linux 双卡尚待实测。
 
 中断后用同一条 `train` 命令加 `--resume`。第三个条件成功后运行 `python src/formal_sft_4058.py verify-group --model qwen --seed 42 --root "$SFT_ROOT"`。用 `python src/report_sft_4058_runs.py --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
+
+## 首批结果与验收记录
+
+2026-11-29，Modal 上的 Qwen seed 42 Reduced 和 Enhanced 各完成 3 个 epoch、762 个优化器步和 12,174 次样本曝光。六个 checkpoint 和最终 Epoch 3 adapter 都已同步到本地。各 epoch 实际样本顺序与冻结数据的 CPU 采样验证一致。详细配置、loss、显存、adapter 哈希和实际训练步数见本地 `runs/modal-4058-qwen-seed42/formal-run-verification.json`。该批在开训时记录了训练方案的 Git 提交，实际执行代码由同目录 `launch_source/provenance.json` 的 SHA-256 标识。
+
+GitHub 上的 [冻结数据提交](https://github.com/mzampieri19/NLP_Project_Group/commit/e9e373e314225f7c773006f861f6b8a6230b87f2) 确定了三个条件的数据。下一次 [CI 修复](https://github.com/mzampieri19/NLP_Project_Group/commit/ed56b7ed045a0d569781afcd1265bc4ed7bb3592) 给 `MANIFEST.json` 补了末尾换行。三个训练文件自冻结提交起与远程 `main` 逐字节一致。两次训练的清单 SHA-256 都是 `a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50`，且实际使用的两个分词缓存都匹配各自的运行记录和冻结文件的 4,058 个样本 ID。
+
+| 条件 | 实测 GPU 小时 | 峰值 allocated / reserved（GiB） | 任务费用估算 |
+|---|---:|---:|---:|
+| Reduced | 1.625 | 20.645 / 31.734 | $3.67 |
+| Enhanced | 1.673 | 20.646 / 31.783 | $3.78 |
+
+费用按各任务的实际运行时间和资源单价估算。27 项任务的云端记录保存在本地同目录的 `cloud-task-report.json`，其中 2 项完成、23 项待运行，2 项早期 Llama 尝试中断且未产生可续训断点。Qwen Original 仍待运行。
+
+第 127 步的迁移包已从新目录解包并校验，随后在 macOS ARM CPU 上使用真实 checkpoint 恢复了 Qwen LoRA 参数对应的 optimizer、scheduler 和 CPU 随机状态，并用合成梯度将 optimizer 从第 127 步推进到第 128 步。证据在同目录的 `portable-cpu-restore-verification.json`。在另一台 Linux A100 上验证 CUDA 随机状态和实际训练续跑仍需可使用的目标主机。已完成的 Qwen 两组可直接使用最终 Epoch 3 adapter。
