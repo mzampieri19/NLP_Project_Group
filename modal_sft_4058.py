@@ -14,6 +14,8 @@ RELEASE = Path("/workspace/release")
 INPUT = Path("/sft-input")
 OUTPUT = Path("/sft-output")
 LLAMA_MIRROR = Path("/workspace/llama_modelscope_mirror.json")
+PYTHON_VERSION = "3.12.16"
+FORMAL_MICRO_BATCH = 1
 TRAIN_TIMEOUT = 10_800
 SMOKE_TIMEOUT = 900
 CPU_PREP_TIMEOUT = 1800
@@ -35,7 +37,7 @@ inputs = modal.Volume.from_name("nlp-4058-input", create_if_missing=True)
 outputs = modal.Volume.from_name("nlp-4058-output", create_if_missing=True)
 locks = modal.Dict.from_name("nlp-4058-job-locks", create_if_missing=True)
 image = (
-    modal.Image.debian_slim(python_version="3.12")
+    modal.Image.debian_slim(python_version=PYTHON_VERSION)
     .pip_install_from_requirements(ROOT / "requirements-sft-4058-linux.lock.txt")
     .add_local_file(ROOT / "src/formal_sft_4058.py", "/workspace/formal_sft_4058.py")
     .add_local_file(ROOT / "config/formal_sft_4058/llama_modelscope_mirror.json", str(LLAMA_MIRROR))
@@ -293,8 +295,10 @@ def run_batch(
     conditions=("neutral", "empathy", "original"),
 ):
     sft = pipeline()
-    if seed not in sft.SEEDS or micro_batch not in (1, 2, 4):
-        raise ValueError("Unknown seed or micro batch")
+    if model not in sft.MODELS or seed not in sft.SEEDS:
+        raise ValueError("Unknown model or seed")
+    if micro_batch != FORMAL_MICRO_BATCH:
+        raise ValueError(f"Formal training uses the validated micro batch {FORMAL_MICRO_BATCH}")
     prepared = check_preparation(sft, model)
     for family in sft.MODELS:
         report = sft.read_json(OUTPUT / "smoke" / family / f"batch-{micro_batch}.json")
@@ -404,8 +408,10 @@ def run_batch(
 def overnight(credits: float, model: str = "qwen", micro_batch: int = 1, git_commit: str = ""):
     """Prepare, smoke-test, and finish one matched seed-42 group after detaching."""
     sft = pipeline()
-    if model not in sft.MODELS or micro_batch not in (1, 2, 4):
-        raise ValueError("Unknown model or micro batch")
+    if model not in sft.MODELS:
+        raise ValueError("Unknown model")
+    if micro_batch != FORMAL_MICRO_BATCH:
+        raise ValueError(f"Formal training uses the validated micro batch {FORMAL_MICRO_BATCH}")
     spendable = check_budget(credits)
     owner = acquire_controller_lock()
     try:

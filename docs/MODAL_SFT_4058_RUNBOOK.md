@@ -33,7 +33,7 @@ SFT_USE_HF_SECRET=1 modal run modal_sft_4058.py::prepare --model llama
 modal run modal_sft_4058.py::validate --model llama
 ```
 
-`prepare` 验证冻结数据、下载固定 revision 的模型、核对权重 SHA-256、完成 12,174 条 token 与 loss mask 检查并提交输入卷。`validate` 用另一个 CPU 容器重读权重和 token 缓存，验证锁定的 Linux 依赖可以导入，并写入准备完成的记录。已经校验的模型可复用。GPU 容器启用离线模式。
+`prepare` 验证冻结数据、下载固定 revision 的模型、核对权重 SHA-256、完成 12,174 条 token 与 loss mask 检查并提交输入卷。`validate` 用另一个 CPU 容器重读权重和 token 缓存，验证锁定的 Linux 依赖可以导入，并写入准备完成的记录。已经校验的模型可复用。Modal 启动器固定 Python 3.12.16，GPU 容器启用离线模式。
 
 Llama 也可从 [ModelScope 镜像](https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-8B-Instruct)下载。冻结的镜像清单记录了每个文件的来源版本、SHA-256 和对应的 Hugging Face Git blob。下载后逐文件校验大小和 SHA-256。使用镜像时运行 `SFT_LLAMA_SOURCE=modelscope modal run modal_sft_4058.py::prepare --model llama`，随后正常运行 `validate`。
 
