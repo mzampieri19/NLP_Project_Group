@@ -1,0 +1,245 @@
+[
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "neutral",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/neutral/seed-42"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "empathy",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/empathy/seed-42"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "original",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/original/seed-42"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "neutral",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/neutral/seed-42"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "empathy",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/empathy/seed-42"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "original",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/original/seed-42"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "neutral",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/neutral/seed-42"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "empathy",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/empathy/seed-42"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "original",
+    "seed": 42,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/original/seed-42"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "neutral",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/neutral/seed-43"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "empathy",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/empathy/seed-43"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "original",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/original/seed-43"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "neutral",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/neutral/seed-43"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "empathy",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/empathy/seed-43"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "original",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/original/seed-43"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "neutral",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/neutral/seed-43"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "empathy",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/empathy/seed-43"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "original",
+    "seed": 43,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/original/seed-43"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "neutral",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/neutral/seed-44"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "empathy",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/empathy/seed-44"
+  },
+  {
+    "model": "qwen",
+    "model_id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "condition": "original",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/qwen/original/seed-44"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "neutral",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/neutral/seed-44"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "empathy",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/empathy/seed-44"
+  },
+  {
+    "model": "llama",
+    "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "condition": "original",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/llama/original/seed-44"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "neutral",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/neutral/seed-44"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "empathy",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/empathy/seed-44"
+  },
+  {
+    "model": "mistral",
+    "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "condition": "original",
+    "seed": 44,
+    "status": "pending",
+    "output": "runs/formal-4058/runs/mistral/original/seed-44"
+  }
+]

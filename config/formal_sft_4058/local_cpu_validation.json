@@ -1,0 +1,118 @@
+{
+  "release_verified_counts": {
+    "original": 4058,
+    "neutral": 4058,
+    "empathy": 4058
+  },
+  "expected_sequences": 36522,
+  "validated_sequences": 36522,
+  "llama_tokenizer_source": "ModelScope mirror verified against the pinned Hugging Face Git blobs",
+  "models": {
+    "qwen": {
+      "release_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
+      "code_sha256": "01e8daa3b1f65beadcc537ff9a7857ef8df562aa7d689ba00cfecdeac6e2b895",
+      "model": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "template_date": "26 Nov 2026",
+      "conditions": {
+        "original": {
+          "rows": 4058,
+          "max_tokens": 2369,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1160736,
+          "supervised_tokens": 103584,
+          "sha256": "888c7e930e52a432018d40737fbd3c27fb10f4c95bbb88eecb7ebad152888ecb"
+        },
+        "neutral": {
+          "rows": 4058,
+          "max_tokens": 2373,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1153539,
+          "supervised_tokens": 96387,
+          "sha256": "d62e4da59027942c915de5eba9ac51880be494274fda8c246d0e99a28d0d2624"
+        },
+        "empathy": {
+          "rows": 4058,
+          "max_tokens": 2374,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1190820,
+          "supervised_tokens": 133668,
+          "sha256": "f924770035d66c01ef539c7707e322a2228299b816ab8e151822e8fb886862fe"
+        }
+      }
+    },
+    "llama": {
+      "release_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
+      "code_sha256": "01e8daa3b1f65beadcc537ff9a7857ef8df562aa7d689ba00cfecdeac6e2b895",
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "template_date": "26 Nov 2026",
+      "conditions": {
+        "original": {
+          "rows": 4058,
+          "max_tokens": 2386,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1252590,
+          "supervised_tokens": 103462,
+          "sha256": "6dbf959a9fd94f4c1cbee8247f4b25de4b462ac1fd60646a3050444d8518998e"
+        },
+        "neutral": {
+          "rows": 4058,
+          "max_tokens": 2390,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1245412,
+          "supervised_tokens": 96284,
+          "sha256": "6cefd42310119eae8e8f1c9c9491fa458bcccddde08b82a11b321bdb2da863b3"
+        },
+        "empathy": {
+          "rows": 4058,
+          "max_tokens": 2391,
+          "max_row_id": "esc-tr-c0293-b076",
+          "total_tokens": 1282646,
+          "supervised_tokens": 133518,
+          "sha256": "3fb8afb9414361c785ce91cb95d7f78b91cd56b1bf605091d351c56b5512488e"
+        }
+      }
+    },
+    "mistral": {
+      "release_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
+      "code_sha256": "01e8daa3b1f65beadcc537ff9a7857ef8df562aa7d689ba00cfecdeac6e2b895",
+      "model": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "template_date": "26 Nov 2026",
+      "conditions": {
+        "original": {
+          "rows": 4058,
+          "max_tokens": 2192,
+          "max_row_id": "esc-tr-c0842-b033",
+          "total_tokens": 1053121,
+          "supervised_tokens": 107777,
+          "sha256": "9030e261b59791aa2f4e2b14ed65005224cadf6d9d90e866291078e3f8d61e33"
+        },
+        "neutral": {
+          "rows": 4058,
+          "max_tokens": 2204,
+          "max_row_id": "esc-tr-c0842-b033",
+          "total_tokens": 1046957,
+          "supervised_tokens": 101613,
+          "sha256": "8ae6ed6c369c7be8a5a795b3f9b193daf8f484a1d902853c4eccb9eccd068440"
+        },
+        "empathy": {
+          "rows": 4058,
+          "max_tokens": 2204,
+          "max_row_id": "esc-tr-c0842-b033",
+          "total_tokens": 1088299,
+          "supervised_tokens": 142955,
+          "sha256": "ad43f163e64f03213250b3a56fc1f183bf7b9726976369e3ce870e6e620fe1b9"
+        }
+      }
+    }
+  },
+  "measurements": "Local CPU only. No CUDA or cloud runtime measurements."
+}

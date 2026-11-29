@@ -1,0 +1,151 @@
+{
+  "scope": "Pinned CPU Trainer dataloader and all frozen dataset IDs, no model training",
+  "training_script_sha256": "01e8daa3b1f65beadcc537ff9a7857ef8df562aa7d689ba00cfecdeac6e2b895",
+  "models": {
+    "qwen": {
+      "42": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "77cdf5ac5298776b92d701fb61c2aae61f85320fde44ed43a5b33b4d31d3003a",
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681"
+        ],
+        "matches_live_checkpoint_127_prefix_for": [
+          "neutral",
+          "empathy"
+        ]
+      },
+      "43": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98"
+        ]
+      },
+      "44": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+          "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+        ]
+      }
+    },
+    "llama": {
+      "42": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "77cdf5ac5298776b92d701fb61c2aae61f85320fde44ed43a5b33b4d31d3003a",
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681"
+        ]
+      },
+      "43": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98"
+        ]
+      },
+      "44": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+          "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+        ]
+      }
+    },
+    "mistral": {
+      "42": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "77cdf5ac5298776b92d701fb61c2aae61f85320fde44ed43a5b33b4d31d3003a",
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681"
+        ]
+      },
+      "43": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "5629fd95f81911de20fd2ad8a4cb4788775c5dc7746920f3c6b84aead1db2c6b",
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98"
+        ]
+      },
+      "44": {
+        "conditions": [
+          "original",
+          "neutral",
+          "empathy"
+        ],
+        "epoch_count": 3,
+        "rows_per_epoch": 4058,
+        "optimizer_steps_per_epoch": 254,
+        "sample_order_sha256_by_epoch": [
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+          "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+        ]
+      }
+    }
+  }
+}

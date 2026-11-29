@@ -1,0 +1,251 @@
+{
+  "qwen": {
+    "original": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 19,
+        "mean": 286.04,
+        "p50": 210,
+        "p95": 746,
+        "max": 2369
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 25.53,
+        "p50": 20,
+        "p95": 61,
+        "max": 238
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHello, what would you like to talk about?<|im_end|>\n<|im_start|>user\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|im_end|>\n<|im_start|>assistant\nWhat makes your job stressful for you?<|im_end|>\n<|im_start|>user\nI have to deal with many people in hard financial situations and it is upsetting<|im_end|>\n<|im_start|>assistant\nDo you help your clients to make it to a better financial situation?<|im_end|>\n<|im_start|>user\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|im_end|>\n<|im_start|>assistant\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|im_end|>\n<|im_start|>user\nThat is true but sometimes I feel like I should put my feelings and health first<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nI can understand that. Is there another job that would pay you close to what you currently make?<|im_end|>",
+        "supervised_text": "I can understand that. Is there another job that would pay you close to what you currently make?<|im_end|>",
+        "supervised_start_token_index": 195
+      }
+    },
+    "neutral": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 20,
+        "mean": 284.26,
+        "p50": 207,
+        "p95": 745,
+        "max": 2373
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 23.75,
+        "p50": 19,
+        "p95": 55,
+        "max": 211
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHello, what would you like to talk about?<|im_end|>\n<|im_start|>user\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|im_end|>\n<|im_start|>assistant\nWhat makes your job stressful for you?<|im_end|>\n<|im_start|>user\nI have to deal with many people in hard financial situations and it is upsetting<|im_end|>\n<|im_start|>assistant\nDo you help your clients to make it to a better financial situation?<|im_end|>\n<|im_start|>user\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|im_end|>\n<|im_start|>assistant\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|im_end|>\n<|im_start|>user\nThat is true but sometimes I feel like I should put my feelings and health first<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nThat is worth considering. Is there another job that would pay close to what you currently make?<|im_end|>",
+        "supervised_text": "That is worth considering. Is there another job that would pay close to what you currently make?<|im_end|>",
+        "supervised_start_token_index": 195
+      }
+    },
+    "empathy": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 21,
+        "mean": 293.45,
+        "p50": 219,
+        "p95": 756,
+        "max": 2374
+      },
+      "target_tokens": {
+        "min": 5,
+        "mean": 32.94,
+        "p50": 29,
+        "p95": 68,
+        "max": 227
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|im_start|>user\nHello<|im_end|>\n<|im_start|>assistant\nHello, what would you like to talk about?<|im_end|>\n<|im_start|>user\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|im_end|>\n<|im_start|>assistant\nWhat makes your job stressful for you?<|im_end|>\n<|im_start|>user\nI have to deal with many people in hard financial situations and it is upsetting<|im_end|>\n<|im_start|>assistant\nDo you help your clients to make it to a better financial situation?<|im_end|>\n<|im_start|>user\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|im_end|>\n<|im_start|>assistant\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|im_end|>\n<|im_start|>user\nThat is true but sometimes I feel like I should put my feelings and health first<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nIt makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?<|im_end|>",
+        "supervised_text": "It makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?<|im_end|>",
+        "supervised_start_token_index": 195
+      }
+    }
+  },
+  "llama": {
+    "original": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 42,
+        "mean": 308.67,
+        "p50": 233,
+        "p95": 768,
+        "max": 2386
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 25.5,
+        "p50": 20,
+        "p95": 61,
+        "max": 235
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHello<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nHello, what would you like to talk about?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nWhat makes your job stressful for you?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI have to deal with many people in hard financial situations and it is upsetting<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nDo you help your clients to make it to a better financial situation?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nThat is true but sometimes I feel like I should put my feelings and health first<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nI can understand that. Is there another job that would pay you close to what you currently make?<|eot_id|>",
+        "supervised_text": "I can understand that. Is there another job that would pay you close to what you currently make?<|eot_id|>",
+        "supervised_start_token_index": 218
+      }
+    },
+    "neutral": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 43,
+        "mean": 306.9,
+        "p50": 230,
+        "p95": 768,
+        "max": 2390
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 23.73,
+        "p50": 19,
+        "p95": 55,
+        "max": 208
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHello<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nHello, what would you like to talk about?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nWhat makes your job stressful for you?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI have to deal with many people in hard financial situations and it is upsetting<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nDo you help your clients to make it to a better financial situation?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nThat is true but sometimes I feel like I should put my feelings and health first<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nThat is worth considering. Is there another job that would pay close to what you currently make?<|eot_id|>",
+        "supervised_text": "That is worth considering. Is there another job that would pay close to what you currently make?<|eot_id|>",
+        "supervised_start_token_index": 218
+      }
+    },
+    "empathy": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 44,
+        "mean": 316.08,
+        "p50": 241,
+        "p95": 779,
+        "max": 2391
+      },
+      "target_tokens": {
+        "min": 5,
+        "mean": 32.9,
+        "p50": 29,
+        "p95": 68,
+        "max": 224
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0293-b076",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Nov 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nHello<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nHello, what would you like to talk about?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI am having a lot of anxiety about quitting my current job. It is too stressful but pays well<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nWhat makes your job stressful for you?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI have to deal with many people in hard financial situations and it is upsetting<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nDo you help your clients to make it to a better financial situation?<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nBut you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nThat is true but sometimes I feel like I should put my feelings and health first<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nIt makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?<|eot_id|>",
+        "supervised_text": "It makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?<|eot_id|>",
+        "supervised_start_token_index": 218
+      }
+    }
+  },
+  "mistral": {
+    "original": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 10,
+        "mean": 259.52,
+        "p50": 185,
+        "p95": 710,
+        "max": 2192
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 26.56,
+        "p50": 21,
+        "p95": 64,
+        "max": 244
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0842-b033",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<s>[INST] Hello[/INST] Hello, what would you like to talk about?</s>[INST] I am having a lot of anxiety about quitting my current job. It is too stressful but pays well[/INST] What makes your job stressful for you?</s>[INST] I have to deal with many people in hard financial situations and it is upsetting[/INST] Do you help your clients to make it to a better financial situation?</s>[INST] I do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted[/INST] But you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.</s>[INST] That is true but sometimes I feel like I should put my feelings and health first[/INST] I can understand that. Is there another job that would pay you close to what you currently make?</s>",
+        "supervised_text": "I can understand that. Is there another job that would pay you close to what you currently make?</s>",
+        "supervised_start_token_index": 164
+      }
+    },
+    "neutral": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 11,
+        "mean": 258.0,
+        "p50": 183,
+        "p95": 709,
+        "max": 2204
+      },
+      "target_tokens": {
+        "min": 4,
+        "mean": 25.04,
+        "p50": 20,
+        "p95": 59,
+        "max": 216
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0842-b033",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<s>[INST] Hello[/INST] Hello, what would you like to talk about?</s>[INST] I am having a lot of anxiety about quitting my current job. It is too stressful but pays well[/INST] What makes your job stressful for you?</s>[INST] I have to deal with many people in hard financial situations and it is upsetting[/INST] Do you help your clients to make it to a better financial situation?</s>[INST] I do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted[/INST] But you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.</s>[INST] That is true but sometimes I feel like I should put my feelings and health first[/INST] That is worth considering. Is there another job that would pay close to what you currently make?</s>",
+        "supervised_text": "That is worth considering. Is there another job that would pay close to what you currently make?</s>",
+        "supervised_start_token_index": 164
+      }
+    },
+    "empathy": {
+      "rows": 4058,
+      "input_tokens": {
+        "min": 12,
+        "mean": 268.19,
+        "p50": 194,
+        "p95": 719,
+        "max": 2204
+      },
+      "target_tokens": {
+        "min": 5,
+        "mean": 35.23,
+        "p50": 31,
+        "p95": 73,
+        "max": 241
+      },
+      "truncated": 0,
+      "loss_mask_failures": 0,
+      "special_token_check": "All cached IDs matched the official template through the final assistant terminator. Add-special-tokens was disabled.",
+      "longest_sample_id": "esc-tr-c0842-b033",
+      "example": {
+        "id": "esc-tr-c0000-b009",
+        "input_text": "<s>[INST] Hello[/INST] Hello, what would you like to talk about?</s>[INST] I am having a lot of anxiety about quitting my current job. It is too stressful but pays well[/INST] What makes your job stressful for you?</s>[INST] I have to deal with many people in hard financial situations and it is upsetting[/INST] Do you help your clients to make it to a better financial situation?</s>[INST] I do, but often they are not going to get back to what they want. Many people are going to lose their home when safeguards are lifted[/INST] But you offer them a better future than what they have currently. It may not be what they wanted, but it helps them in the long run.</s>[INST] That is true but sometimes I feel like I should put my feelings and health first[/INST] It makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?</s>",
+        "supervised_text": "It makes sense that you’re considering putting your feelings and health first. Is there another job that would pay close to what you currently make?</s>",
+        "supervised_start_token_index": 164
+      }
+    }
+  }
+}
