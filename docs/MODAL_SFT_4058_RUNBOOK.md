@@ -93,7 +93,7 @@ modal run modal_sft_4058.py::status
 modal volume ls nlp-4058-output /runs/qwen/neutral/seed-42
 modal volume get nlp-4058-output /runs/qwen/neutral/seed-42/run_summary.json -
 mkdir -p runs/modal-4058-backups
-modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-backups/qwen-neutral-seed-42
+modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-backups
 ```
 
 要持续将 Qwen 配对的云端结果保存到本地，从已安装 Modal 的 Python 环境运行 `python src/sync_modal_sft_4058.py APP_ID runs/modal-4058-backups --verify-conditions neutral empathy`。程序每分钟读取已提交的文件。应用结束后，它核验六个 checkpoint、最终 adapter 的 SHA-256 和采样顺序，并把结果写入 `backup_verification.json`。
@@ -106,16 +106,18 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 [运行报告](../config/formal_sft_4058/seed42_run_status.json)记录全部 27 项任务，包括已验证任务的 GPU 时间、训练步数、损失、峰值显存、六个 checkpoint 和最终 adapter 的 SHA-256。`neutral` 对应 Reduced；`empathy` 对应 Enhanced。`completed` 条目中的 `volume_path` 是 Modal 输出卷内的路径。损失和显存来自训练日志，单任务费用是按记录用时和资源单价计算的估算；账单是工作区层面的实际计量快照。
 
-需要在另一台机器补下载时，从报告选出对应的 `volume_path`，下载到一个未使用的目标目录。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
+需要在另一台机器补下载时，从报告选出对应的 `volume_path`。把已存在的本地父目录传给 `modal volume get`，它会保留远端目录名，例如 `seed-42`。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
 
 ```bash
 export SFT_ROOT=/mnt/persistent/nlp-4058
 run_path=runs/qwen/original/seed-42
-mkdir -p "$SFT_ROOT/$(dirname "$run_path")"
-test ! -e "$SFT_ROOT/$run_path" && modal volume get --env main \
-  nlp-4058-output "/$run_path" "$SFT_ROOT/$run_path"
-python -c 'import sys; from pathlib import Path; from src.formal_sft_4058 import verify_final_adapter; print(verify_final_adapter(Path(sys.argv[1]))["adapter_sha256"])' \
-  "$SFT_ROOT/$run_path"
+parent="$SFT_ROOT/$(dirname "$run_path")"
+mkdir -p "$parent"
+if [ ! -e "$SFT_ROOT/$run_path" ]; then
+  modal volume get --env main nlp-4058-output "/$run_path" "$parent" &&
+    python -c 'import sys; from pathlib import Path; from src.formal_sft_4058 import verify_final_adapter; print(verify_final_adapter(Path(sys.argv[1]))["adapter_sha256"])' \
+      "$SFT_ROOT/$run_path"
+fi
 ```
 
 把输出与报告中的 `integrity.adapter_sha256` 比较。每个 `checkpoint-<step>/adapter_model.safetensors` 也应与同一条记录的 `integrity.checkpoints` 匹配。对于中断的任务，保留其整个运行目录和最新完整 checkpoint。已完成任务使用各自的 `final_adapter`；最终权重、优化器文件和私有评测映射不提交 Git。
