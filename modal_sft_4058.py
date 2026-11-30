@@ -380,9 +380,9 @@ def _continue_detached_batch(manifest: dict):
                     # hardware rejection. A single retry is safe because the worker
                     # output directory is checked before every submission and its
                     # own lock prevents duplicate training.
-                    if (launched_here and not run.get("hardware_retry")
+                    if (launched_here and int(run.get("hardware_attempts", 0)) < 3
                             and not (OUTPUT / "runs" / model / condition / f"seed-{seed}" / "run_summary.json").is_file()):
-                        jobs.insert(0, {**run, "hardware_retry": True})
+                        jobs.insert(0, {**run, "hardware_attempts": int(run.get("hardware_attempts", 0)) + 1})
                     else:
                         failures.append(f"{model}/{condition}: {exc}")
                 active.remove((run, call, launched_here))
