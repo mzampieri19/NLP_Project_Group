@@ -3,8 +3,10 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import torch
+import transformers.trainer
 from peft import LoraConfig, get_peft_model
 from transformers import LlamaConfig, LlamaForCausalLM, TrainerCallback, TrainingArguments, set_seed
 
@@ -16,11 +18,15 @@ from src.formal_sft_4058 import (
     collate_rows,
     recorded_trainer_class,
 )
+from src.sft_4058_resume import preserve_epoch_on_skip
 
 
 class StopAndSave(TrainerCallback):
+    def __init__(self, step):
+        self.step = step
+
     def on_step_end(self, args, state, control, **kwargs):
-        if state.global_step == 127:
+        if state.global_step == self.step:
             control.should_save = control.should_training_stop = True
 
 
@@ -64,7 +70,7 @@ class FormalSFTTests(unittest.TestCase):
         ]
         with TemporaryDirectory() as tmp:
             reference, full_state, weights = self.run_tiny(Path(tmp) / "full", rows, 4)
-            resumed, paused, _ = self.run_tiny(Path(tmp) / "resume", rows, 4, stop=True)
+            resumed, paused, _ = self.run_tiny(Path(tmp) / "resume", rows, 4, stop=127)
             self.assertEqual(paused.global_step, 127)
             resumed, resume_state, restored = self.run_tiny(
                 Path(tmp) / "resume",
@@ -84,6 +90,30 @@ class FormalSFTTests(unittest.TestCase):
         for name in weights:
             torch.testing.assert_close(weights[name], restored[name], rtol=0, atol=0)
 
+    def test_resume_midway_through_second_epoch(self):
+        rows = [
+            {"id": str(i), "index": i, "input_ids": [1, 2, 3 + i % 7, 4], "start": 2}
+            for i in range(42)
+        ]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            expected, full, weights = self.run_tiny(root / "full", rows, 1)
+            prefix, paused, _ = self.run_tiny(root / "resume", rows, 1, stop=5)
+            self.assertEqual(paused.global_step, 5)
+            self.assertEqual(len(prefix), 74)
+            original = transformers.trainer.skip_first_batches
+            with patch.object(
+                transformers.trainer, "skip_first_batches", preserve_epoch_on_skip(original)
+            ):
+                order, finished, restored = self.run_tiny(
+                    root / "resume", rows, 1, order=prefix,
+                    checkpoint=root / "resume/checkpoint-5",
+                )
+        self.assertEqual(finished.global_step, full.global_step)
+        self.assertEqual(order, expected)
+        for name in weights:
+            torch.testing.assert_close(weights[name], restored[name], rtol=0, atol=0)
+
     def run_tiny(
         self,
         path,
@@ -92,7 +122,7 @@ class FormalSFTTests(unittest.TestCase):
         *,
         steps=-1,
         dropout=0.05,
-        stop=False,
+        stop=None,
         order=None,
         checkpoint=None,
     ):
@@ -143,7 +173,7 @@ class FormalSFTTests(unittest.TestCase):
             train_dataset=rows,
             data_collator=lambda rows: collate_rows(rows, 0),
             sample_order=order,
-            callbacks=[StopAndSave()] if stop else [],
+            callbacks=[StopAndSave(stop)] if stop is not None else [],
         )
         trainer.train(resume_from_checkpoint=str(checkpoint) if checkpoint else None)
         return (

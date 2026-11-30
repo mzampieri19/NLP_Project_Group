@@ -106,6 +106,18 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 [运行报告](../config/formal_sft_4058/seed42_run_status.json)记录全部 27 项任务，包括已验证任务的 GPU 时间、训练步数、损失、峰值显存、六个 checkpoint 和最终 adapter 的 SHA-256。`neutral` 对应 Reduced；`empathy` 对应 Enhanced。`completed` 条目中的 `volume_path` 是 Modal 输出卷内的路径。损失和显存来自训练日志，单任务费用是按记录用时和资源单价计算的估算；账单是工作区层面的实际计量快照。
 
+跨工作区续训时按运行报告的 `workspace` 选择 Modal profile，再读取对应 `volume_path`。Mistral Original seed 42 的第 505 步断点从 `ronghuang14` 迁移至 `ronghuang1997`。两个工作区都使用 A100 SXM4 40GB 和同一冻结模型、分词缓存与锁定软件。迁移时对适配器、优化器、学习率调度器、随机数和采样状态做文件哈希校验。
+
+Transformers 4.57.6 调用 Accelerate 1.12.0 的 `skip_first_batches` 时，新 DataLoader 的 epoch 会重置为零。Modal 续训入口会恢复原 epoch，并将每个采样 batch 与冻结顺序比较后再计算梯度。Mistral Original 的一次偏离尝试已归档，正式续训使用第 505 步的已验证断点。CPU 回归测试覆盖了第二个 epoch 中断后恢复的顺序和最终参数。
+
+在确认工作区的免费额度能够覆盖完整任务和 checkpoint 保存后，可用 `single_train` 提交一个独立的 detached 训练。用此前同模型同条件的实测耗时估计 `--limit-seconds`，给保存留出时间。两项并行时分别提交，先确认两项合计预留资源和已占用的 GPU 数量。
+
+```bash
+modal run --detach --env main modal_sft_4058.py::single_train \
+  --model qwen --condition neutral --seed 43 \
+  --limit-seconds "$SFT_TASK_TIMEOUT_SECONDS" --git-commit "$SFT_TRAINING_COMMIT"
+```
+
 需要在另一台机器补下载时，从报告选出对应的 `volume_path`。把已存在的本地父目录传给 `modal volume get`，它会保留远端目录名，例如 `seed-42`。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
 
 ```bash

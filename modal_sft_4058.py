@@ -14,6 +14,7 @@ RELEASE = Path("/workspace/release")
 INPUT = Path("/sft-input")
 OUTPUT = Path("/sft-output")
 LLAMA_MIRROR = Path("/workspace/llama_modelscope_mirror.json")
+SAMPLER_REPORT = Path("/workspace/cpu_sampler_validation.json")
 PYTHON_VERSION = "3.12.16"
 FORMAL_MICRO_BATCH = 1
 TRAIN_TIMEOUT = 10_800
@@ -41,7 +42,9 @@ image = (
     modal.Image.debian_slim(python_version=PYTHON_VERSION)
     .pip_install_from_requirements(ROOT / "requirements-sft-4058-linux.lock.txt")
     .add_local_file(ROOT / "src/formal_sft_4058.py", "/workspace/formal_sft_4058.py")
+    .add_local_file(ROOT / "src/sft_4058_resume.py", "/workspace/sft_4058_resume.py")
     .add_local_file(ROOT / "config/formal_sft_4058/llama_modelscope_mirror.json", str(LLAMA_MIRROR))
+    .add_local_file(ROOT / "config/formal_sft_4058/cpu_sampler_validation.json", str(SAMPLER_REPORT))
     .add_local_dir(ROOT / "formal/release/v0.1/train_4058", str(RELEASE))
 )
 prep_env = {
@@ -235,27 +238,88 @@ def _train_worker(job: dict):
         if actual_gpu != expected_gpu:
             raise RuntimeError(f"Expected {expected_gpu}, got {actual_gpu}")
     sft = pipeline()
-    result = sft.gpu_run(
-        RELEASE,
-        INPUT,
-        OUTPUT,
-        job["model"],
-        job["condition"],
-        job["seed"],
-        job["micro_batch"],
-        False,
-        job["resume"],
-        outputs.commit,
-        started + job["limit_seconds"] - SAVE_ALLOWANCE,
-        git_commit=job["git_commit"],
-    )
+    out = OUTPUT / "runs" / job["model"] / job["condition"] / f"seed-{job['seed']}"
+    deadline = started + job["limit_seconds"] - SAVE_ALLOWANCE
+    result = train_job(sft, out, job, deadline)
     result["gpu_function_seconds"] = time.monotonic() - started
     result["estimated_cost_usd"] = result["gpu_function_seconds"] * GPU_RUN_SECOND
-    out = OUTPUT / "runs" / job["model"] / job["condition"] / f"seed-{job['seed']}"
     run_report = out / ("interrupted.json" if result.get("status") else "run_summary.json")
     sft.write_json(run_report, result)
     outputs.commit()
     return {"status": result.get("status", "completed"), "seconds": result["gpu_function_seconds"]}
+
+
+def train_job(sft, out, job, deadline):
+    from sft_4058_resume import configure_verified_resume, resume_source_sha256
+
+    model, condition, seed = (job[key] for key in ("model", "condition", "seed"))
+    restore = None
+    if job["resume"]:
+        restore = configure_verified_resume(
+            sft, RELEASE, INPUT, out, model, condition, seed, SAMPLER_REPORT
+        )
+    try:
+        result = sft.gpu_run(
+            RELEASE, INPUT, OUTPUT, model, condition, seed, job["micro_batch"], False,
+            job["resume"], outputs.commit, deadline, git_commit=job["git_commit"],
+        )
+    finally:
+        if restore is not None:
+            restore()
+    if job["resume"]:
+        result["resume_source_sha256"] = resume_source_sha256(sft)
+    return result
+
+
+@app.function(**gpu_worker, timeout=TRAIN_TIMEOUT)
+def _single_train_worker(model: str, condition: str, seed: int, limit_seconds: int, git_commit: str):
+    """Train exactly one condition without a remote scheduler that can replay submissions."""
+    started = time.monotonic()
+    sft = pipeline()
+    import torch
+
+    if model not in sft.MODELS or condition not in sft.CONDITIONS or seed not in sft.SEEDS:
+        raise ValueError("Unknown formal training condition")
+    expected = "NVIDIA A100-SXM4-40GB"
+    gpu = torch.cuda.get_device_name(0)
+    if gpu != expected:
+        raise RuntimeError(f"Expected {expected}, got {gpu}")
+    call_id = modal.current_function_call_id()
+    key = f"train:{model}:{condition}:{seed}"
+    if not locks.put(key, call_id, skip_if_exists=True) and locks.get(key) != call_id:
+        raise RuntimeError(f"An existing training call owns {key}")
+    budget_key = f"deadline:{call_id}"
+    locks.put(budget_key, time.time() + limit_seconds - SAVE_ALLOWANCE, skip_if_exists=True)
+    try:
+        remaining = locks[budget_key] - time.time()
+        if remaining < SAVE_ALLOWANCE:
+            raise RuntimeError("The original admission has too little time to resume safely")
+        out = OUTPUT / "runs" / model / condition / f"seed-{seed}"
+        if (out / "run_summary.json").is_file():
+            return sft.verify_final_adapter(out)
+        resume = any(sft.checkpoint_complete(p) for p in out.glob("checkpoint-*"))
+        job = {"model": model, "condition": condition, "seed": seed, "resume": resume,
+               "micro_batch": FORMAL_MICRO_BATCH, "git_commit": git_commit}
+        print(json.dumps({**job, "gpu": gpu, "limit_seconds": limit_seconds,
+                          "call_id": call_id}), flush=True)
+        result = train_job(sft, out, job, time.monotonic() + remaining)
+        result["gpu_function_seconds"] = time.monotonic() - started
+        result["estimated_cost_usd"] = result["gpu_function_seconds"] * GPU_RUN_SECOND
+        name = "interrupted.json" if result.get("status") else "run_summary.json"
+        sft.write_json(out / name, result)
+        outputs.commit()
+        return {"status": result.get("status", "completed"), "steps": result["global_steps"]}
+    finally:
+        locks.pop(key, None)
+
+
+@app.local_entrypoint()
+def single_train(model: str, condition: str, seed: int, limit_seconds: int, git_commit: str):
+    if not SAVE_ALLOWANCE * 2 < limit_seconds <= TRAIN_TIMEOUT:
+        raise ValueError("Choose a bounded task timeout that leaves time to save")
+    print(_single_train_worker.with_options(timeout=limit_seconds).remote(
+        model, condition, seed, limit_seconds, git_commit,
+    ))
 
 
 def batch_cap(jobs, worker_timeout=TRAIN_TIMEOUT):
