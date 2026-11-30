@@ -110,7 +110,7 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 Transformers 4.57.6 调用 Accelerate 1.12.0 的 `skip_first_batches` 时，新 DataLoader 的 epoch 会重置为零。Modal 续训入口会恢复原 epoch，并将每个采样 batch 与冻结顺序比较后再计算梯度。Mistral Original 的一次偏离尝试已归档，正式续训使用第 505 步的已验证断点。CPU 回归测试覆盖了第二个 epoch 中断后恢复的顺序和最终参数。
 
-在确认工作区的免费额度能够覆盖完整任务和 checkpoint 保存后，可用 `single_train` 提交一个独立的 detached 训练。用此前同模型同条件的实测耗时估计 `--limit-seconds`，给保存留出时间。两项并行时分别提交，先确认两项合计预留资源和已占用的 GPU 数量。
+确认工作区的免费额度能够覆盖本次运行和 checkpoint 保存后，可用 `single_train` 提交独立的 detached 训练。用同模型同条件的实测耗时估计 `--limit-seconds`。额度只够跑一段时，仍需为模型加载、至少一次优化器更新和完整保存留出时间。训练会在硬限时前 360 秒触发保存。两项并行时分别提交，先确认两项合计预留资源和已占用的 GPU 数量。
 
 ```bash
 modal run --detach --env main modal_sft_4058.py::single_train \

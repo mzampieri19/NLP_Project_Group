@@ -292,8 +292,8 @@ def _single_train_worker(model: str, condition: str, seed: int, limit_seconds: i
     locks.put(budget_key, time.time() + limit_seconds - SAVE_ALLOWANCE, skip_if_exists=True)
     try:
         remaining = locks[budget_key] - time.time()
-        if remaining < SAVE_ALLOWANCE:
-            raise RuntimeError("The original admission has too little time to resume safely")
+        if remaining < BOOT_ALLOWANCE:
+            raise RuntimeError("The original admission has too little time to train and save safely")
         out = OUTPUT / "runs" / model / condition / f"seed-{seed}"
         if (out / "run_summary.json").is_file():
             return sft.verify_final_adapter(out)
@@ -315,8 +315,8 @@ def _single_train_worker(model: str, condition: str, seed: int, limit_seconds: i
 
 @app.local_entrypoint()
 def single_train(model: str, condition: str, seed: int, limit_seconds: int, git_commit: str):
-    if not SAVE_ALLOWANCE * 2 < limit_seconds <= TRAIN_TIMEOUT:
-        raise ValueError("Choose a bounded task timeout that leaves time to save")
+    if not valid_worker_limit(limit_seconds):
+        raise ValueError("Choose a timeout that leaves time for model loading, training and saving")
     print(_single_train_worker.with_options(timeout=limit_seconds).remote(
         model, condition, seed, limit_seconds, git_commit,
     ))
@@ -329,6 +329,10 @@ def matching_call_inputs(graph, call_id):
         yield from matching_call_inputs(item.children, call_id)
 
 
+def valid_worker_limit(seconds):
+    return type(seconds) is int and BOOT_ALLOWANCE + SAVE_ALLOWANCE < seconds <= TRAIN_TIMEOUT
+
+
 @app.function(**controller, timeout=OVERNIGHT_TIMEOUT)
 def _continue_detached_batch(manifest: dict):
     """Fill the two slots as existing single-run calls finish."""
@@ -338,15 +342,12 @@ def _continue_detached_batch(manifest: dict):
     seed, prior, jobs = (manifest[key] for key in ("seed", "prior", "jobs"))
     jobs = list(jobs)
     pairs = [(row["model"], row["condition"]) for row in [*prior, *jobs]]
-    def valid_limit(seconds):
-        return type(seconds) is int and SAVE_ALLOWANCE * 2 < seconds <= TRAIN_TIMEOUT
-
     if (
         seed not in sft.SEEDS or not 0 < len(prior) <= 2 or not jobs
         or len(pairs) != len(set(pairs))
         or any(model not in sft.MODELS or condition not in sft.CONDITIONS for model, condition in pairs)
-        or any(not valid_limit(job["limit_seconds"]) for job in jobs)
-        or any("resume_limit_seconds" in row and not valid_limit(row["resume_limit_seconds"])
+        or any(not valid_worker_limit(job["limit_seconds"]) for job in jobs)
+        or any("resume_limit_seconds" in row and not valid_worker_limit(row["resume_limit_seconds"])
                for row in [*prior, *jobs])
     ):
         raise ValueError("Invalid detached batch manifest")
