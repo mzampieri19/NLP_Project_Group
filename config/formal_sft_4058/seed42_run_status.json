@@ -14306,8 +14306,7 @@
       "revision": "b968826d9c46dd6066d109eabc6255188de91218",
       "condition": "empathy",
       "seed": 44,
-      "status": "checkpointed",
-      "volume_path": "runs/qwen/empathy/seed-44",
+      "status": "completed",
       "interrupted_attempts": [
         {
           "workspace": "ronghuang1997",
@@ -14338,8 +14337,924 @@
         }
       ],
       "workspace": "ronghuang1997",
-      "modal_app": "ap-gPSnzBa2SMaI5nOhwZ91vZ",
-      "resume_checkpoint": "checkpoint-18"
+      "config": {
+        "release_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
+        "code_sha256": "01e8daa3b1f65beadcc537ff9a7857ef8df562aa7d689ba00cfecdeac6e2b895",
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "transformers": "4.57.6",
+        "tokenizers": "0.22.2",
+        "template_date": "26 Nov 2026",
+        "conditions": {
+          "original": {
+            "rows": 4058,
+            "max_tokens": 2369,
+            "max_row_id": "esc-tr-c0293-b076",
+            "total_tokens": 1160736,
+            "supervised_tokens": 103584,
+            "sha256": "a8d3432e7cad2a4d24aabb5b60b5e02bd89903a3fdc929dd8ee9e5ea25076da6"
+          },
+          "neutral": {
+            "rows": 4058,
+            "max_tokens": 2373,
+            "max_row_id": "esc-tr-c0293-b076",
+            "total_tokens": 1153539,
+            "supervised_tokens": 96387,
+            "sha256": "a861af48924d0c79db33fa9c5d5b7730af77b4603939e07314a8ae4b0aa4a656"
+          },
+          "empathy": {
+            "rows": 4058,
+            "max_tokens": 2374,
+            "max_row_id": "esc-tr-c0293-b076",
+            "total_tokens": 1190820,
+            "supervised_tokens": 133668,
+            "sha256": "4f03bf192bc48512590043371cdbc152182929000fa4dea276b32e2a14063c75"
+          }
+        },
+        "weights": {
+          "model-00001-of-00005.safetensors": {
+            "size": 3996250744,
+            "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+          },
+          "model-00002-of-00005.safetensors": {
+            "size": 3993160032,
+            "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+          },
+          "model-00003-of-00005.safetensors": {
+            "size": 3959604768,
+            "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+          },
+          "model-00004-of-00005.safetensors": {
+            "size": 3187841392,
+            "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+          },
+          "model-00005-of-00005.safetensors": {
+            "size": 1244659840,
+            "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+          }
+        },
+        "condition": "empathy",
+        "arguments": {
+          "num_train_epochs": 3,
+          "per_device_train_batch_size": 1,
+          "gradient_accumulation_steps": 16,
+          "learning_rate": 0.0001,
+          "warmup_ratio": 0.03,
+          "lr_scheduler_type": "cosine",
+          "weight_decay": 0.0,
+          "max_grad_norm": 1.0,
+          "optim": "adamw_torch",
+          "bf16": true,
+          "gradient_checkpointing": true,
+          "gradient_checkpointing_kwargs": {
+            "use_reentrant": false
+          },
+          "seed": 44,
+          "data_seed": 44,
+          "dataloader_drop_last": false,
+          "group_by_length": false,
+          "save_strategy": "steps",
+          "save_steps": 127,
+          "max_steps": -1,
+          "report_to": "none",
+          "logging_steps": 10,
+          "logging_first_step": true,
+          "remove_unused_columns": false,
+          "accelerator_config": {
+            "use_seedable_sampler": true
+          }
+        },
+        "lora": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05,
+          "target_modules": "all-linear",
+          "bias": "none",
+          "task_type": "CAUSAL_LM"
+        },
+        "software": {
+          "torch": "2.8.0",
+          "transformers": "4.57.6",
+          "peft": "0.18.1",
+          "accelerate": "1.12.0",
+          "tokenizers": "0.22.2"
+        },
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_memory_gib": 39.493,
+        "cuda": "12.8",
+        "driver": "580.126.09",
+        "python": "3.12.16",
+        "tf32": false,
+        "attention_backend": "sdpa",
+        "git_commit": "e630248fdaf1e793b2102045d234ac622b4081be"
+      },
+      "metrics": {
+        "runtime_this_attempt_seconds": 5658.191572122276,
+        "global_steps": 762,
+        "model_load_seconds": 16.926415614783764,
+        "trainable_parameters": 43646976,
+        "model_parameters": 8234382336,
+        "epoch": 3.0,
+        "samples_seen": 12174,
+        "checkpoint_commits": [
+          {
+            "step": 127,
+            "epoch": 0.5007392804337112,
+            "commit_seconds": 0.28728896006941795
+          },
+          {
+            "step": 254,
+            "epoch": 1.0,
+            "commit_seconds": 0.2221558280289173
+          },
+          {
+            "step": 381,
+            "epoch": 1.5007392804337112,
+            "commit_seconds": 0.27785028517246246
+          },
+          {
+            "step": 508,
+            "epoch": 2.0,
+            "commit_seconds": 0.28331343829631805
+          },
+          {
+            "step": 635,
+            "epoch": 2.500739280433711,
+            "commit_seconds": 0.21166140958666801
+          },
+          {
+            "step": 762,
+            "epoch": 3.0,
+            "commit_seconds": 0.2594093754887581
+          }
+        ],
+        "peak_allocated_gib": 20.646,
+        "peak_reserved_gib": 38.463,
+        "metrics": {
+          "train_runtime": 5656.8174,
+          "train_samples_per_second": 2.152,
+          "train_steps_per_second": 0.135,
+          "total_flos": 1.631625180162048e+17,
+          "train_loss": 1.4767101621377499,
+          "epoch": 3.0
+        },
+        "resumed_from": "checkpoint-18",
+        "loss_curve": [
+          {
+            "epoch": 0.003942828979793002,
+            "grad_norm": 4.749882698059082,
+            "learning_rate": 0.0,
+            "loss": 3.9676,
+            "step": 1
+          },
+          {
+            "epoch": 0.03942828979793001,
+            "grad_norm": 5.640213966369629,
+            "learning_rate": 3.91304347826087e-05,
+            "loss": 3.9282,
+            "step": 10
+          },
+          {
+            "loss": 2.1223,
+            "grad_norm": 0.9475712776184082,
+            "learning_rate": 8.260869565217392e-05,
+            "epoch": 0.07885657959586002,
+            "step": 20
+          },
+          {
+            "loss": 1.9959,
+            "grad_norm": 0.9010695815086365,
+            "learning_rate": 9.998373590763798e-05,
+            "epoch": 0.11828486939379004,
+            "step": 30
+          },
+          {
+            "loss": 1.924,
+            "grad_norm": 0.7680919766426086,
+            "learning_rate": 9.988438254690895e-05,
+            "epoch": 0.15771315919172005,
+            "step": 40
+          },
+          {
+            "loss": 1.8391,
+            "grad_norm": 0.8219976425170898,
+            "learning_rate": 9.969489074086626e-05,
+            "epoch": 0.19714144898965008,
+            "step": 50
+          },
+          {
+            "loss": 1.8353,
+            "grad_norm": 0.7992565035820007,
+            "learning_rate": 9.941560289119806e-05,
+            "epoch": 0.23656973878758009,
+            "step": 60
+          },
+          {
+            "loss": 1.8231,
+            "grad_norm": 0.7187759280204773,
+            "learning_rate": 9.9047023656302e-05,
+            "epoch": 0.2759980285855101,
+            "step": 70
+          },
+          {
+            "loss": 1.79,
+            "grad_norm": 0.932231068611145,
+            "learning_rate": 9.85898190393942e-05,
+            "epoch": 0.3154263183834401,
+            "step": 80
+          },
+          {
+            "loss": 1.7599,
+            "grad_norm": 0.7885286808013916,
+            "learning_rate": 9.804481518507645e-05,
+            "epoch": 0.35485460818137016,
+            "step": 90
+          },
+          {
+            "loss": 1.7734,
+            "grad_norm": 0.788161039352417,
+            "learning_rate": 9.741299688653676e-05,
+            "epoch": 0.39428289797930016,
+            "step": 100
+          },
+          {
+            "loss": 1.7622,
+            "grad_norm": 0.8245757818222046,
+            "learning_rate": 9.66955058060799e-05,
+            "epoch": 0.43371118777723017,
+            "step": 110
+          },
+          {
+            "loss": 1.7917,
+            "grad_norm": 0.7274349927902222,
+            "learning_rate": 9.589363841220397e-05,
+            "epoch": 0.47313947757516017,
+            "step": 120
+          },
+          {
+            "loss": 1.7133,
+            "grad_norm": 1.058376669883728,
+            "learning_rate": 9.500884363695024e-05,
+            "epoch": 0.5125677673730902,
+            "step": 130
+          },
+          {
+            "loss": 1.7196,
+            "grad_norm": 0.9121436476707458,
+            "learning_rate": 9.40427202577595e-05,
+            "epoch": 0.5519960571710202,
+            "step": 140
+          },
+          {
+            "loss": 1.7239,
+            "grad_norm": 0.7983887195587158,
+            "learning_rate": 9.299701400856559e-05,
+            "epoch": 0.5914243469689502,
+            "step": 150
+          },
+          {
+            "loss": 1.7027,
+            "grad_norm": 0.7484150528907776,
+            "learning_rate": 9.187361442534641e-05,
+            "epoch": 0.6308526367668802,
+            "step": 160
+          },
+          {
+            "loss": 1.7274,
+            "grad_norm": 0.980522871017456,
+            "learning_rate": 9.067455143183213e-05,
+            "epoch": 0.6702809265648102,
+            "step": 170
+          },
+          {
+            "loss": 1.702,
+            "grad_norm": 0.8746734261512756,
+            "learning_rate": 8.940199167154021e-05,
+            "epoch": 0.7097092163627403,
+            "step": 180
+          },
+          {
+            "loss": 1.6981,
+            "grad_norm": 0.8595072627067566,
+            "learning_rate": 8.805823459276502e-05,
+            "epoch": 0.7491375061606703,
+            "step": 190
+          },
+          {
+            "loss": 1.6542,
+            "grad_norm": 0.724974513053894,
+            "learning_rate": 8.664570829359608e-05,
+            "epoch": 0.7885657959586003,
+            "step": 200
+          },
+          {
+            "loss": 1.6722,
+            "grad_norm": 0.990298330783844,
+            "learning_rate": 8.516696513447309e-05,
+            "epoch": 0.8279940857565303,
+            "step": 210
+          },
+          {
+            "loss": 1.7506,
+            "grad_norm": 0.9653842449188232,
+            "learning_rate": 8.362467712620539e-05,
+            "epoch": 0.8674223755544603,
+            "step": 220
+          },
+          {
+            "loss": 1.7021,
+            "grad_norm": 0.8370109796524048,
+            "learning_rate": 8.202163110178945e-05,
+            "epoch": 0.9068506653523903,
+            "step": 230
+          },
+          {
+            "loss": 1.7105,
+            "grad_norm": 0.8389655351638794,
+            "learning_rate": 8.036072368074883e-05,
+            "epoch": 0.9462789551503203,
+            "step": 240
+          },
+          {
+            "loss": 1.6906,
+            "grad_norm": 0.962009608745575,
+            "learning_rate": 7.864495603509571e-05,
+            "epoch": 0.9857072449482503,
+            "step": 250
+          },
+          {
+            "loss": 1.5814,
+            "grad_norm": 0.915168285369873,
+            "learning_rate": 7.687742846637141e-05,
+            "epoch": 1.023656973878758,
+            "step": 260
+          },
+          {
+            "loss": 1.5451,
+            "grad_norm": 1.260840654373169,
+            "learning_rate": 7.506133480356523e-05,
+            "epoch": 1.063085263676688,
+            "step": 270
+          },
+          {
+            "loss": 1.5907,
+            "grad_norm": 1.3148200511932373,
+            "learning_rate": 7.319995663203425e-05,
+            "epoch": 1.102513553474618,
+            "step": 280
+          },
+          {
+            "loss": 1.5652,
+            "grad_norm": 1.1816439628601074,
+            "learning_rate": 7.129665736385164e-05,
+            "epoch": 1.141941843272548,
+            "step": 290
+          },
+          {
+            "loss": 1.5098,
+            "grad_norm": 1.1778538227081299,
+            "learning_rate": 6.935487616029876e-05,
+            "epoch": 1.181370133070478,
+            "step": 300
+          },
+          {
+            "loss": 1.5697,
+            "grad_norm": 1.2164874076843262,
+            "learning_rate": 6.737812171748233e-05,
+            "epoch": 1.2207984228684081,
+            "step": 310
+          },
+          {
+            "loss": 1.5431,
+            "grad_norm": 1.2846637964248657,
+            "learning_rate": 6.536996592630578e-05,
+            "epoch": 1.2602267126663382,
+            "step": 320
+          },
+          {
+            "loss": 1.5516,
+            "grad_norm": 1.1971710920333862,
+            "learning_rate": 6.333403741825097e-05,
+            "epoch": 1.2996550024642681,
+            "step": 330
+          },
+          {
+            "loss": 1.4923,
+            "grad_norm": 1.4432382583618164,
+            "learning_rate": 6.12740150086328e-05,
+            "epoch": 1.339083292262198,
+            "step": 340
+          },
+          {
+            "loss": 1.5334,
+            "grad_norm": 1.2150077819824219,
+            "learning_rate": 5.919362104917403e-05,
+            "epoch": 1.3785115820601281,
+            "step": 350
+          },
+          {
+            "loss": 1.4966,
+            "grad_norm": 1.4394681453704834,
+            "learning_rate": 5.709661470191241e-05,
+            "epoch": 1.4179398718580583,
+            "step": 360
+          },
+          {
+            "loss": 1.4958,
+            "grad_norm": 1.2723909616470337,
+            "learning_rate": 5.4986785146593254e-05,
+            "epoch": 1.4573681616559881,
+            "step": 370
+          },
+          {
+            "loss": 1.4421,
+            "grad_norm": 1.3924567699432373,
+            "learning_rate": 5.2867944733821786e-05,
+            "epoch": 1.4967964514539183,
+            "step": 380
+          },
+          {
+            "loss": 1.4778,
+            "grad_norm": 1.2926870584487915,
+            "learning_rate": 5.074392209634683e-05,
+            "epoch": 1.5362247412518482,
+            "step": 390
+          },
+          {
+            "loss": 1.5624,
+            "grad_norm": 1.3198719024658203,
+            "learning_rate": 4.8618555230923664e-05,
+            "epoch": 1.5756530310497783,
+            "step": 400
+          },
+          {
+            "loss": 1.5562,
+            "grad_norm": 1.124123454093933,
+            "learning_rate": 4.6495684563256445e-05,
+            "epoch": 1.6150813208477084,
+            "step": 410
+          },
+          {
+            "loss": 1.5,
+            "grad_norm": 1.5317574739456177,
+            "learning_rate": 4.437914600855188e-05,
+            "epoch": 1.6545096106456383,
+            "step": 420
+          },
+          {
+            "loss": 1.5439,
+            "grad_norm": 1.442984700202942,
+            "learning_rate": 4.227276404022272e-05,
+            "epoch": 1.6939379004435682,
+            "step": 430
+          },
+          {
+            "loss": 1.4362,
+            "grad_norm": 1.6526126861572266,
+            "learning_rate": 4.0180344779266604e-05,
+            "epoch": 1.7333661902414983,
+            "step": 440
+          },
+          {
+            "loss": 1.5293,
+            "grad_norm": 1.463929533958435,
+            "learning_rate": 3.810566911680607e-05,
+            "epoch": 1.7727944800394284,
+            "step": 450
+          },
+          {
+            "loss": 1.4914,
+            "grad_norm": 1.8972837924957275,
+            "learning_rate": 3.6052485882218126e-05,
+            "epoch": 1.8122227698373583,
+            "step": 460
+          },
+          {
+            "loss": 1.4374,
+            "grad_norm": 1.5526188611984253,
+            "learning_rate": 3.402450506919739e-05,
+            "epoch": 1.8516510596352882,
+            "step": 470
+          },
+          {
+            "loss": 1.4993,
+            "grad_norm": 1.5419825315475464,
+            "learning_rate": 3.2025391131993444e-05,
+            "epoch": 1.8910793494332183,
+            "step": 480
+          },
+          {
+            "loss": 1.455,
+            "grad_norm": 1.4275627136230469,
+            "learning_rate": 3.0058756363935448e-05,
+            "epoch": 1.9305076392311484,
+            "step": 490
+          },
+          {
+            "loss": 1.5565,
+            "grad_norm": 1.4995982646942139,
+            "learning_rate": 2.8128154370208892e-05,
+            "epoch": 1.9699359290290783,
+            "step": 500
+          },
+          {
+            "loss": 1.4771,
+            "grad_norm": 1.3943047523498535,
+            "learning_rate": 2.6237073646678596e-05,
+            "epoch": 2.007885657959586,
+            "step": 510
+          },
+          {
+            "loss": 1.285,
+            "grad_norm": 1.6646753549575806,
+            "learning_rate": 2.43889312763609e-05,
+            "epoch": 2.047313947757516,
+            "step": 520
+          },
+          {
+            "loss": 1.3741,
+            "grad_norm": 1.578227162361145,
+            "learning_rate": 2.258706675493509e-05,
+            "epoch": 2.086742237555446,
+            "step": 530
+          },
+          {
+            "loss": 1.3145,
+            "grad_norm": 1.774704098701477,
+            "learning_rate": 2.0834735956450964e-05,
+            "epoch": 2.126170527353376,
+            "step": 540
+          },
+          {
+            "loss": 1.2853,
+            "grad_norm": 2.1631059646606445,
+            "learning_rate": 1.91351052501365e-05,
+            "epoch": 2.165598817151306,
+            "step": 550
+          },
+          {
+            "loss": 1.3068,
+            "grad_norm": 2.0797362327575684,
+            "learning_rate": 1.7491245778935672e-05,
+            "epoch": 2.205027106949236,
+            "step": 560
+          },
+          {
+            "loss": 1.3189,
+            "grad_norm": 1.971457600593567,
+            "learning_rate": 1.5906127910115415e-05,
+            "epoch": 2.244455396747166,
+            "step": 570
+          },
+          {
+            "loss": 1.246,
+            "grad_norm": 2.0963592529296875,
+            "learning_rate": 1.4382615867968769e-05,
+            "epoch": 2.283883686545096,
+            "step": 580
+          },
+          {
+            "loss": 1.1889,
+            "grad_norm": 1.9517320394515991,
+            "learning_rate": 1.2923462558312826e-05,
+            "epoch": 2.3233119763430263,
+            "step": 590
+          },
+          {
+            "loss": 1.2643,
+            "grad_norm": 2.066624164581299,
+            "learning_rate": 1.1531304594133297e-05,
+            "epoch": 2.362740266140956,
+            "step": 600
+          },
+          {
+            "loss": 1.336,
+            "grad_norm": 1.8233730792999268,
+            "learning_rate": 1.0208657531364019e-05,
+            "epoch": 2.402168555938886,
+            "step": 610
+          },
+          {
+            "loss": 1.2657,
+            "grad_norm": 1.9567687511444092,
+            "learning_rate": 8.957911323410228e-06,
+            "epoch": 2.4415968457368162,
+            "step": 620
+          },
+          {
+            "loss": 1.3015,
+            "grad_norm": 1.9808940887451172,
+            "learning_rate": 7.781326002628991e-06,
+            "epoch": 2.4810251355347464,
+            "step": 630
+          },
+          {
+            "loss": 1.3164,
+            "grad_norm": 1.9545941352844238,
+            "learning_rate": 6.681027596569989e-06,
+            "epoch": 2.5204534253326765,
+            "step": 640
+          },
+          {
+            "loss": 1.3468,
+            "grad_norm": 2.056851863861084,
+            "learning_rate": 5.659004286356045e-06,
+            "epoch": 2.559881715130606,
+            "step": 650
+          },
+          {
+            "loss": 1.2222,
+            "grad_norm": 2.1624834537506104,
+            "learning_rate": 4.717102814144769e-06,
+            "epoch": 2.5993100049285363,
+            "step": 660
+          },
+          {
+            "loss": 1.2594,
+            "grad_norm": 2.0243659019470215,
+            "learning_rate": 3.857025146163073e-06,
+            "epoch": 2.6387382947264664,
+            "step": 670
+          },
+          {
+            "loss": 1.2513,
+            "grad_norm": 2.2450432777404785,
+            "learning_rate": 3.0803253973439696e-06,
+            "epoch": 2.678166584524396,
+            "step": 680
+          },
+          {
+            "loss": 1.2213,
+            "grad_norm": 2.1422832012176514,
+            "learning_rate": 2.388407023123007e-06,
+            "epoch": 2.717594874322326,
+            "step": 690
+          },
+          {
+            "loss": 1.3063,
+            "grad_norm": 2.031156063079834,
+            "learning_rate": 1.782520283468364e-06,
+            "epoch": 2.7570231641202563,
+            "step": 700
+          },
+          {
+            "loss": 1.2409,
+            "grad_norm": 2.401280641555786,
+            "learning_rate": 1.2637599837271419e-06,
+            "epoch": 2.7964514539181864,
+            "step": 710
+          },
+          {
+            "loss": 1.2725,
+            "grad_norm": 2.0981223583221436,
+            "learning_rate": 8.33063496369868e-07,
+            "epoch": 2.8358797437161165,
+            "step": 720
+          },
+          {
+            "loss": 1.2333,
+            "grad_norm": 1.6621544361114502,
+            "learning_rate": 4.91209067207965e-07,
+            "epoch": 2.875308033514046,
+            "step": 730
+          },
+          {
+            "loss": 1.249,
+            "grad_norm": 2.149097204208374,
+            "learning_rate": 2.388144091446498e-07,
+            "epoch": 2.9147363233119763,
+            "step": 740
+          },
+          {
+            "loss": 1.2749,
+            "grad_norm": 2.0821728706359863,
+            "learning_rate": 7.633558600033675e-08,
+            "epoch": 2.9541646131099064,
+            "step": 750
+          },
+          {
+            "loss": 1.2678,
+            "grad_norm": 2.5179197788238525,
+            "learning_rate": 4.0661884293913264e-09,
+            "epoch": 2.9935929029078365,
+            "step": 760
+          },
+          {
+            "train_runtime": 5656.8174,
+            "train_samples_per_second": 2.152,
+            "train_steps_per_second": 0.135,
+            "total_flos": 1.631625180162048e+17,
+            "train_loss": 1.4767101621377499,
+            "epoch": 3.0,
+            "step": 762
+          }
+        ],
+        "git_commit": "3632b8f553dc20317dbc25181471cbb540d7408c",
+        "driver": "580.126.09\n580.126.09",
+        "sample_order_sha256_by_epoch": [
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+          "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+        ],
+        "adapter_sha256": "473e2b7e445fc0e6ac10e3c69deaa7e1e5cc6385f22d141b250bdeaea04c8a0c",
+        "resume_source_sha256": "45437218fe488e0854bbd7a5f1c92045dc1167d0976b08ffb4f931b52e9e6f9d"
+      },
+      "integrity": {
+        "epoch": 3.0,
+        "global_steps": 762,
+        "samples_seen": 12174,
+        "adapter_sha256": "473e2b7e445fc0e6ac10e3c69deaa7e1e5cc6385f22d141b250bdeaea04c8a0c",
+        "sample_order_sha256_by_epoch": [
+          "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+          "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+          "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+        ],
+        "checkpoints": {
+          "127": {
+            "step": 127,
+            "epoch": 0.5007392804337112,
+            "samples_seen": 2032,
+            "adapter_sha256": "2acd52b2f5e0d2721fbc957e76f0d6faf121adda8b3ba7b266c3e8ccf528157e"
+          },
+          "254": {
+            "step": 254,
+            "epoch": 1.0,
+            "samples_seen": 4058,
+            "adapter_sha256": "65207372fc2c53e3f24458db378583073c938c0c80dab055b4d321c1821a1575"
+          },
+          "381": {
+            "step": 381,
+            "epoch": 1.5007392804337112,
+            "samples_seen": 6090,
+            "adapter_sha256": "8987c0e6935b754d1c1bb578ed2da962b8666fad50faffb00c710396a1ed58a3"
+          },
+          "508": {
+            "step": 508,
+            "epoch": 2.0,
+            "samples_seen": 8116,
+            "adapter_sha256": "988934bf269ceb68a60a56fec80b4e94e8c37ba6639f7731ea8bfbff02e37b7f"
+          },
+          "635": {
+            "step": 635,
+            "epoch": 2.500739280433711,
+            "samples_seen": 10148,
+            "adapter_sha256": "ad0504b9868e185796ffffb49067f5011854dec52b4b4594051d0f91162adc3b"
+          },
+          "762": {
+            "step": 762,
+            "epoch": 3.0,
+            "samples_seen": 12174,
+            "adapter_sha256": "473e2b7e445fc0e6ac10e3c69deaa7e1e5cc6385f22d141b250bdeaea04c8a0c"
+          }
+        },
+        "local_sha256_files_verified": 121,
+        "volume_sha256_files_verified": 121,
+        "volume_sha256": {
+          "checkpoint-127/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-127/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-127/adapter_model.safetensors": "2acd52b2f5e0d2721fbc957e76f0d6faf121adda8b3ba7b266c3e8ccf528157e",
+          "checkpoint-127/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-127/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-127/complete.json": "14b9a26f229a3bac38812505e8eeff041a29fcc9ad41307bd0619adf1593c6ed",
+          "checkpoint-127/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-127/rng_state.pth": "d74af8fe0e82882bdacb0b3369839de0dd403ba882105ffa2032781b595fbaaa",
+          "checkpoint-127/sample_order.json": "34c84c2ab1c3411d6596d8ba7e2ec38cc2ea02b3605a0364101c3c0410a7aef0",
+          "checkpoint-127/scheduler.pt": "8fb277c53d0b950c373df2214a790c3729349ab88a699a76e1c08f53a669c3b8",
+          "checkpoint-127/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-127/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-127/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-127/trainer_state.json": "5a4c35c277fb60dd7315b5481826bc74317511b1258584250fa8bf879f723aee",
+          "checkpoint-127/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-127/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "checkpoint-18/adapter_config.json": "7b28edee6ce6023870d754a7699c5db9affd698116bfdd1716757229123011e4",
+          "checkpoint-18/adapter_model.safetensors": "1afdba8505203535b96b0f4272703502eb411a758aecae50ff7bf4b847c4ce49",
+          "checkpoint-18/complete.json": "4f8365a7c646300f3a821d06bb22ee35571c9cde2faf2e5e53ec84a0d174021d",
+          "checkpoint-18/rng_state.pth": "e77ad828e3eef4e48861533f813a060e9f32ff09b2d239928e952ed94f9dad6f",
+          "checkpoint-18/sample_order.json": "d26edb40b93244c9749eb4cdd991a883d2347ba9689d9a33d25e75c8f4dd3057",
+          "checkpoint-18/scheduler.pt": "9ee51313524b1fbca171f14a87f0b775f18d7b175c8ef4465fa98e86594b1190",
+          "checkpoint-18/trainer_state.json": "40ee9460134d329b22487f59ba4d2d6e1e046c122b5f318e5129b96951c029f4",
+          "checkpoint-254/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-254/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-254/adapter_model.safetensors": "65207372fc2c53e3f24458db378583073c938c0c80dab055b4d321c1821a1575",
+          "checkpoint-254/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-254/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-254/complete.json": "be2dd164fa5c1e633cf543e88cec1cd3864eba86f323a91ce0bc357c16059d77",
+          "checkpoint-254/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-254/rng_state.pth": "80a00b73cdb7afd5435aa3bcf54c419020f34d4443063abae3acb9be050ca9e9",
+          "checkpoint-254/sample_order.json": "36f7f7fb7fea0f50f7751062793ace37a49f878dbda89316e785a7285c259ebc",
+          "checkpoint-254/scheduler.pt": "f3804fb5805fc13c6de863352f45bbdb72960357e3c481a852d0a42907e54a4c",
+          "checkpoint-254/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-254/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-254/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-254/trainer_state.json": "fe638c4bb93246fd0c8568ae243f620c1bea3779611b76b52a7195df00d92899",
+          "checkpoint-254/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-254/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "checkpoint-381/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-381/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-381/adapter_model.safetensors": "8987c0e6935b754d1c1bb578ed2da962b8666fad50faffb00c710396a1ed58a3",
+          "checkpoint-381/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-381/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-381/complete.json": "df0edb982a7e02838de83d6968471dd795a70704b5b70661b9250ffc468bae14",
+          "checkpoint-381/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-381/rng_state.pth": "7d553a9db5a07f0b18cda26267b0539e1febbb2bf504698a6c7a36bb0282e26a",
+          "checkpoint-381/sample_order.json": "57c423965cd6bb31f4543b0cc25800527249692ab695676f89ecd5cca9781594",
+          "checkpoint-381/scheduler.pt": "ce298a8eb6db5840509eca04e3f68a6835c7ce3c270d95637d050ae962894375",
+          "checkpoint-381/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-381/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-381/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-381/trainer_state.json": "b6f67722b3bb21f8c859f78363a1b78c8f6534d84a1ebe3917228f13365d6f9f",
+          "checkpoint-381/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-381/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "checkpoint-508/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-508/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-508/adapter_model.safetensors": "988934bf269ceb68a60a56fec80b4e94e8c37ba6639f7731ea8bfbff02e37b7f",
+          "checkpoint-508/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-508/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-508/complete.json": "d613e6bf3e7f4fb1d2c837f81e0d1651b59515ffd075ce7a2e7d25784a5c6d89",
+          "checkpoint-508/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-508/rng_state.pth": "da6b89f97b62dc6126ec58832128994b6d7fdd83c5d01c164ed38cec21953376",
+          "checkpoint-508/sample_order.json": "93bf08f90b39dcc1c5c8bdfc2be6b5b5b476757c0530d7ff948106bbf39b010e",
+          "checkpoint-508/scheduler.pt": "28bc5aa2020eb16e6ca7439978ab2624cf2cfd76ceb7c079d84ca207a7e9f116",
+          "checkpoint-508/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-508/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-508/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-508/trainer_state.json": "e0fd25c2c0998c8c016b3adf1e08ac1f2998f44ca05abc5debc183bef1409027",
+          "checkpoint-508/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-508/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "checkpoint-635/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-635/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-635/adapter_model.safetensors": "ad0504b9868e185796ffffb49067f5011854dec52b4b4594051d0f91162adc3b",
+          "checkpoint-635/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-635/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-635/complete.json": "5801291e744d654808f421a0bcb355642e4347819782b963087128df0fa5e3c0",
+          "checkpoint-635/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-635/rng_state.pth": "dff32bdd8b86c3a22f63ec213e7ede8096c707cc6ba597396e7ac66b75871991",
+          "checkpoint-635/sample_order.json": "ba998047ac7fa594853a0ec420a32fbcc21351d00e3803662f90a77d9a055c3f",
+          "checkpoint-635/scheduler.pt": "9dd1e9952fd4e6ae9c351814214e9718373926592a0327e8763096e3648cb187",
+          "checkpoint-635/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-635/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-635/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-635/trainer_state.json": "7e479a16babb204b6eb809c2750d244c9a0aea9ec674d359b84e8dfd14fa0c76",
+          "checkpoint-635/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-635/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "checkpoint-762/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "checkpoint-762/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "checkpoint-762/adapter_model.safetensors": "473e2b7e445fc0e6ac10e3c69deaa7e1e5cc6385f22d141b250bdeaea04c8a0c",
+          "checkpoint-762/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "checkpoint-762/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "checkpoint-762/complete.json": "3d28b66eb3acd9ce9f821faf2f246569ac8f5d1d0fe8368a46470bd05021f709",
+          "checkpoint-762/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "checkpoint-762/rng_state.pth": "498c592eb832beffb3ffbb0e34beb4a54ef2b8d8c6e1e3570cfee7f983ef1bd2",
+          "checkpoint-762/sample_order.json": "0283402aa9d55e1ca4b4849a33ac32ab9f0a664e20becdc69ded8670638c5694",
+          "checkpoint-762/scheduler.pt": "9ac33887a1a1181dfb3ccb4a6e6e2b35f509ce781ad8df8865fd011fdf8f25f2",
+          "checkpoint-762/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "checkpoint-762/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "checkpoint-762/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "checkpoint-762/trainer_state.json": "fbe9b07371941236cb2d4399952fbebfdcf8500973a0036d550a71f0e5e32688",
+          "checkpoint-762/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "checkpoint-762/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "final_adapter/README.md": "ad13fb874f34158c3f1c4b56f19ccf0999dfc355d97757ca79b25b2771364067",
+          "final_adapter/adapter_config.json": "5d57ab56d05037421cb40f3d6d63cc7feece78f75d2844ad6bed467b89b08fbf",
+          "final_adapter/adapter_model.safetensors": "473e2b7e445fc0e6ac10e3c69deaa7e1e5cc6385f22d141b250bdeaea04c8a0c",
+          "final_adapter/added_tokens.json": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "final_adapter/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "final_adapter/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "final_adapter/special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "final_adapter/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "final_adapter/tokenizer_config.json": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "final_adapter/training_args.bin": "8ab2b9cbaa259588f61809d14a795e25d89519bf38fa399bc6ee826863a6ed9e",
+          "final_adapter/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "interrupted.json": "2ba70576eafe3e479255d67e45d2873838e682c650966091ee3c050161e5c568",
+          "linux_resume_hardware.json": "3e9c3173c67a5079162abccbf911b65237cddc1447935149bbb75d869e81e387",
+          "run_config.json": "3d019ff2093818f67b4a7334b38e1960b7669876c78f668d33839938da914f92",
+          "run_config.modal-source.json": "1c1850fe4a802be467092af82b463cd4892dcece4dc53f37a0b88d08311e50bd",
+          "run_summary.json": "eff8aa70d63114aa3362f5e0f4249a52604c672817e3ac33272151033377da94",
+          "sample_order.json": "0283402aa9d55e1ca4b4849a33ac32ab9f0a664e20becdc69ded8670638c5694",
+          "task_state.json": "0cb87b61f0afab118ac222a0af92bc06c579959aeea208461294d16becf11b39"
+        }
+      },
+      "execution_platform": "GPUHome Linux A100",
+      "persistent_output_path": "/root/rivermind-data/nlp-4058/sft/runs/qwen/empathy/seed-44",
+      "continuation": {
+        "source_workspace": "ronghuang1997",
+        "source_checkpoint": "checkpoint-18",
+        "resume_source_sha256": "45437218fe488e0854bbd7a5f1c92045dc1167d0976b08ffb4f931b52e9e6f9d",
+        "hardware": {
+          "source": {
+            "driver": "620.70.06",
+            "gpu_memory_gib": 39.52
+          },
+          "destination": {
+            "driver": "580.126.09",
+            "gpu_memory_gib": 39.493
+          },
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "checkpoint": "checkpoint-18"
+        }
+      },
+      "local_backup": "runs/gpuhome-4058-seed44/runs/qwen/empathy/seed-44",
+      "resume_source_modal_app": "ap-gPSnzBa2SMaI5nOhwZ91vZ",
+      "source_volume_path": "runs/qwen/empathy/seed-44"
     },
     {
       "model": "qwen",
@@ -19418,6 +20333,20 @@
   "seed44_matched_groups": {
     "llama": {
       "model": "llama",
+      "seed": 44,
+      "conditions": [
+        "original",
+        "neutral",
+        "empathy"
+      ],
+      "sample_order_sha256_by_epoch": [
+        "4cb5c7a00d9f1f00ad0102dc83f43288ec3a7fbbfb34bd53a716b4c45427f681",
+        "af258d29ff64bb79d64d089ea3d0a816e2aa7ddd3f47ed91d46d961111d21c98",
+        "b2ff9e1369328c27efa5418d4d7349a020a1608aed4d3f94bceb6f35fb67f03e"
+      ]
+    },
+    "qwen": {
+      "model": "qwen",
       "seed": 44,
       "conditions": [
         "original",
