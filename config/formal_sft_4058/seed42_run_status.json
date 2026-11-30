@@ -15096,8 +15096,36 @@
       "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
       "condition": "neutral",
       "seed": 44,
-      "status": "pending",
-      "volume_path": "runs/llama/neutral/seed-44"
+      "status": "checkpointed",
+      "volume_path": "runs/llama/neutral/seed-44",
+      "interrupted_attempts": [
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-GzVXUiFhO2GlUgzDRJ0SNG",
+          "call_id": "fc-01M8P3MRG677W4TCMQ33TJCPZ3",
+          "volume_path": "runs/llama/neutral/seed-44",
+          "resume_checkpoint": "checkpoint-508",
+          "status": "worker_stopped",
+          "modal_status": "TERMINATED",
+          "global_steps": 508,
+          "epoch": 2.0,
+          "samples_seen": 8116,
+          "resume_sha256": {
+            "checkpoint-508/complete.json": "d613e6bf3e7f4fb1d2c837f81e0d1651b59515ffd075ce7a2e7d25784a5c6d89",
+            "checkpoint-508/adapter_model.safetensors": "1ba5e969401593022e80937f1316139e5b23f7aa0505abd944ff8648476c9cf7",
+            "checkpoint-508/adapter_config.json": "f72034d8bcfd549c28db909fe000ba8b25161a484aeb896cdf9e7124a09a91f7",
+            "checkpoint-508/optimizer.pt": "b46ff7488f38cb5814bbdc6d307cfc0123ecc369d38f8c5ab676ed7fcea9b5a3",
+            "checkpoint-508/scheduler.pt": "28bc5aa2020eb16e6ca7439978ab2624cf2cfd76ceb7c079d84ca207a7e9f116",
+            "checkpoint-508/rng_state.pth": "8b035e29cd4f7d3112ad197a6601ce76a57d32de6800dabf1577d90b070780cd",
+            "checkpoint-508/trainer_state.json": "4fe9eb5be8931b1d3d15aa43c580c1b9f7a9b7c144a1710376c535f8b00835de",
+            "checkpoint-508/sample_order.json": "93bf08f90b39dcc1c5c8bdfc2be6b5b5b476757c0530d7ff948106bbf39b010e",
+            "run_config.json": "04f0f0bd4c2648fdc6f25de56372d3ba504a906f9341ce93d0d82f43c1e5fa57"
+          }
+        }
+      ],
+      "workspace": "reginahuang-ng",
+      "modal_app": "ap-GzVXUiFhO2GlUgzDRJ0SNG",
+      "resume_checkpoint": "checkpoint-508"
     },
     {
       "model": "llama",
@@ -15114,8 +15142,36 @@
       "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
       "condition": "original",
       "seed": 44,
-      "status": "pending",
-      "volume_path": "runs/llama/original/seed-44"
+      "status": "checkpointed",
+      "volume_path": "runs/llama/original/seed-44",
+      "interrupted_attempts": [
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-CFzEJ4ADooVN48ZjRtxePQ",
+          "call_id": "fc-01M8P3HMEX5PJGY8SSF4DSF0QH",
+          "volume_path": "runs/llama/original/seed-44",
+          "resume_checkpoint": "checkpoint-508",
+          "status": "worker_stopped",
+          "modal_status": "TERMINATED",
+          "global_steps": 508,
+          "epoch": 2.0,
+          "samples_seen": 8116,
+          "resume_sha256": {
+            "checkpoint-508/complete.json": "d613e6bf3e7f4fb1d2c837f81e0d1651b59515ffd075ce7a2e7d25784a5c6d89",
+            "checkpoint-508/adapter_model.safetensors": "2b4e9803f96b1c225a499249bd08cc81dd14494c0d237dc71ef04714cbbf7016",
+            "checkpoint-508/adapter_config.json": "ffae1570eea4146039fc8fbc70f93b137b5d91f4f35379df849ec0a40c6dfae2",
+            "checkpoint-508/optimizer.pt": "cf0fe6c5951427a173248f68c05da81576c1318f093abe7f1b81bd7aabec9833",
+            "checkpoint-508/scheduler.pt": "28bc5aa2020eb16e6ca7439978ab2624cf2cfd76ceb7c079d84ca207a7e9f116",
+            "checkpoint-508/rng_state.pth": "a0922276ae2551de572568ea97f2328cb1238a083e82bde08a8e41ffbd674166",
+            "checkpoint-508/trainer_state.json": "07abc63ce5a99d9f2cc64b7d1edc3b90cdece24e09cf58c65fb8185fab55cc6f",
+            "checkpoint-508/sample_order.json": "93bf08f90b39dcc1c5c8bdfc2be6b5b5b476757c0530d7ff948106bbf39b010e",
+            "run_config.json": "b498bba69bfc67e221156e52f18084b74d6c7eb299a6323f8fc93299c89d41db"
+          }
+        }
+      ],
+      "workspace": "reginahuang-ng",
+      "modal_app": "ap-CFzEJ4ADooVN48ZjRtxePQ",
+      "resume_checkpoint": "checkpoint-508"
     },
     {
       "model": "mistral",
