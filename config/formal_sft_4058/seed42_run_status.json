@@ -8018,7 +8018,25 @@
       "condition": "original",
       "seed": 43,
       "status": "pending",
-      "volume_path": "runs/qwen/original/seed-43"
+      "volume_path": "runs/qwen/original/seed-43",
+      "archived_attempts": [
+        {
+          "workspace": "ronghuang1997",
+          "app_id": "ap-PJTfu05Fe70pGX41cYeq6b",
+          "call_id": "fc-01M8N5CR6YZA6N1B4AYAWF11Q8",
+          "status": "failed",
+          "highest_logged_optimizer_step": 89,
+          "complete_checkpoint": false,
+          "reason": "The initial A100 SXM4 40GB worker stopped before the first scheduled checkpoint; Modal subsequently assigned an A100 SXM4 80GB, which the hardware guard rejected.",
+          "volume_archive": "archived-attempts/qwen/original/seed-43-20261130T030450Z",
+          "volume_sha256": {
+            "run_config.json": "0449705b57479d93698ffb20f92fdea46a478756be02fa6c8fa5f70e31d50c08",
+            "task_state.json": "15eaed87424eec919ca23235c89221732e143a7008a32b51311c6214b4ccf942"
+          },
+          "local_redacted_log_sha256": "02a46619bb79148335d764bcb9a83592f2022fbb6ac97938fe7e5f0abd3c4871",
+          "verified_at": "2026-11-30T03:16:36.892005+00:00"
+        }
+      ]
     },
     {
       "model": "llama",
