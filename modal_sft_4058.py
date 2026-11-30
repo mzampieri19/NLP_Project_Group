@@ -376,8 +376,12 @@ def _continue_detached_batch(manifest: dict):
                            for c in sft.CONDITIONS):
                         print(json.dumps(sft.verify_matched_group(OUTPUT, model, seed)), flush=True)
                 except Exception as exc:
+                    # Modal may return an empty wrapper message for a worker-side
+                    # hardware rejection. A single retry is safe because the worker
+                    # output directory is checked before every submission and its
+                    # own lock prevents duplicate training.
                     if (launched_here and not run.get("hardware_retry")
-                            and "Expected NVIDIA A100-SXM4-40GB, got" in str(exc)):
+                            and not (OUTPUT / "runs" / model / condition / f"seed-{seed}" / "run_summary.json").is_file()):
                         jobs.insert(0, {**run, "hardware_retry": True})
                     else:
                         failures.append(f"{model}/{condition}: {exc}")
