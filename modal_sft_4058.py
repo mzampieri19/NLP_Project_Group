@@ -418,6 +418,38 @@ def continue_batch(manifest_path: str):
     print(_continue_detached_batch.remote(manifest))
 
 
+@app.function(**controller, timeout=300)
+def archive_unfinished_attempts(items: list[dict]):
+    """Archive failed runs that have no complete checkpoint before retrying."""
+    from datetime import datetime, timezone
+
+    sft = pipeline()
+    outputs.reload()
+    archived = []
+    for item in items:
+        model, condition, seed = item['model'], item['condition'], item['seed']
+        source = OUTPUT / 'runs' / model / condition / f'seed-{seed}'
+        if not source.exists() or (source / 'run_summary.json').is_file():
+            continue
+        if any(sft.checkpoint_complete(path) for path in source.glob('checkpoint-*')):
+            raise RuntimeError(f'An incomplete attempt has a usable checkpoint: {source}')
+        state = source / 'task_state.json'
+        if not state.is_file():
+            raise RuntimeError(f'Cannot classify unfinished attempt: {source}')
+        stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        target = OUTPUT / 'archived-attempts' / model / condition / f'seed-{seed}-{stamp}'
+        target.parent.mkdir(parents=True, exist_ok=False)
+        source.rename(target)
+        archived.append({'source': str(source), 'target': str(target)})
+    outputs.commit()
+    print(json.dumps({'archived': archived}), flush=True)
+
+
+@app.local_entrypoint()
+def archive_failed(items_json: str):
+    print(archive_unfinished_attempts.remote(json.loads(Path(items_json).read_text())))
+
+
 def batch_cap(jobs, worker_timeout=TRAIN_TIMEOUT):
     return (worker_timeout + BOOT_ALLOWANCE) * (
         jobs * GPU_RUN_SECOND + math.ceil(jobs / 2) * CONTROLLER_SECOND
