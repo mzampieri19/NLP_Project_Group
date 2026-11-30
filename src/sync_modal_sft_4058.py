@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 import modal
+from modal.exception import NotFoundError
 from modal.volume import FileEntryType
 
 from formal_sft_4058 import (
@@ -35,6 +36,10 @@ def mirror_runs(volume, prefix, destination, previous):
         }
     except FileNotFoundError:
         # A worker can exit before it creates an output directory.
+        return
+    except NotFoundError as exc:
+        if str(exc) != "No such file or directory":
+            raise
         return
     complete = {Path(name).parent for name in entries if name.endswith("/complete.json")}
     # A local completion marker should be visible only after its checkpoint files.
