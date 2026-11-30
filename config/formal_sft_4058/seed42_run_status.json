@@ -15890,8 +15890,40 @@
       "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
       "condition": "empathy",
       "seed": 44,
-      "status": "pending",
-      "volume_path": "runs/llama/empathy/seed-44"
+      "status": "checkpointed",
+      "volume_path": "runs/llama/empathy/seed-44",
+      "interrupted_attempts": [
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-ScM49ZniK67SkHFHpXSgmR",
+          "call_id": "fc-01M8P9F68VJP79FB80Q09TTCHN",
+          "volume_path": "runs/llama/empathy/seed-44",
+          "resume_checkpoint": "checkpoint-555",
+          "status": "checkpointed_before_timeout",
+          "modal_status": "SUCCESS",
+          "global_steps": 555,
+          "epoch": 2.185312962050271,
+          "samples_seen": 8868,
+          "resume_sha256": {
+            "checkpoint-555/complete.json": "378bf8ca2a82e4a5895c51313164a36b055caa4b368e064097381e5890255a87",
+            "checkpoint-555/adapter_model.safetensors": "d52600c839887b6cf92d48c196e55922024ea32cc562f0882537c65a310bc131",
+            "checkpoint-555/adapter_config.json": "03569b9ae6847c60c3cc33d1e271ed3b3332a7995b1db2b3da9bd08377953756",
+            "checkpoint-555/optimizer.pt": "89c3213dbc9320479eb50d4662d1b932d08d9b11e1f8f3d3e2c131b7e5ce3491",
+            "checkpoint-555/scheduler.pt": "612d96d3836d6ed3f2f0a70d46d7a8fe45f529678ac7bfa7b763fcf9c223b776",
+            "checkpoint-555/rng_state.pth": "e47b292e00bbcd28aac9206059d3b5d85d885b5267edaf46a62b799ebd773169",
+            "checkpoint-555/trainer_state.json": "f7d5513e86422decce8e63a66f2fb59131ed4edae80ca4efcb16ab65abea1e84",
+            "checkpoint-555/sample_order.json": "7047c976051225678d23b882b1ff18d0d7c9ad17f8ab2c279b2a83d99d8c8f4a",
+            "run_config.json": "93ba012a48f080abc5c79eee6fe147e83639b61edb08d34f022ec4fd9d935591",
+            "interrupted.json": "230f836d77d99426124ee5820962f1b29c665d19e8af8fb343829c5bff14da3e"
+          },
+          "gpu_function_seconds": 3931.597036042,
+          "peak_allocated_gib": 19.65,
+          "peak_reserved_gib": 27.014
+        }
+      ],
+      "workspace": "reginahuang-ng",
+      "modal_app": "ap-ScM49ZniK67SkHFHpXSgmR",
+      "resume_checkpoint": "checkpoint-555"
     },
     {
       "model": "llama",
