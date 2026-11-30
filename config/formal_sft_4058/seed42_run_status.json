@@ -17491,8 +17491,40 @@
       "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
       "condition": "empathy",
       "seed": 44,
-      "status": "pending",
-      "volume_path": "runs/mistral/empathy/seed-44"
+      "status": "checkpointed",
+      "volume_path": "runs/mistral/empathy/seed-44",
+      "interrupted_attempts": [
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-Bht1AH5vHnzZwRc9HopWcO",
+          "call_id": "fc-01M8PHHQMQG9DH4JNDJ326FJ64",
+          "volume_path": "runs/mistral/empathy/seed-44",
+          "resume_checkpoint": "checkpoint-85",
+          "status": "checkpointed_before_timeout",
+          "modal_status": "SUCCESS",
+          "global_steps": 85,
+          "epoch": 0.3351404632824051,
+          "samples_seen": 1360,
+          "resume_sha256": {
+            "checkpoint-85/complete.json": "fcc189577540d5d4f767fcc98f6220316fa60b60ab7dcb546c8ffa8091936d88",
+            "checkpoint-85/adapter_model.safetensors": "6056ee112593a65f3c8a7c62b1fcc00b9a063318d9e8b59bb7b5db08de05348d",
+            "checkpoint-85/adapter_config.json": "2a770ea664b6378f8d13aff659aa3dbecfc1e7f1b0fc916c4b15d209280640ec",
+            "checkpoint-85/optimizer.pt": "3d2dd1c00a997f6732c0bf04cabdf763a618d0e77744038099ee1f8e24686a81",
+            "checkpoint-85/scheduler.pt": "a4e4cd194bf9001ae209cb26be45fbff802db07e69dd9c33ead2f648e27333a5",
+            "checkpoint-85/rng_state.pth": "03d5f37223ba40bb5bfd580395b90c611a68a85f72e3b8b1bc21338edb68636b",
+            "checkpoint-85/trainer_state.json": "d7fdd4485c3bcc91bda4854c512280d34fee66946af86658b2498ff71ecefae4",
+            "checkpoint-85/sample_order.json": "69e6681fb0d59d8a730e42d3db43550621bd088685929036f7715d44ec07af62",
+            "run_config.json": "05f74f9210a441b6e39d143680f38b1c2d1bbade100b5ea9edc0bbc07aea8def",
+            "interrupted.json": "03fed692ca3a641007fabb8f2a6e97135d22832e64b3bb12edc1d3e793d7b72a"
+          },
+          "gpu_function_seconds": 570.3644221210001,
+          "peak_allocated_gib": 15.588,
+          "peak_reserved_gib": 16.686
+        }
+      ],
+      "workspace": "reginahuang-ng",
+      "modal_app": "ap-Bht1AH5vHnzZwRc9HopWcO",
+      "resume_checkpoint": "checkpoint-85"
     },
     {
       "model": "mistral",
