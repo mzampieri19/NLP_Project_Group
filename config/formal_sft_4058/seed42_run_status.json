@@ -14306,8 +14306,40 @@
       "revision": "b968826d9c46dd6066d109eabc6255188de91218",
       "condition": "empathy",
       "seed": 44,
-      "status": "pending",
-      "volume_path": "runs/qwen/empathy/seed-44"
+      "status": "checkpointed",
+      "volume_path": "runs/qwen/empathy/seed-44",
+      "interrupted_attempts": [
+        {
+          "workspace": "ronghuang1997",
+          "modal_app": "ap-gPSnzBa2SMaI5nOhwZ91vZ",
+          "call_id": "fc-01M8PM24KA35A5JDAVG54Q14E6",
+          "volume_path": "runs/qwen/empathy/seed-44",
+          "resume_checkpoint": "checkpoint-18",
+          "status": "checkpointed_before_timeout",
+          "modal_status": "SUCCESS",
+          "global_steps": 18,
+          "epoch": 0.07097092163627403,
+          "samples_seen": 288,
+          "resume_sha256": {
+            "checkpoint-18/complete.json": "4f8365a7c646300f3a821d06bb22ee35571c9cde2faf2e5e53ec84a0d174021d",
+            "checkpoint-18/adapter_model.safetensors": "1afdba8505203535b96b0f4272703502eb411a758aecae50ff7bf4b847c4ce49",
+            "checkpoint-18/adapter_config.json": "7b28edee6ce6023870d754a7699c5db9affd698116bfdd1716757229123011e4",
+            "checkpoint-18/optimizer.pt": "d55c7cbfd568c3231eefbe47d70a32c6a71bcc87061b0b038c137b4ee3c8343d",
+            "checkpoint-18/scheduler.pt": "9ee51313524b1fbca171f14a87f0b775f18d7b175c8ef4465fa98e86594b1190",
+            "checkpoint-18/rng_state.pth": "e77ad828e3eef4e48861533f813a060e9f32ff09b2d239928e952ed94f9dad6f",
+            "checkpoint-18/trainer_state.json": "40ee9460134d329b22487f59ba4d2d6e1e046c122b5f318e5129b96951c029f4",
+            "checkpoint-18/sample_order.json": "d26edb40b93244c9749eb4cdd991a883d2347ba9689d9a33d25e75c8f4dd3057",
+            "run_config.json": "1c1850fe4a802be467092af82b463cd4892dcece4dc53f37a0b88d08311e50bd",
+            "interrupted.json": "2ba70576eafe3e479255d67e45d2873838e682c650966091ee3c050161e5c568"
+          },
+          "gpu_function_seconds": 176.955517441,
+          "peak_allocated_gib": 19.156,
+          "peak_reserved_gib": 21.297
+        }
+      ],
+      "workspace": "ronghuang1997",
+      "modal_app": "ap-gPSnzBa2SMaI5nOhwZ91vZ",
+      "resume_checkpoint": "checkpoint-18"
     },
     {
       "model": "qwen",
