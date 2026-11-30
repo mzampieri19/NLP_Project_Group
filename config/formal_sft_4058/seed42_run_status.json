@@ -17556,11 +17556,38 @@
           "gpu_function_seconds": 1929.939248868,
           "peak_allocated_gib": 15.581,
           "peak_reserved_gib": 18.266
+        },
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-53MLzb754iIIYQ7gWDVkAf",
+          "call_id": "fc-01M8PDS3GJY679N2SNDZZJP1V0",
+          "volume_path": "runs/mistral/original/seed-44",
+          "resume_checkpoint": "checkpoint-682",
+          "status": "checkpointed_before_timeout",
+          "modal_status": "SUCCESS",
+          "global_steps": 682,
+          "epoch": 2.6860522424839823,
+          "samples_seen": 10900,
+          "resume_sha256": {
+            "checkpoint-682/complete.json": "51481ad59ecd7e1ffebc7fb856ffa1c0b9d8b0ecb4528ce4bc1fdeba007a66af",
+            "checkpoint-682/adapter_model.safetensors": "ec32cd11f45ef25ec29f96137cd0d23c7dabc72ceadf79cc7c881d585cd05987",
+            "checkpoint-682/adapter_config.json": "3699ce456829a64d8958d206743e5ef3ce3c82ff4939effa09edd51740008ea9",
+            "checkpoint-682/optimizer.pt": "f430ebf79ca4e109a4062d0d0b99863f545e14dba3e8bee079ea1a37cee2a92b",
+            "checkpoint-682/scheduler.pt": "1fbfdbb089d36390fcfc64a6447e535a51189e3dfbbb1af1aeac58002ec4a5d5",
+            "checkpoint-682/rng_state.pth": "8093c6df1d62453cf640db83ac10b503461d91ba068823aaf399c3113f52f830",
+            "checkpoint-682/trainer_state.json": "97938b6c7825f99c07f8c4399ac88f2106d282234e4e13101636c515ae39e9fb",
+            "checkpoint-682/sample_order.json": "fb2cb0eba977d300b30dc47d9d2c04a9bf5ed248620b2e482c3ce13620af0364",
+            "run_config.json": "96db1523378f9aca9d00dd8e15b26d244ecb416a26699e6c646ea113fbae7574",
+            "interrupted.json": "1f91c2b6338aa000eb001af23b6b3b87b1d432a358d2f223c42ba397206f8196"
+          },
+          "gpu_function_seconds": 1495.1128198509998,
+          "peak_allocated_gib": 15.58,
+          "peak_reserved_gib": 17.561
         }
       ],
       "workspace": "reginahuang-ng",
-      "modal_app": "ap-0AgrHbnRgZ9kJMeXRPwxhq",
-      "resume_checkpoint": "checkpoint-456"
+      "modal_app": "ap-53MLzb754iIIYQ7gWDVkAf",
+      "resume_checkpoint": "checkpoint-682"
     }
   ],
   "all_round_containers_released": true,
