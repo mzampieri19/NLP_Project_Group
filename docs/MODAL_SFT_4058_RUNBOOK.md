@@ -118,6 +118,8 @@ modal run --detach --env main modal_sft_4058.py::single_train \
   --limit-seconds "$SFT_TASK_TIMEOUT_SECONDS" --git-commit "$SFT_TRAINING_COMMIT"
 ```
 
+已有单卡 Modal 任务运行时，可用 `continue_batch --manifest-path PATH` 让远程 CPU 控制器接续本轮。清单记录同一 seed 的现有 `prior` 调用（模型、条件、`call_id`）和已按实时额度预留的 `jobs`（模型、条件、`limit_seconds`），并注明 `git_commit`。控制器等任意一个现有调用完成并核验远程结果后补位，最多同时运行两项。启动时使用 `modal run --detach --env main modal_sft_4058.py::continue_batch --manifest-path PATH`。启动前核对两个已授权工作区的活跃 GPU 数量。硬件型号不匹配时，每个排队条件最多重试一次。其他失败会停止提交后续任务，已运行的任务可以完成持久化。
+
 需要在另一台机器补下载时，从报告选出对应的 `volume_path`。把已存在的本地父目录传给 `modal volume get`，它会保留远端目录名，例如 `seed-42`。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
 
 ```bash

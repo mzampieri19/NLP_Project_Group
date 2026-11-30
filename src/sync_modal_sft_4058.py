@@ -29,9 +29,13 @@ def write_atomic(path, data):
 
 
 def mirror_runs(volume, prefix, destination, previous):
-    entries = {
-        entry.path: entry for entry in volume.iterdir(prefix) if entry.type == FileEntryType.FILE
-    }
+    try:
+        entries = {
+            entry.path: entry for entry in volume.iterdir(prefix) if entry.type == FileEntryType.FILE
+        }
+    except FileNotFoundError:
+        # A worker can exit before it creates an output directory.
+        return
     complete = {Path(name).parent for name in entries if name.endswith("/complete.json")}
     # A local completion marker should be visible only after its checkpoint files.
     for name in sorted(entries, key=lambda name: (name.endswith("/complete.json"), name)):

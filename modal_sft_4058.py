@@ -322,6 +322,98 @@ def single_train(model: str, condition: str, seed: int, limit_seconds: int, git_
     ))
 
 
+@app.function(**controller, timeout=OVERNIGHT_TIMEOUT)
+def _continue_detached_batch(manifest: dict):
+    """Fill the two slots as existing single-run calls finish."""
+    sft = pipeline()
+    from modal.exception import TimeoutError as CallPending
+    from modal.types import InputStatus
+
+    seed, prior, jobs = (manifest[key] for key in ("seed", "prior", "jobs"))
+    jobs = list(jobs)
+    pairs = [(row["model"], row["condition"]) for row in [*prior, *jobs]]
+    if (
+        seed not in sft.SEEDS or not 0 < len(prior) <= 2 or not jobs
+        or len(pairs) != len(set(pairs))
+        or any(model not in sft.MODELS or condition not in sft.CONDITIONS for model, condition in pairs)
+        or any(not SAVE_ALLOWANCE * 2 < job["limit_seconds"] <= TRAIN_TIMEOUT for job in jobs)
+    ):
+        raise ValueError("Invalid detached batch manifest")
+
+    active = [(run, modal.FunctionCall.from_id(run["call_id"]), False) for run in prior]
+    owner = acquire_controller_lock()
+    models = {model for model, _ in pairs}
+    failures = []
+    try:
+        for model in sorted(models):
+            check_preparation(sft, model)
+        print(json.dumps({"status": "watching", "controller_call": owner, "seed": seed,
+                          "prior": prior, "queued": jobs}), flush=True)
+        while active or (jobs and not failures):
+            for run, call, launched_here in active[:]:
+                model, condition = run["model"], run["condition"]
+                try:
+                    if launched_here:
+                        try:
+                            call.get(timeout=0)
+                        except CallPending:
+                            continue
+                    else:
+                        # The submitting local process can consume the call's return value.
+                        graph = call.get_call_graph()
+                        inputs = [item.status for item in graph if item.function_call_id == call.object_id]
+                        if not inputs or InputStatus.PENDING in inputs:
+                            continue
+                        if inputs != [InputStatus.SUCCESS]:
+                            raise RuntimeError(f"Modal terminal state: {[status.name for status in inputs]}")
+                    outputs.reload()
+                    path = OUTPUT / "runs" / model / condition / f"seed-{seed}"
+                    summary = sft.verify_final_adapter(path)
+                    print(json.dumps({"status": "saved", "seed": seed, "model": model,
+                                      "condition": condition, "call_id": call.object_id,
+                                      "steps": summary["global_steps"]}), flush=True)
+                    if all((path.parent.parent / c / path.name / "run_summary.json").is_file()
+                           for c in sft.CONDITIONS):
+                        print(json.dumps(sft.verify_matched_group(OUTPUT, model, seed)), flush=True)
+                except Exception as exc:
+                    if (launched_here and not run.get("hardware_retry")
+                            and "Expected NVIDIA A100-SXM4-40GB, got" in str(exc)):
+                        jobs.insert(0, {**run, "hardware_retry": True})
+                    else:
+                        failures.append(f"{model}/{condition}: {exc}")
+                active.remove((run, call, launched_here))
+            while jobs and len(active) < 2 and not failures:
+                job = jobs.pop(0)
+                model, condition = job["model"], job["condition"]
+                outputs.reload()
+                path = OUTPUT / "runs" / model / condition / f"seed-{seed}"
+                if (path / "run_summary.json").is_file():
+                    sft.verify_final_adapter(path)
+                    continue
+                marker = f"batch-submit:{owner}:{model}:{condition}:{int(bool(job.get('hardware_retry')))}"
+                if not locks.put(marker, True, skip_if_exists=True):
+                    raise RuntimeError(f"A previous submission needs reconciliation for {model}/{condition}")
+                limit = job["limit_seconds"]
+                call = _single_train_worker.with_options(timeout=limit).spawn(
+                    model, condition, seed, limit, manifest["git_commit"],
+                )
+                active.append((job, call, True))
+                print(json.dumps({"status": "submitted", "seed": seed, "model": model,
+                                  "condition": condition, "call_id": call.object_id}), flush=True)
+            if active:
+                time.sleep(20)
+        if failures:
+            raise RuntimeError(f"Batch stopped after remaining workers settled: {failures}")
+    finally:
+        locks.pop("gpu-controller", None)
+
+
+@app.local_entrypoint()
+def continue_batch(manifest_path: str):
+    manifest = json.loads(Path(manifest_path).read_text())
+    print(_continue_detached_batch.remote(manifest))
+
+
 def batch_cap(jobs, worker_timeout=TRAIN_TIMEOUT):
     return (worker_timeout + BOOT_ALLOWANCE) * (
         jobs * GPU_RUN_SECOND + math.ceil(jobs / 2) * CONTROLLER_SECOND
