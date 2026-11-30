@@ -443,12 +443,25 @@ def continue_batch(manifest_path: str):
 def archive_unfinished_attempts(items: list[dict]):
     """Archive failed runs that have no complete checkpoint before retrying."""
     from datetime import datetime, timezone
+    from modal.types import InputStatus
 
     sft = pipeline()
     outputs.reload()
     archived = []
     for item in items:
         model, condition, seed = item['model'], item['condition'], item['seed']
+        if model not in sft.MODELS or condition not in sft.CONDITIONS or seed not in sft.SEEDS:
+            raise ValueError('Unknown formal training condition')
+        lock = f'train:{model}:{condition}:{seed}'
+        call_id = item.get('call_id')
+        lock_owner = locks.get(lock)
+        if call_id is not None:
+            graph = modal.FunctionCall.from_id(call_id).get_call_graph()
+            matches = list(matching_call_inputs(graph, call_id))
+            if len(matches) != 1 or matches[0].status not in (InputStatus.FAILURE, InputStatus.TERMINATED, InputStatus.TIMEOUT):
+                raise RuntimeError(f'Call {call_id} is not confirmed failed')
+        if lock_owner is not None and lock_owner != call_id:
+            raise RuntimeError(f'The lock for {model}/{condition}/{seed} belongs to a different call')
         source = OUTPUT / 'runs' / model / condition / f'seed-{seed}'
         if not source.exists() or (source / 'run_summary.json').is_file():
             continue
@@ -459,10 +472,18 @@ def archive_unfinished_attempts(items: list[dict]):
             raise RuntimeError(f'Cannot classify unfinished attempt: {source}')
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
         target = OUTPUT / 'archived-attempts' / model / condition / f'seed-{seed}-{stamp}'
-        target.parent.mkdir(parents=True, exist_ok=False)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if target.exists():
+            raise FileExistsError(target)
         source.rename(target)
         archived.append({'source': str(source), 'target': str(target)})
     outputs.commit()
+    for item in items:
+        if item.get('call_id') is None:
+            continue
+        lock = f"train:{item['model']}:{item['condition']}:{item['seed']}"
+        if locks.get(lock) == item['call_id']:
+            locks.pop(lock, None)
     print(json.dumps({'archived': archived}), flush=True)
 
 
