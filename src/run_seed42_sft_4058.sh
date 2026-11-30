@@ -30,13 +30,13 @@ verify_final_adapter(Path(sys.argv[1]))
 PY
     return
   fi
-  set --
+  local -a trainer=(src/formal_sft_4058.py train --micro-batch 1)
   if [[ -d "$output" ]]; then
-    set -- --resume
+    trainer=(-m src.resume_sft_4058_linux)
   fi
-  CUDA_VISIBLE_DEVICES="$gpu" HF_HUB_OFFLINE=1 python -u src/formal_sft_4058.py train \
-    --root "$root" --model "$model" --condition "$condition" --seed 42 --micro-batch 1 \
-    "$@" >> "$root/logs/$model-$condition-seed-42.log" 2>&1
+  CUDA_VISIBLE_DEVICES="$gpu" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+    python -u "${trainer[@]}" --root "$root" --model "$model" --condition "$condition" \
+    --seed 42 >> "$root/logs/$model-$condition-seed-42.log" 2>&1
 }
 
 run_pair() {

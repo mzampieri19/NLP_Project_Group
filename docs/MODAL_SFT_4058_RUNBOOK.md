@@ -118,7 +118,7 @@ modal run --detach --env main modal_sft_4058.py::single_train \
   --limit-seconds "$SFT_TASK_TIMEOUT_SECONDS" --git-commit "$SFT_TRAINING_COMMIT"
 ```
 
-已有单卡 Modal 任务运行时，可用 `continue_batch --manifest-path PATH` 让远程 CPU 控制器接续本轮。清单记录同一 seed 的现有 `prior` 调用（模型、条件、`call_id`）和已按实时额度预留的 `jobs`（模型、条件、`limit_seconds`），并注明 `git_commit`。控制器等任意一个现有调用完成并核验远程结果后补位，最多同时运行两项。启动时使用 `modal run --detach --env main modal_sft_4058.py::continue_batch --manifest-path PATH`。启动前核对两个已授权工作区的活跃 GPU 数量。硬件型号不匹配时，每个排队条件最多重试一次。其他失败会停止提交后续任务，已运行的任务可以完成持久化。
+已有单卡 Modal 任务运行时，可用 `continue_batch --manifest-path PATH` 让远程 CPU 控制器接续本轮。清单记录同一 seed 的现有 `prior` 调用（模型、条件、`call_id`）和已按实时额度预留的 `jobs`（模型、条件、`limit_seconds`），并注明 `git_commit`。控制器等任意一个现有调用结束并核验远程结果后补位，最多同时运行两项。如果为某项训练预留一次续训，在该项设置 `resume_limit_seconds`，并在提交前把它计入本轮资源预留。控制器仅在时间上限触发且完整断点已保存时提交这次续训。启动时使用 `modal run --detach --env main modal_sft_4058.py::continue_batch --manifest-path PATH`。启动前核对两个已授权工作区的活跃 GPU 数量。新任务在写入输出目录前失败时最多重试一次，以兼容 GPU 型号分配错误。其他失败会停止提交后续任务，已运行的任务可以完成持久化。
 
 需要在另一台机器补下载时，从报告选出对应的 `volume_path`。把已存在的本地父目录传给 `modal volume get`，它会保留远端目录名，例如 `seed-42`。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
 
@@ -189,7 +189,15 @@ bash src/run_seed42_sft_4058.sh "$SFT_ROOT"
 
 双卡跑完 seed 42 的 9 次训练可用 `bash src/run_seed42_sft_4058.sh "$SFT_ROOT"`。启动器从 Qwen 配对开始，第二轮并行跑 Qwen Original 和 Llama Reduced，完成各模型后核对三组采样顺序。Qwen 评测推理由独立流程交接。启动器已验证调用顺序，普通 Linux 双卡尚待实测。
 
-中断后用同一条 `train` 命令加 `--resume`。第三个条件成功后运行 `python src/formal_sft_4058.py verify-group --model qwen --seed 42 --root "$SFT_ROOT"`。用 `python src/report_sft_4058_runs.py --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
+有完整断点时，用下面的 Linux 续训入口替换 `train --resume`。它使用与 Modal 相同的采样保护：先用冻结的 CPU 报告比对完整采样顺序和已处理前缀，再为恢复后的每个 batch 核对样本 ID。`--root` 必须指向可持久化目录。训练恢复已通过 CPU 回归测试，目标 Linux A100 上的 CUDA 恢复仍需实测。
+
+```bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  python -m src.resume_sft_4058_linux --root "$SFT_ROOT" \
+  --model qwen --condition original --seed 43
+```
+
+第三个条件成功后运行 `python src/formal_sft_4058.py verify-group --model qwen --seed 43 --root "$SFT_ROOT"`。用 `python src/report_sft_4058_runs.py --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
 
 如果使用此前已校验的 Modal 缓存、相同的锁定环境及现有 smoke 报告，复制相应目录并执行 `validate-cache` 后可以直接运行缺少的条件。无需重复下载、重做分词或重跑 smoke。例如，下列命令只用于此前从未启动的 Mistral Enhanced seed 42：
 
@@ -200,7 +208,7 @@ CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
   --model mistral --condition empathy --seed 42 --micro-batch 1
 ```
 
-如果这个条件已有完整中断断点，使用相同命令并加 `--resume`；如果已有 `run_summary.json`，先校验最终权重并跳过这项训练。保持单任务单张 A100 40GB，先补齐同一模型的 seed 42 三组，再开始 43 和 44。其他平台的 CUDA 恢复仍须在目标机验证。
+如果这个条件已有完整中断断点，使用上述 Linux 续训入口；如果已有 `run_summary.json`，先校验最终权重并跳过这项训练。保持单任务单张 A100 40GB，按 seed 42、43、44 的顺序补齐每个模型的三个条件。
 
 ## 首批结果与验收记录
 
