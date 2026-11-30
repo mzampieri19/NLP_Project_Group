@@ -11040,8 +11040,50 @@
       "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
       "condition": "neutral",
       "seed": 43,
-      "status": "pending",
-      "volume_path": "runs/mistral/neutral/seed-43"
+      "status": "checkpointed",
+      "volume_path": "runs/mistral/neutral/seed-43",
+      "workspace": "ronghuang1997",
+      "modal_app": "ap-3bzlgyR3jtb3OVcORUe59W",
+      "resume_checkpoint": "checkpoint-47",
+      "interrupted_attempts": [
+        {
+          "workspace": "ronghuang1997",
+          "modal_app": "ap-3bzlgyR3jtb3OVcORUe59W",
+          "call_id": "fc-01M8NPKAYR326N1390TDJ9K2BP",
+          "volume_path": "runs/mistral/neutral/seed-43",
+          "resume_checkpoint": "checkpoint-47",
+          "status": "checkpointed_before_timeout",
+          "global_steps": 47,
+          "epoch": 0.18531296205027106,
+          "samples_seen": 752,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "gpu_function_seconds": 323.828394314,
+          "peak_allocated_gib": 15.09,
+          "peak_reserved_gib": 17.127,
+          "sample_order_prefix_sha256": "a39a09ffb6433c4c68bb0ed1799fd0f0488e58416ef2be76194e0b8dde4cf8e1",
+          "checkpoints": {
+            "47": {
+              "step": 47,
+              "epoch": 0.18531296205027106,
+              "samples_seen": 752,
+              "adapter_sha256": "ce999a013454d654266265d7a97b30c208dd99fd3138c812198ec050a402a625"
+            }
+          },
+          "resume_sha256": {
+            "checkpoint-47/adapter_config.json": "baff5499a05a1439c60749bea6b0acf3dfb4367e312b3a996a25b1d81f9cda12",
+            "checkpoint-47/adapter_model.safetensors": "ce999a013454d654266265d7a97b30c208dd99fd3138c812198ec050a402a625",
+            "checkpoint-47/complete.json": "d148b754fceb56e7b1be56ba4a888fde52a1e5ee91f8e563235ccccb9b5bae66",
+            "checkpoint-47/optimizer.pt": "d5502692d07d8109cbf0d26a3d4e77effc7ab74a7d8bc32a2dec592cf639e52a",
+            "checkpoint-47/rng_state.pth": "03040d40a3b2d49d20b48811e15b404de642e48f1a8a949a4155ac577e2e0a7d",
+            "checkpoint-47/sample_order.json": "4993458e0a7a9e077f9541a7e3f313a6f0caea453e451f0626865996add4d848",
+            "checkpoint-47/scheduler.pt": "02e5d066450c751a67cbc670ee863c8db32def3c5c47c30c246d204854522eff",
+            "checkpoint-47/trainer_state.json": "14e903f07c5004095c75bb87b1d3eba84e141b0c11dd874a6248b9c921285242",
+            "run_config.json": "70d4ddc16fca60a04f0ec10a78896475338694351202c37f0b5c95d5a4284d74",
+            "interrupted.json": "7e54f0210fb07c4b970f7e299d88188ad814d248d884f3c059aca6a59f3ffb49"
+          },
+          "validated_at_utc": "2026-11-30T07:51:34.835839+00:00"
+        }
+      ]
     },
     {
       "model": "mistral",
