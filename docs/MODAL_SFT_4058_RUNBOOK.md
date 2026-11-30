@@ -108,6 +108,10 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 跨工作区续训时按运行报告的 `workspace` 选择 Modal profile，再读取对应 `volume_path`。Mistral Original seed 42 的第 505 步断点从 `ronghuang14` 迁移至 `ronghuang1997`。两个工作区都使用 A100 SXM4 40GB 和同一冻结模型、分词缓存与锁定软件。迁移时对适配器、优化器、学习率调度器、随机数和采样状态做文件哈希校验。
 
+Mistral Reduced seed 43 从 `ronghuang1997` 的第 47 步迁移到 `reginahuang-ng` 后完成了训练。来源断点和校验记录仍保留在 `interrupted_attempts`，最终产物的位置由该任务的 `workspace`、`volume_path` 和 `integrity` 字段记录。第 47 步的 752 条采样记录已通过恢复检查；最终三个 epoch 的实际样本顺序也与 Original、Enhanced 完全一致。该结果验证了这次 Modal 之间的 CUDA 续训，普通 Linux 主机仍需在目标环境验证。
+
+如果 Mac 空间不足，优先同步配置、指标、采样顺序和 adapter，保留远端完整断点及其哈希清单。先确认新断点已完整提交并校验，再清理同一任务中被替代的本地 `optimizer.pt`；保留所有六个正式 checkpoint 的 adapter 和最终 adapter。待本地空间足够时，按任务表的实际工作区补下缺少的文件，用对应的 `integrity.volume_sha256` 或 `interrupted_attempts[].resume_sha256` 复核。
+
 Transformers 4.57.6 调用 Accelerate 1.12.0 的 `skip_first_batches` 时，新 DataLoader 的 epoch 会重置为零。Modal 续训入口会恢复原 epoch，并将每个采样 batch 与冻结顺序比较后再计算梯度。Mistral Original 的一次偏离尝试已归档，正式续训使用第 505 步的已验证断点。CPU 回归测试覆盖了第二个 epoch 中断后恢复的顺序和最终参数。
 
 确认工作区的免费额度能够覆盖本次运行和 checkpoint 保存后，可用 `single_train` 提交独立的 detached 训练。用同模型同条件的实测耗时估计 `--limit-seconds`。额度只够跑一段时，仍需为模型加载、至少一次优化器更新和完整保存留出时间。训练会在硬限时前 360 秒触发保存。两项并行时分别提交，先确认两项合计预留资源和已占用的 GPU 数量。
