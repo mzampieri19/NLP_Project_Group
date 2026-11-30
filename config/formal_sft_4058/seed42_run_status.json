@@ -17511,11 +17511,38 @@
           "gpu_function_seconds": 1762.9362258249998,
           "peak_allocated_gib": 15.588,
           "peak_reserved_gib": 16.678
+        },
+        {
+          "workspace": "reginahuang-ng",
+          "modal_app": "ap-zmbHb328nE62NUFYjLM33d",
+          "call_id": "fc-01M8PJZHJZQ4M8AX5T0PEVS2Q5",
+          "volume_path": "runs/mistral/neutral/seed-44",
+          "resume_checkpoint": "checkpoint-333",
+          "status": "checkpointed_before_timeout",
+          "modal_status": "SUCCESS",
+          "global_steps": 333,
+          "epoch": 1.3114834894036471,
+          "samples_seen": 5322,
+          "resume_sha256": {
+            "checkpoint-333/complete.json": "c8e509ef510dbf82ee4c40ee065dc9ce96dabb6120ee2b407d7d59d96e0f32c4",
+            "checkpoint-333/adapter_model.safetensors": "4a94da249ce5af2d5d5aa3d3246a9e1686ae41fca3b212bb3a5d8e06ba1691d6",
+            "checkpoint-333/adapter_config.json": "8323a02e77e449b7df200f45526e49f58f47443eced5ac2e2e02d5be73fd7b90",
+            "checkpoint-333/optimizer.pt": "67821eb5b749f254c92b197b5bed1ff836e9c871c3a07325c1f740f8d92effd9",
+            "checkpoint-333/scheduler.pt": "8bff5bfb0f613ff0d55f66c487bc61bb4b7bc4bbb0c01d178e8e21e1111f62a2",
+            "checkpoint-333/rng_state.pth": "b30e691cf8a481e2646c49f6c8906093de36a6285c3f430911c07a051ad43092",
+            "checkpoint-333/trainer_state.json": "ec9f31f1ab521a0d7de471901b5ea0ab059bf8c0c41dbe3444c486c2db82d079",
+            "checkpoint-333/sample_order.json": "cf606bd548bd0a770f1e620753f8cad747a2d5019c5b571f30d4543c4fed172f",
+            "run_config.json": "e8382ad4c2057045ca6f08425407c1a420448bdcb23159b7e59b4d7324258405",
+            "interrupted.json": "01e63f47a69a5e0b4da1e6777ea502cafa966adab858dce72be528e150781229"
+          },
+          "gpu_function_seconds": 359.150451418,
+          "peak_allocated_gib": 15.199,
+          "peak_reserved_gib": 17.156
         }
       ],
       "workspace": "reginahuang-ng",
-      "modal_app": "ap-qiFqN9iYI7hiO1NTqoqNyi",
-      "resume_checkpoint": "checkpoint-282"
+      "modal_app": "ap-zmbHb328nE62NUFYjLM33d",
+      "resume_checkpoint": "checkpoint-333"
     },
     {
       "model": "mistral",
