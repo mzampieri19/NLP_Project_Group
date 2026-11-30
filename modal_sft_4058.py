@@ -322,21 +322,32 @@ def single_train(model: str, condition: str, seed: int, limit_seconds: int, git_
     ))
 
 
+def matching_call_inputs(graph, call_id):
+    for item in graph:
+        if item.function_call_id == call_id:
+            yield item
+        yield from matching_call_inputs(item.children, call_id)
+
+
 @app.function(**controller, timeout=OVERNIGHT_TIMEOUT)
 def _continue_detached_batch(manifest: dict):
     """Fill the two slots as existing single-run calls finish."""
     sft = pipeline()
-    from modal.exception import TimeoutError as CallPending
     from modal.types import InputStatus
 
     seed, prior, jobs = (manifest[key] for key in ("seed", "prior", "jobs"))
     jobs = list(jobs)
     pairs = [(row["model"], row["condition"]) for row in [*prior, *jobs]]
+    def valid_limit(seconds):
+        return type(seconds) is int and SAVE_ALLOWANCE * 2 < seconds <= TRAIN_TIMEOUT
+
     if (
         seed not in sft.SEEDS or not 0 < len(prior) <= 2 or not jobs
         or len(pairs) != len(set(pairs))
         or any(model not in sft.MODELS or condition not in sft.CONDITIONS for model, condition in pairs)
-        or any(not SAVE_ALLOWANCE * 2 < job["limit_seconds"] <= TRAIN_TIMEOUT for job in jobs)
+        or any(not valid_limit(job["limit_seconds"]) for job in jobs)
+        or any("resume_limit_seconds" in row and not valid_limit(row["resume_limit_seconds"])
+               for row in [*prior, *jobs])
     ):
         raise ValueError("Invalid detached batch manifest")
 
@@ -353,21 +364,38 @@ def _continue_detached_batch(manifest: dict):
             for run, call, launched_here in active[:]:
                 model, condition = run["model"], run["condition"]
                 try:
-                    if launched_here:
-                        try:
-                            call.get(timeout=0)
-                        except CallPending:
-                            continue
-                    else:
-                        # The submitting local process can consume the call's return value.
-                        graph = call.get_call_graph()
-                        inputs = [item.status for item in graph if item.function_call_id == call.object_id]
-                        if not inputs or InputStatus.PENDING in inputs:
-                            continue
-                        if inputs != [InputStatus.SUCCESS]:
-                            raise RuntimeError(f"Modal terminal state: {[status.name for status in inputs]}")
-                    outputs.reload()
-                    path = OUTPUT / "runs" / model / condition / f"seed-{seed}"
+                    inputs = list(matching_call_inputs(call.get_call_graph(), call.object_id))
+                except Exception as exc:
+                    print(f"Could not observe {call.object_id}: {exc!r}", flush=True)
+                    continue
+                if not inputs or any(item.status == InputStatus.PENDING for item in inputs):
+                    continue
+                path = OUTPUT / "runs" / model / condition / f"seed-{seed}"
+                outputs.reload()
+                if (launched_here and len(inputs) == 1 and inputs[0].status == InputStatus.FAILURE
+                        and not run.get("hardware_retry") and not path.exists()):
+                    jobs.insert(0, {**run, "hardware_retry": True})
+                    active.remove((run, call, launched_here))
+                    continue
+                try:
+                    if len(inputs) != 1 or inputs[0].status != InputStatus.SUCCESS:
+                        raise RuntimeError(f"Modal terminal state: {[item.status.name for item in inputs]}")
+                    pause_file = path / "interrupted.json"
+                    if pause_file.is_file() and not (path / "run_summary.json").is_file():
+                        pause = sft.read_json(pause_file)
+                        checkpoint = path / f"checkpoint-{pause['global_steps']}"
+                        if (pause["status"] != "checkpointed_before_timeout"
+                                or pause["resume_checkpoint"] != checkpoint.name
+                                or not sft.checkpoint_complete(checkpoint)):
+                            raise RuntimeError(f"Unverified terminal checkpoint: {checkpoint}")
+                        print(json.dumps({"status": "checkpointed", "seed": seed, "model": model,
+                                          "condition": condition, "call_id": call.object_id,
+                                          "steps": pause["global_steps"]}), flush=True)
+                        if resume_limit := run.get("resume_limit_seconds"):
+                            jobs.insert(0, {"model": model, "condition": condition,
+                                            "limit_seconds": resume_limit, "resuming": True})
+                        active.remove((run, call, launched_here))
+                        continue
                     summary = sft.verify_final_adapter(path)
                     print(json.dumps({"status": "saved", "seed": seed, "model": model,
                                       "condition": condition, "call_id": call.object_id,
@@ -376,15 +404,7 @@ def _continue_detached_batch(manifest: dict):
                            for c in sft.CONDITIONS):
                         print(json.dumps(sft.verify_matched_group(OUTPUT, model, seed)), flush=True)
                 except Exception as exc:
-                    # Modal may return an empty wrapper message for a worker-side
-                    # hardware rejection. A single retry is safe because the worker
-                    # output directory is checked before every submission and its
-                    # own lock prevents duplicate training.
-                    if (launched_here and int(run.get("hardware_attempts", 0)) < 3
-                            and not (OUTPUT / "runs" / model / condition / f"seed-{seed}" / "run_summary.json").is_file()):
-                        jobs.insert(0, {**run, "hardware_attempts": int(run.get("hardware_attempts", 0)) + 1})
-                    else:
-                        failures.append(f"{model}/{condition}: {exc}")
+                    failures.append(f"{model}/{condition}: {exc!r}")
                 active.remove((run, call, launched_here))
             while jobs and len(active) < 2 and not failures:
                 job = jobs.pop(0)
@@ -394,7 +414,8 @@ def _continue_detached_batch(manifest: dict):
                 if (path / "run_summary.json").is_file():
                     sft.verify_final_adapter(path)
                     continue
-                marker = f"batch-submit:{owner}:{model}:{condition}:{int(bool(job.get('hardware_retry')))}"
+                marker = (f"batch-submit:{owner}:{model}:{condition}:"
+                          f"{int(bool(job.get('resuming')))}:{int(bool(job.get('hardware_retry')))}")
                 if not locks.put(marker, True, skip_if_exists=True):
                     raise RuntimeError(f"A previous submission needs reconciliation for {model}/{condition}")
                 limit = job["limit_seconds"]
