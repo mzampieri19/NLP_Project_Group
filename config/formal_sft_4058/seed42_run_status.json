@@ -11062,7 +11062,6 @@
       "volume_path": "runs/mistral/original/seed-43",
       "workspace": "ronghuang1997",
       "modal_app": "ap-byGThw7UHMQvnj2EfNI09A",
-      "resume_checkpoint": "checkpoint-741",
       "interrupted_attempts": [
         {
           "workspace": "ronghuang1997",
@@ -11831,8 +11830,8 @@
           }
         ],
         "resumed_from": "checkpoint-741",
-        "gpu_function_seconds_total": 1608.3848296370002,
-        "estimated_cost_usd_total": 1.0083929527892137
+        "gpu_function_seconds_total": 4856.518503835001,
+        "estimated_cost_usd_total": 3.0448428411643915
       },
       "integrity": {
         "epoch": 3.0,
