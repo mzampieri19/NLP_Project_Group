@@ -11058,8 +11058,74 @@
       "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
       "condition": "original",
       "seed": 43,
-      "status": "pending",
-      "volume_path": "runs/mistral/original/seed-43"
+      "status": "checkpointed",
+      "volume_path": "runs/mistral/original/seed-43",
+      "workspace": "ronghuang1997",
+      "modal_app": "ap-PACReYBO2D4Unyd0lwXd3N",
+      "resume_checkpoint": "checkpoint-510",
+      "interrupted_attempts": [
+        {
+          "workspace": "ronghuang1997",
+          "modal_app": "ap-PACReYBO2D4Unyd0lwXd3N",
+          "call_id": "fc-01M8NH5RFRNQY0D2MBS99JAYGZ",
+          "volume_path": "runs/mistral/original/seed-43",
+          "resume_checkpoint": "checkpoint-510",
+          "status": "checkpointed_before_timeout",
+          "global_steps": 510,
+          "epoch": 2.007885657959586,
+          "samples_seen": 8148,
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "gpu_function_seconds": 3248.1336741980003,
+          "peak_allocated_gib": 15.58,
+          "peak_reserved_gib": 17.957,
+          "sample_order_prefix_sha256": "17346229d38d36434c9d087b702ba2ddcc13bd13f509ff6834dd00edfc2f362a",
+          "checkpoints": {
+            "127": {
+              "step": 127,
+              "epoch": 0.5007392804337112,
+              "samples_seen": 2032,
+              "adapter_sha256": "afeb91b93be148ffe178d85fdb07f15e10883855211b55fae6c745ddf88e4234"
+            },
+            "254": {
+              "step": 254,
+              "epoch": 1.0,
+              "samples_seen": 4058,
+              "adapter_sha256": "b1a174d7fc9956707f4037140ee9d4de1fb2d2fa20e077c78d9c373db3ee2b0c"
+            },
+            "381": {
+              "step": 381,
+              "epoch": 1.5007392804337112,
+              "samples_seen": 6090,
+              "adapter_sha256": "7067fdb7740d3e0524aa76e21245106d9e9c48de2d5dce58cfd79c22783a4b30"
+            },
+            "508": {
+              "step": 508,
+              "epoch": 2.0,
+              "samples_seen": 8116,
+              "adapter_sha256": "cb8c4cf4703534e3c47f2e6781029500d4bf375b5b1ca29f6855b5598095e739"
+            },
+            "510": {
+              "step": 510,
+              "epoch": 2.007885657959586,
+              "samples_seen": 8148,
+              "adapter_sha256": "00e6a970f0fcb08a6cdc74795f16960a224f61f4efac83f0c62a48d4d458ffa5"
+            }
+          },
+          "resume_sha256": {
+            "checkpoint-510/adapter_config.json": "30e99f54a6faae061b6f46efca82a14da790af328ca65dd92bc61725cfa77678",
+            "checkpoint-510/adapter_model.safetensors": "00e6a970f0fcb08a6cdc74795f16960a224f61f4efac83f0c62a48d4d458ffa5",
+            "checkpoint-510/complete.json": "97533d754791f46281a18951df1d150679aaeaf7220d7804c6102dba63154141",
+            "checkpoint-510/optimizer.pt": "68c871dd1105ad7c68e558f6bad5244427b2929c739c0e49ee04be8a852ae3a4",
+            "checkpoint-510/rng_state.pth": "2cd945f90f7557340857481ecd34ae5a3d8400296acc31118cc45b25ef73e483",
+            "checkpoint-510/sample_order.json": "499ad421a83e5e958d52c798864ea2334c3b849861fac19da7af3764ab049bb8",
+            "checkpoint-510/scheduler.pt": "3b709d67fc9fd601f76e00771e1aaf23df11f85f866ff4d99f1a053eecea2eb6",
+            "checkpoint-510/trainer_state.json": "fa5400608544701a167c3786ee78e83f074da3a49b11368e54b34bff8333b0ea",
+            "interrupted.json": "ba03376b18c245b49b71290b40dc9d42490d6ccefa2f9d1ab5b2b48c78d4de7c",
+            "run_config.json": "a17e6dba05a9c7f34bb1ad33c8a9a4aa7dffe845e558b5313e55d32f2ad5e148"
+          },
+          "validated_at_utc": "2026-11-30T07:05:54.008992+00:00"
+        }
+      ]
     },
     {
       "model": "qwen",
