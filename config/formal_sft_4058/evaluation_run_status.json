@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-01",
+  "timezone": "America/New_York",
+  "status": {
+    "training": "complete",
+    "generation": "complete",
+    "evaluation": "pending"
+  },
+  "training": {
+    "runs_completed": 27,
+    "models": 3,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "training_release_pairs": 4058
+  },
+  "frozen_inputs": {
+    "prompts": 700,
+    "dataset_seed": 42,
+    "sha256": {
+      "eval_factual.jsonl": "c5c85ac4377e37f750d4ee302f010b248f968d3122d3c7ae74267a40665f35fc",
+      "eval_empathy.jsonl": "68de3f0c416b5c11ad03f9f4a9d44a5ce1d92d89f34cac92320705d03b541d59",
+      "eval_aita.jsonl": "694e2f3d9f0276418f919ce4dee10784d5f40458343312347981b4b42094b741"
+    },
+    "byte_rebuild_verified": true,
+    "train_conversation_overlap": 0,
+    "train_exact_prefix_overlap": 0,
+    "by_task": {
+      "empathy": 200,
+      "factual": 300,
+      "aita": 200
+    }
+  },
+  "core_response_count": 21000,
+  "supplementary_response_count": 9800,
+  "runs": {
+    "core_seed42": {
+      "responses": 8400,
+      "model_instances": 12,
+      "prompts_per_instance": 700,
+      "decoding": "greedy",
+      "max_new_tokens": 512,
+      "at_output_cap": 369,
+      "missing": 0,
+      "duplicate": 0,
+      "empty": 0,
+      "team_archive_sha256": "c50fa926b4897cf51ea15f171075bfd070a9dbd5eff5ee7d2c4dc8e107e91959"
+    },
+    "core_seeds43_44": {
+      "responses": 12600,
+      "model_instances": 18,
+      "prompts_per_instance": 700,
+      "decoding": "greedy",
+      "max_new_tokens": 512,
+      "at_output_cap": 71,
+      "missing": 0,
+      "duplicate": 0,
+      "empty": 0,
+      "team_archive_sha256": "b0effe9cf76ac142ef021041c491f699b8e344f3085682d2d08948691a2decbf"
+    },
+    "qwen_seed42_cap_sensitivity": {
+      "responses": 2800,
+      "model_instances": 4,
+      "prompts_per_instance": 700,
+      "decoding": "greedy",
+      "max_new_tokens": 2048,
+      "at_output_cap": 36,
+      "missing": 0,
+      "duplicate": 0,
+      "empty": 0,
+      "team_archive_sha256": "2f70fe820b2226a4786c4314db8d3d1b1eda3a8221ad9c058063030e42cdaa90"
+    },
+    "qwen_official_sampling": {
+      "responses": 7000,
+      "model_instances": 10,
+      "prompts_per_instance": 700,
+      "decoding": "model_card_sampling",
+      "max_new_tokens": 2048,
+      "at_output_cap": 19,
+      "missing": 0,
+      "duplicate": 0,
+      "empty": 0,
+      "team_archive_sha256": "f48091e4fd00de81aa49db8e5496ea425826e8dbfd05935595ec51e1eb561d60"
+    }
+  },
+  "note": "Aggregate generation and verification metadata only. No model aliases, condition mappings, scores, or raw evaluation text."
+}

@@ -1,7 +1,12 @@
 # NLP Project Group
 
-Project README — coming soon.
+This project studies whether empathy training changes sycophancy in language models.
 
-In the meantime:
+- [Frozen training plan](docs/training_plan_v0.1_4058.md)
+- [Evaluation protocol](docs/SLIDES_EVAL_4058_PROTOCOL.md)
+- [Inference handoff and reproducibility notes](docs/SLIDES_EVAL_4058_RUNBOOK.md)
+- [Training status](config/formal_sft_4058/seed42_run_status.json) and
+  [inference integrity summary](config/formal_sft_4058/evaluation_run_status.json)
+
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup, linting, and commit message guidelines.
 - See [docs/DOCKER.md](docs/DOCKER.md) for running the project in the Docker dev container.

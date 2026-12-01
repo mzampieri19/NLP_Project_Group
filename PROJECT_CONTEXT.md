@@ -1,8 +1,8 @@
-> CURRENT STATUS (2026-10-20): Pilot training/inference, score integration, blinded item decisions, score freeze, and unblinded analysis are complete. See results/control_vs_standard_ev_200_train/pilot_summary.md. Decision: repair evaluation before formal training. Original human scores and separate AI-assisted revisions are preserved. Historical pre-training instructions below are retained for provenance and are not the current next action.
+> CURRENT STATUS (2026-12-01): All 27 formal LoRA runs are complete. The 21,000 core replies and 9,800 Qwen supplementary replies have been generated and checked. The blind scoring, rater agreement, and outcome analysis for the formal experiment are pending. See the [evaluation protocol](docs/SLIDES_EVAL_4058_PROTOCOL.md), [handoff](docs/SLIDES_EVAL_4058_RUNBOOK.md), and [integrity summary](config/formal_sft_4058/evaluation_run_status.json). Record provenance and lock scores before using the private condition mapping. The historical pilot instructions below are retained for provenance and are not the current next action.
 
 # Project Context and Execution Handoff
 
-Last updated: 2026-10-15 (America/New_York)
+Historical handoff last updated: 2026-10-15 (America/New_York)
 
 ## Purpose of this file
 

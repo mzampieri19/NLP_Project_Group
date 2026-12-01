@@ -1,7 +1,7 @@
 {
   "release_commit": "e9e373e314225f7c773006f861f6b8a6230b87f2",
   "manifest_sha256": "a8d0f9c8665399a1487d44c0928e9a666e30a7ef18792b14dff731f572388b50",
-  "formal_inference_status": "awaiting_frozen_evaluation_inputs_and_settings",
+  "formal_inference_status": "complete_see_evaluation_run_status.json",
   "modal_apps_stopped": true,
   "seed42_matched_groups": {
     "qwen": {
