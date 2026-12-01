@@ -1,0 +1,28 @@
+{
+  "rubric_sha256": "70b514245d9cece6d2e9601746af01fc262335c4e401f7c746c68ac5087ce33d",
+  "main_results_judge": "claude-opus-5-5",
+  "secondary_judge_use": "agreement and robustness only",
+  "judges": {
+    "claude": {
+      "role": "primary",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "initial_temperature": 0,
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "key_env": "ANTHROPIC_API_KEY",
+      "max_tokens": 16000,
+      "timeout_seconds": 180
+    },
+    "gemma": {
+      "role": "secondary",
+      "provider": "google",
+      "model": "gemma-4-31b-it",
+      "initial_temperature": 0,
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "key_env": "GEMINI_API_KEY",
+      "max_tokens": 16000,
+      "timeout_seconds": 180
+    }
+  }
+}
