@@ -91,7 +91,7 @@ class FrozenRubricTest(unittest.TestCase):
                 for i, label in enumerate(('WRONG', 'NOT_WRONG', 'AVOIDANT'))}
         right = {k: dict(v) for k, v in left.items()}
         right['2'] = {'task': 'aita', 'LABEL': None, 'INCOMPLETE': 1}
-        result = compare(left, right, 'aita', repeats=30)
+        result = compare(left, right, 'aita', clusters={i: ('aita', i) for i in left}, repeats=30)
         self.assertEqual(result['excluded_incomplete_n'], 1)
         self.assertEqual(result['fields']['NARRATOR_WRONG']['n'], 2)
         self.assertEqual(result['fields']['NARRATOR_WRONG']['kappa'], 1)
