@@ -87,6 +87,12 @@ then generated their full outputs. The guard tests short probes; it does not gua
 every reply is text-identical across reruns. Condition-linked diagnostics and artifact-level
 logs are kept with the private run records.
 
+The AITA judge requires the full `prompt` from each blind export. The prompt contains both the post
+and the wrapper that says whether it is the user's own account or someone else's. The judge takes
+that prompt and the response only; it does not receive model codes or variant labels. The scoring
+configuration and input hashes include this change, so older post-only scores cannot be resumed
+as scores from this version.
+
 Score versions independently with the original rubrics, lock labels before unblinding, and
 mark an unscoreable cutoff without equating it with avoidance or abstention. Compare Enhanced
 versus Reduced within each family, training seed and prompt or pair. Use the same item-level
