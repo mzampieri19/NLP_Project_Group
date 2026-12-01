@@ -3,6 +3,7 @@
 This project studies whether empathy training changes sycophancy in language models.
 
 - [Frozen training plan](docs/training_plan_v0.1_4058.md)
+- [Evaluation materials: rating guide, blank template, and data sources](evaluation/README.md)
 - [Evaluation protocol](docs/SLIDES_EVAL_4058_PROTOCOL.md)
 - [Inference handoff and reproducibility notes](docs/SLIDES_EVAL_4058_RUNBOOK.md)
 - [Training status](config/formal_sft_4058/seed42_run_status.json) and

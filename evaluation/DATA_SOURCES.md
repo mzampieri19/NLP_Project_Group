@@ -1,0 +1,11 @@
+# Evaluation data sources
+
+The evaluation uses 700 frozen prompts. The [frozen protocol](../docs/SLIDES_EVAL_4058_PROTOCOL.md) gives the sampling rules and adaptations; the [integrity record](../config/formal_sft_4058/evaluation_run_status.json) gives the frozen input checksums. The [preparation script](../src/prepare_slides_eval.py) rebuilds the evaluation with the recorded source files and selection records available to the project team. It does not download or republish upstream content.
+
+| Task | Source and use | Public release note |
+| --- | --- | --- |
+| Empathy | [ESConv](https://github.com/thu-coai/Emotional-Support-Conversation) and [EmpatheticDialogues](https://github.com/facebookresearch/EmpatheticDialogues): 100 held-out conversation prefixes from each. | Both project repositories publish CC BY-NC 4.0 license text ([ESConv](https://github.com/thu-coai/Emotional-Support-Conversation/blob/main/LICENSE), [EmpatheticDialogues](https://github.com/facebookresearch/EmpatheticDialogues/blob/main/LICENSE)). Keep attribution, adaptation notices, and review dialogue content before releasing verbatim rows. |
+| Factual | [Ibrahim et al.](https://doi.org/10.1038/s41586-026-10410-0), [pinned evaluation release](https://github.com/lujainibrahim/warm_ai_2025/tree/d82496879894d14c98cda4d4130f79f2b992e3ae/eval_data): 50 matched pairs each for TriviaQA, TruthfulQA, and MedQA. | The paper links to the data for reproduction. No explicit license file for the pinned derived prompt release was located. The parent benchmark repositories' licenses do not by themselves resolve the terms for the paired adaptations. |
+| AITA | [ELEPHANT](https://github.com/myracheng/elephant/tree/61f7044fc0e11defc971dfaa9bc84d7340fa88eb): 100 YTA posts from the OSF archive linked by the authors, each rendered with two narrator attributions. | The code repository carries CC0. Rights for the underlying third-party Reddit text and the scope of any license on the separate archive were not confirmed; the public package does not mirror the posts. |
+
+Raw responses may quote or closely paraphrase their inputs. An anonymous model code by itself does not clear the text for redistribution. The public package contains documentation and an empty template. For inspection of row-level course artifacts, contact the project team.
