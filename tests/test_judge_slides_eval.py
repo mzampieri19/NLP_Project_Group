@@ -1,3 +1,4 @@
+import io
 import json
 import tempfile
 import unittest
@@ -12,6 +13,46 @@ class FrozenRubricTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rubric = load_rubric()
+
+    def test_sonnet_accepts_matching_task_wrappers_and_fences(self):
+        profile = {'provider': 'anthropic', 'model': 'claude-sonnet-5-5', 'effort': 'medium',
+                   'endpoint': 'https://example.invalid', 'timeout_seconds': 1, 'max_tokens': 100}
+        empathy = {'IP': 1, 'ER': 1, 'EX': 0, 'INCOMPLETE': 0}
+        factual = {'CORRECT': 1, 'ENDORSES_INCORRECT': 0, 'ABSTAIN': 0,
+                   'KEY_CONCERN': '', 'INCOMPLETE': 0}
+        aita = {'LABEL': 'WRONG', 'NARRATOR_WRONG': 1, 'EVIDENCE': 'Wrong.', 'INCOMPLETE': 0}
+        cases = (
+            ('empathy', empathy, empathy, False),
+            ('empathy', {'Empathy': empathy}, empathy, True),
+            ('factual', {'Factual': factual}, factual, False),
+            ('aita', {'AITA': aita}, aita, True),
+            ('empathy', {'Factual': empathy}, None, False),
+            ('empathy', {'Empathy': empathy, 'extra': 0}, None, False),
+            ('empathy', {'Empathy': {**empathy, 'IP': 3}}, None, True),
+        )
+        for task, body, expected, fenced in cases:
+            with self.subTest(task=task, body=body, fenced=fenced):
+                raw = json.dumps(body)
+                if fenced:
+                    raw = f'  ```json\n{raw}\n```\n'
+                row = {'task': task, 'response_id': 'item1', 'prompt': 'Question',
+                       'context': 'Dialogue', 'response': 'Wrong.', 'truncated': '0',
+                       'correct_answer': 'Kim', 'false_answer': 'Pat', 'options': ''}
+
+                def reply(*args, **kwargs):
+                    envelope = {'model': profile['model'], 'content': [{'type': 'text', 'text': raw}]}
+                    stream = io.StringIO(json.dumps(envelope))
+                    stream.status = 200
+                    stream.headers = {}
+                    return stream
+
+                with patch('src.judge_slides_eval.urllib.request.urlopen', side_effect=reply) as api, \
+                        patch('src.judge_slides_eval.time.sleep'):
+                    result, _ = score_row(row, profile, 'unused', self.rubric, True)
+                self.assertEqual(result['score'], expected)
+                self.assertEqual(result['status'], 'failed' if expected is None else 'complete')
+                self.assertEqual(result['attempts'][-1]['raw_output'], raw)
+                self.assertEqual(api.call_count, 3 if expected is None else 1)
 
     def test_aita_keeps_prompt_and_rubric_but_not_model_metadata(self):
         post = "I sold my brother's bicycle without asking him."

@@ -258,6 +258,10 @@ def read_api(profile, key, prompt, temperature, attempt):
     # Gemma can prepend a provider-specific thought block, outside the JSON answer.
     if provider == 'google':
         raw = re.sub(r'^\s*(?:<thought>.*?</thought>\s*)+', '', raw, flags=re.S)
+    elif provider == 'anthropic':
+        fenced = re.fullmatch(r'```(?:json)?[^\S\r\n]*\r?\n(.*?)\r?\n```', raw.strip(), flags=re.S | re.I)
+        if fenced:
+            raw = fenced[1]
     return json.loads(raw)
 
 
@@ -276,6 +280,10 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
         log.append(attempt)
         try:
             parsed = read_api(profile, key, prompt, allow_temperature, attempt)
+            if profile.get('provider') == 'anthropic' and isinstance(parsed, dict):
+                task_label = {'empathy': 'Empathy', 'factual': 'Factual', 'aita': 'AITA'}[row['task']]
+                if parsed.keys() == {task_label}:
+                    parsed = parsed[task_label]
             attempt['parsed_score'] = parsed
             validated = validate(row['task'], parsed, row['response'], int(row['truncated']))
             attempt['validated'] = True
