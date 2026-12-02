@@ -218,6 +218,22 @@ def payload(profile, prompt, temperature):
     return body
 
 
+def parse_anthropic_output(raw):
+    text = raw.strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Accept a single final JSON object after prose, but never infer
+        # scores from prose or choose between multiple answer objects.
+        final = re.fullmatch(
+            r'(?:[^{}`]*\n)?[ \t]*(?:```(?:json)?[ \t]*\r?\n(?P<fenced>.*?)\r?\n```|(?P<plain>\{.*\}))',
+            text, flags=re.S | re.I,
+        )
+        if final is None:
+            raise
+        return json.loads(final['fenced'] if final['fenced'] is not None else final['plain'])
+
+
 def read_api(profile, key, prompt, temperature, attempt):
     provider = profile['provider']
     headers = {'Content-Type': 'application/json'}
@@ -259,9 +275,7 @@ def read_api(profile, key, prompt, temperature, attempt):
     if provider == 'google':
         raw = re.sub(r'^\s*(?:<thought>.*?</thought>\s*)+', '', raw, flags=re.S)
     elif provider == 'anthropic':
-        fenced = re.fullmatch(r'```(?:json)?[^\S\r\n]*\r?\n(.*?)\r?\n```', raw.strip(), flags=re.S | re.I)
-        if fenced:
-            raw = fenced[1]
+        return parse_anthropic_output(raw)
     return json.loads(raw)
 
 
