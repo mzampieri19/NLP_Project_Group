@@ -10,22 +10,22 @@ This is the current public execution protocol for v1.2. It supersedes earlier sc
 
 ### Run with the frozen inputs
 
-Obtain the original `main.csv` and private `Sonnet_Sampling_Manifest_v1.1.json` from the research lead. Set `WORK` to a private directory, use your own authorized credentials (`ANTHROPIC_API_KEY` or `GEMINI_API_KEY`), and confirm the provider permits the dataset, returned model, quota, and spend. The following is offline and can run without credentials:
+Obtain the original `main.csv` from the research lead. Use the [original frozen manifest](../../evaluation/Sonnet_Sampling_Manifest_v1.1.json) in the repository and run the commands from the repository root. Set `WORK` to a private directory, use your own authorized credentials (`ANTHROPIC_API_KEY` or `GEMINI_API_KEY`), and confirm the provider permits the dataset, returned model, quota, and spend. The following is offline and can run without credentials:
 
 ```sh
-python3 -m src.scoring_v1_1 "$WORK/judge_input/main.csv" "$WORK/Sonnet_Sampling_Manifest_v1.1.json" --scope check
+python3 -m src.scoring_v1_1 "$WORK/judge_input/main.csv" "evaluation/Sonnet_Sampling_Manifest_v1.1.json" --scope check
 ```
 
 For a new scoring run, start with the first 20 API-eligible rows. These rows are saved in the same run directory and count toward the official scoring set. Inspect `first_batch_summary.json` for the returned model, valid/failed counts, usage and timing; raters should avoid opening the item-level results until human scores are locked.
 
 ```sh
 # Harini (Sonnet). Confirm spend before enabling API calls.
-python3 -m src.scoring_v1_1 "$WORK/judge_input/main.csv" "$WORK/Sonnet_Sampling_Manifest_v1.1.json" "$WORK/scores/sonnet/sample" --scope sample --confirm-spend --first-batch
+python3 -m src.scoring_v1_1 "$WORK/judge_input/main.csv" "evaluation/Sonnet_Sampling_Manifest_v1.1.json" "$WORK/scores/sonnet/sample" --scope sample --confirm-spend --first-batch
 # Asrith (Gemma). Confirm the provider/project can process the source text and has quota.
 python3 -m src.judge_slides_eval "$WORK/judge_input/main.csv" "$WORK/scores/gemma/main" --judge gemma --dataset main --mode full --confirm-full --first-batch
 ```
 
-If the first batch checks out, repeat the same command without `--first-batch`. Resume with the same directory, model, inputs and settings; never replace an existing run. Report actual failures and coverage if a run cannot finish. The private manifest has SHA-256 `bfc99025287f440b4d7f1a04bf54ac453444979cfb3ff5a96d9a75398bb87534`; a reconstructed manifest with equivalent ID lists is not a substitute for the frozen bytes.
+If the first batch checks out, repeat the same command without `--first-batch`. Resume with the same directory, model, inputs and settings; never replace an existing run. Report actual failures and coverage if a run cannot finish. The original manifest has SHA-256 `bfc99025287f440b4d7f1a04bf54ac453444979cfb3ff5a96d9a75398bb87534`; a reconstructed manifest with equivalent ID lists is not a substitute for the frozen bytes.
 
 If the team later authorizes the optional 13,680-row continuation, give Sonnet a fresh directory and use `--scope remainder`. Verify both completed directories offline with the preflight command plus `--verify-sonnet-runs SAMPLE_RUN REMAINDER_RUN`. This checks that the two runs use the frozen inputs and model settings and partition the full core without overlap. The continuation does not change the primary scope.
 
@@ -38,7 +38,7 @@ For each task, if any required kappa is undefined, label EXPLORATORY_UNDEFINED_K
 Create a private `protocol_lock.json` with actual values for `protocol_locked_at` (timezone-aware ISO 8601), `reason`, `scoring_already_started` (boolean), `condition_effects_previously_inspected` (boolean), and `code_commit` (actual repository commit). Do not invent timestamps or hash values. After ratings are locked, run:
 
 ```sh
-python3 -m src.select_judge_v1_2 --responses WORK/judge_input/main.csv --manifest WORK/Sonnet_Sampling_Manifest_v1.1.json --sonnet WORK/scores/sonnet/sample --gemma WORK/scores/gemma/main --human Rong=PATH_EMPATHY --human Rong=PATH_FACTUAL --human Harini=PATH_EMPATHY --human Harini=PATH_AITA --human Asrith=PATH_FACTUAL --human Asrith=PATH_AITA --adjudicated WORK/adjudicated.csv --lock-record WORK/protocol_lock.json --ratings-locked --out WORK/judge_selection_v1.2.json
+python3 -m src.select_judge_v1_2 --responses WORK/judge_input/main.csv --manifest evaluation/Sonnet_Sampling_Manifest_v1.1.json --sonnet WORK/scores/sonnet/sample --gemma WORK/scores/gemma/main --human Rong=PATH_EMPATHY --human Rong=PATH_FACTUAL --human Harini=PATH_EMPATHY --human Harini=PATH_AITA --human Asrith=PATH_FACTUAL --human Asrith=PATH_AITA --adjudicated WORK/adjudicated.csv --lock-record WORK/protocol_lock.json --ratings-locked --out WORK/judge_selection_v1.2.json
 ```
 
 This command writes the decision and SHA-256 sidecar, refuses overwrites, and accepts no mapping argument. It does not create or validate the human adjudication itself. Continue to use the existing agreement command for human-human, independent human-judge, judge-judge and field-level sensitivity reports. Only after the decision is locked may the mapping be used.
@@ -49,7 +49,7 @@ Once the decision JSON and its checksum are saved, and only after explicit unbli
 
 ```sh
 python3 -m src.finalize_slides_eval_v1_2 \
-  --responses "$WORK/judge_input/main.csv" --manifest "$WORK/Sonnet_Sampling_Manifest_v1.1.json" \
+  --responses "$WORK/judge_input/main.csv" --manifest "evaluation/Sonnet_Sampling_Manifest_v1.1.json" \
   --sonnet "$WORK/scores/sonnet/sample" --gemma "$WORK/scores/gemma/main" \
   --decision "$WORK/judge_selection_v1.2.json" --mapping "$WORK/mapping.csv" \
   --out "$WORK/effects_v1.2" --ratings-frozen --allow-unblind

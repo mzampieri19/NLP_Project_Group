@@ -6,6 +6,6 @@ Follow [the v1.2 protocol and commands](SCORING_V1_2_AMENDMENT.md). The [frozen 
 - **Asrith:** human factual and AITA ratings; Gemma scores the full 21,000 core rows.
 - **Rong:** human empathy and factual ratings; preserve independent labels and coordinate adjudication before the blind task-level decision.
 
-Use the original `main.csv`, the exact private `Sonnet_Sampling_Manifest_v1.1.json` from the migration package, and unchanged human sheets. A 7,320-row convenience CSV can be verified against the original with `--sample-csv`; it does not replace the original `main.csv` and manifest for scoring provenance. Keep the full private protocol, original manifest, source rows, model mapping, credentials and scores outside the public repo.
+Use the original `main.csv`, the [original frozen Sonnet manifest](../../evaluation/Sonnet_Sampling_Manifest_v1.1.json), and unchanged human sheets. A 7,320-row convenience CSV can be verified against the original with `--sample-csv`; it does not replace the original `main.csv` and manifest for scoring provenance. Keep the full private protocol, source rows, model mapping, credentials and scores outside the public repo.
 
 The two Qwen sensitivity exports are separate and deferred. Before authorizing any analysis, retain the locked decision and its SHA-256 sidecar. Current commands check that both judge runs still match it. A task with an exploratory decision has no selected primary report.
