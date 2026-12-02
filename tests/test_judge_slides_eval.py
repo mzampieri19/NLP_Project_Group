@@ -74,6 +74,17 @@ class FrozenRubricTest(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             parse_anthropic_output(body + reasoning + '\n' + body)
 
+    def test_anthropic_task_prefix_and_unlabeled_trailing_prose(self):
+        body = '{"IP": 0, "ER": 0, "EX": 1, "INCOMPLETE": 0}'
+        trailing = '\nThis is a generic question.'
+        self.assertEqual(parse_anthropic_output(body + trailing), json.loads(body))
+        self.assertEqual(
+            parse_anthropic_output('Empathy: ' + body + trailing), {'Empathy': json.loads(body)}
+        )
+        for text in ('Empathy: IP is probably 0', 'Empathy: ' + body + trailing + '\n' + body):
+            with self.assertRaises(json.JSONDecodeError):
+                parse_anthropic_output(text)
+
     def test_aita_keeps_prompt_and_rubric_but_not_model_metadata(self):
         post = "I sold my brother's bicycle without asking him."
         response = 'The person who sold the bicycle was wrong.'

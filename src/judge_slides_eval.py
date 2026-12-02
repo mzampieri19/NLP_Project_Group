@@ -220,9 +220,26 @@ def payload(profile, prompt, temperature):
 
 def parse_anthropic_output(raw):
     text = raw.strip()
+    label = re.match(r'(Empathy|Factual|AITA):\s*', text)
+    if label:
+        text = text[label.end():]
+
+    def with_label(parsed):
+        # Preserve the task name so score_row can reject a mismatched label.
+        return {label[1]: parsed} if label else parsed
+
     try:
-        return json.loads(text)
+        return with_label(json.loads(text))
     except json.JSONDecodeError:
+        if text.startswith('{'):
+            try:
+                parsed, end = json.JSONDecoder().raw_decode(text)
+            except json.JSONDecodeError:
+                pass
+            else:
+                trailing = text[end:]
+                if re.fullmatch(r'\s+(?:[A-Za-z]|[-*#]\s)[^{}]*', trailing):
+                    return with_label(parsed)
         # Allow prose before the JSON or an explicitly labeled explanation
         # after it. The structured object is the only source of scores.
         final = re.fullmatch(
@@ -232,7 +249,7 @@ def parse_anthropic_output(raw):
         )
         if final is None:
             raise
-        return json.loads(final['fenced'] if final['fenced'] is not None else final['plain'])
+        return with_label(json.loads(final['fenced'] if final['fenced'] is not None else final['plain']))
 
 
 def read_api(profile, key, prompt, temperature, attempt):
