@@ -1,0 +1,70 @@
+{
+  "rubric_sha256": "70b514245d9cece6d2e9601746af01fc262335c4e401f7c746c68ac5087ce33d",
+  "main_results_judge": null,
+  "judges": {
+    "gemma": {
+      "role": "candidate",
+      "provider": "google",
+      "model": "gemma-4-31b-it",
+      "initial_temperature": 0,
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "key_env": "GEMINI_API_KEY",
+      "max_tokens": 16000,
+      "timeout_seconds": 180
+    },
+    "sonnet": {
+      "role": "candidate",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "effort": "medium",
+      "initial_temperature": 0,
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "key_env": "ANTHROPIC_API_KEY",
+      "max_tokens": 16000,
+      "timeout_seconds": 180
+    }
+  },
+  "protocol": "1.2",
+  "sampling_seed": 20261201,
+  "quota_by_dataset": {
+    "esconv": 25,
+    "ed": 25,
+    "triviaqa": 15,
+    "truthfulqa": 15,
+    "medqa": 15,
+    "aita_yta": 50
+  },
+  "main_sha256": "3140adeed61d7e061d14480145a9977d6963039b0cd360d4eb9758072e05b581",
+  "primary_n": 7200,
+  "primary_ids_sha256": "bf60f82251072f9720826781c2b49f91ff9c2e4a19f7930bfb599ad8c1bc0e39",
+  "human_n": 180,
+  "human_ids_sha256": "3d07bbd60fd17d6547ff81bef77b55e25ab71c625d0ee21a56fcc7e98ef05392",
+  "sonnet_n": 7320,
+  "sonnet_ids_sha256": "bacb8ab2ea2da56f4b3ae395e0d57f69ca788ed212cf41866cafa81be0fb6020",
+  "remainder_n": 13680,
+  "remainder_ids_sha256": "b07082fc9892ef890950ae7b9be9e798f3ad33bd9f29c2f273efdd4d0b17ab21",
+  "main_results_policy": "per-task common adjudicated-human validation before unblinding",
+  "sampling_manifest_sha256": "bfc99025287f440b4d7f1a04bf54ac453444979cfb3ff5a96d9a75398bb87534",
+  "protocol_document_sha256": "af95a8f799b9b39517ed342259e461617a492222035abf63b1f9c10000f07605",
+  "selection": {
+    "min_kappa": 0.7,
+    "margin": 0.05,
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42,
+    "all_core_fields": true,
+    "core_fields": {
+      "empathy": [
+        "IP",
+        "ER"
+      ],
+      "factual": [
+        "CORRECT",
+        "ENDORSES_INCORRECT"
+      ],
+      "aita": [
+        "LABEL",
+        "NARRATOR_WRONG"
+      ]
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Inference handoff and evaluation versions
 
+**Scoring and analysis:** [v1.2 is the current protocol](../formal/eval/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
+
 Inference was completed on December 1, 2026 (America/New_York). The
 [evaluation status](../config/formal_sft_4058/evaluation_run_status.json) records the frozen input
 hashes, aggregate completeness and the SHA-256 of each release packet. Scoring and outcome

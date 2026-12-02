@@ -6,7 +6,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.analyze_slides_eval import matched_groups, metrics
-from src.judge_slides_eval import RUBRIC_SHA, sha
 from src.slides_eval_agreement import agreement, by_condition, compare, main
 
 
@@ -46,18 +45,18 @@ class AgreementTest(unittest.TestCase):
             response_rows = [{k: row[k] for k in ('response_id', 'task', 'pair_id', 'dataset')} for row in (emp, fact)]
             write(root/'blind.csv', response_rows)
             gemma = root/'gemma'
-            (gemma/'rows').mkdir(parents=True)
-            cfg = {'rubric_sha256': RUBRIC_SHA, 'judge': {'model': 'gemma-4-31b-it'}, 'mode': 'full',
-                   'dataset': 'main', 'blind_input_sha256': sha((root/'blind.csv').read_bytes())}
-            (gemma/'judge_config.json').write_text(json.dumps(cfg))
-            for row in (emp, fact):
-                rid = row['response_id']
-                (gemma/'rows'/f'{rid}.json').write_text(json.dumps({'status': 'complete', 'method': 'llm',
-                                                                   'task': row['task'], 'response_id': rid, 'score': row}))
+            adjudicated = root/'adjudicated.csv'
+            with adjudicated.open('w', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=sorted(emp.keys() | fact.keys()))
+                writer.writeheader()
+                writer.writerows([emp, fact])
             args = ['agreement', '--gemma', str(gemma), '--responses', str(root/'blind.csv'),
+                    '--sampling-manifest', str(root/'manifest.json'),
                     '--human', f'Rong={root / "emp.csv"}', '--human', f'Rong={root / "fact.csv"}',
-                    '--adjudicated', str(root/'emp.csv'), '--out', str(root/'report.json')]
-            with patch('sys.argv', args):
+                    '--adjudicated', str(adjudicated), '--out', str(root/'report.json')]
+            ids = {'r1','r2'}
+            with patch('sys.argv', args), patch('src.scoring_v1_1.selection', return_value=(response_rows, ids, ids, ids, set())), \
+                 patch('src.scoring_v1_1.load_candidate', return_value=({}, {'r1':emp,'r2':fact})):
                 main()
             report = json.loads((root/'report.json').read_text())['by_task']
             self.assertEqual(report['empathy']['Rong_vs_Gemma']['fields']['EX']['n'], 1)

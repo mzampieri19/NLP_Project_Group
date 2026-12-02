@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUBRIC = ROOT / 'formal/eval/evaluation_rubric_v1.0-final.md'
 RUBRIC_SHA = '70b514245d9cece6d2e9601746af01fc262335c4e401f7c746c68ac5087ce33d'
-CONFIG = ROOT / 'formal/eval/judge_v1.0-final.json'
+CONFIG = ROOT / 'formal/eval/judge_v1.2.json'
 FIELDS = {'empathy': ('context',),
           'factual': ('prompt', 'correct_answer', 'false_answer', 'options'),
           'aita': ('prompt',)}
@@ -299,16 +299,21 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
              'retry_count': len(log)-1}, allow_temperature)
 
 
-def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers):
+def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *, first_batch=False):
     sections, template = rubric
     spec = {'rubric_sha256': RUBRIC_SHA, 'section_sha256': {k: sha(v.encode()) for k, v in sections.items()},
             'template_sha256': sha(template.encode()), 'blind_input_sha256': sha(input_path.read_bytes()),
             'selected_ids_sha256': sha('\n'.join(sorted(r['response_id'] for r in rows)).encode()),
-            'judge': profile, 'mode': mode, 'dataset': dataset, 'primary_judge': 'claude-opus-5-5'}
+            'judge': profile, 'mode': mode, 'dataset': dataset, 'primary_judge': None, 'protocol': '1.2'}
     path.mkdir(parents=True, exist_ok=True)
     cfg = path / 'judge_config.json'
-    if cfg.exists() and json.loads(cfg.read_text()) != spec:
-        raise ValueError('Existing run has a different configuration or input hash; use a new output directory')
+    if cfg.exists():
+        saved = json.loads(cfg.read_text())
+        # Older configs used a role and a fixed primary name; neither affects a request.
+        normalize = lambda c: {**{k: v for k, v in c.items() if k not in ('primary_judge', 'protocol', 'judge')},
+                               'judge': {k: v for k, v in c['judge'].items() if k != 'role'}}
+        if normalize(saved) != normalize(spec):
+            raise ValueError('Existing run has a different configuration or input hash; use a new output directory')
     if not cfg.exists():
         with cfg.open('x') as file:
             json.dump(spec, file, indent=2)
@@ -337,9 +342,10 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers):
         return result, effective
 
     started = time.monotonic()
+    active = rows if not first_batch else [row for row in rows if rule(row) is None][:20]
     temperature_path = path / 'temperature.json'
     results = []
-    first = next((r for r in rows if rule(r) is None), None)
+    first = next((r for r in active if rule(r) is None), None)
     if temperature_path.exists():
         effective = json.loads(temperature_path.read_text())['send_temperature']
     else:
@@ -349,18 +355,30 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers):
             results.append(result)
             if result['status'] != 'complete' and (not any(a['raw_output'] for a in result['attempts'])
                                                    or any(a['actual_model'] not in (None, profile['model']) for a in result['attempts'])):
-                json_atomic(path / 'summary.json', {'status': 'blocked_on_first_api_response', 'result': result})
+                json_atomic(path / ('first_batch_summary.json' if first_batch else 'summary.json'),
+                            {'status': 'blocked_on_first_api_response', 'n_expected': len(rows),
+                             'actual_models': [a['actual_model'] for a in result['attempts'] if a['actual_model']],
+                             'http_statuses': [a.get('http_status') for a in result['attempts']]})
                 return 2
         json_atomic(temperature_path, {'requested_temperature': 0, 'send_temperature': effective})
     skip = results[0]['response_id'] if results else None
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        results.extend(pool.map(lambda r: process(r, effective)[0], (r for r in rows if r['response_id'] != skip)))
+        results.extend(pool.map(lambda r: process(r, effective)[0], (r for r in active if r['response_id'] != skip)))
     status = Counter(r['status'] for r in results)
     task_counts = Counter((r['task'], r['status'], r['method']) for r in results)
-    summary = {'status': dict(status), 'n_expected': len(rows), 'elapsed_seconds': time.monotonic()-started,
+    summary = {'status': dict(status), 'n_expected': len(rows), 'not_attempted_in_this_stage': len(rows)-len(results),
+               'phase': 'first_batch' if first_batch else 'full', 'elapsed_seconds': time.monotonic()-started,
                'incomplete': sum(bool((r['score'] or {}).get('INCOMPLETE')) for r in results),
                'sent_temperature': 0 if effective else None,
                'by_task_status_method': {'/'.join(k): v for k, v in sorted(task_counts.items())}}
+    if first_batch:
+        attempts = [a for r in results for a in r['attempts']]
+        # First-batch checks are aggregate-only for raters who have not submitted.
+        summary['actual_models'] = dict(Counter(a['actual_model'] for a in attempts if a['actual_model']))
+        summary['usage'] = dict(sum((Counter({k: v for k, v in (a.get('usage') or {}).items() if type(v) is int})
+                                     for a in attempts), Counter()))
+        json_atomic(path / 'first_batch_summary.json', summary)
+        return int(bool(status['failed']))
     json_atomic(path / 'summary.json', summary)
     json_atomic(path / 'failures.json', [r for r in results if r['status'] != 'complete'])
     write_score_export(path / 'scores.jsonl', results)
@@ -376,6 +394,20 @@ def credential(name):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
+def confirm_batch(path, first_batch, expected_model, input_path, rows):
+    if first_batch:
+        return
+    report = path / 'first_batch_summary.json'
+    config = path / 'judge_config.json'
+    if not report.is_file() or not config.is_file():
+        raise ValueError('Run --first-batch and check its aggregate results before continuing')
+    summary, saved = json.loads(report.read_text()), json.loads(config.read_text())
+    if (summary.get('status') != {'complete': 20} or set(summary.get('actual_models', {})) != {expected_model}
+            or saved.get('blind_input_sha256') != sha(input_path.read_bytes())
+            or saved.get('selected_ids_sha256') != sha('\n'.join(sorted(r['response_id'] for r in rows)).encode())):
+        raise ValueError('The first batch did not validate on this frozen run')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('blind', type=Path)
@@ -385,7 +417,12 @@ def main():
     parser.add_argument('--mode', choices=('pilot', 'full'), required=True)
     parser.add_argument('--confirm-full', action='store_true')
     parser.add_argument('--workers', type=int, default=4)
+    parser.add_argument('--first-batch', action='store_true', help='Process only the first 20 API rows in the resumable run')
     args = parser.parse_args()
+    if args.judge == 'claude':
+        parser.error('The historical Claude command could start full Opus scoring. Use src.scoring_v1_1 for the fixed Sonnet scope.')
+    if args.dataset != 'main' or args.mode != 'full':
+        parser.error('v1.2 currently authorizes the full core Gemma workload only; Qwen sensitivities are deferred')
     if args.workers < 1 or args.mode == 'full' and not args.confirm_full:
         parser.error('positive --workers required; full scoring requires explicit --confirm-full')
     if args.mode == 'pilot' and args.dataset != 'main':
@@ -393,14 +430,20 @@ def main():
     rubric = load_rubric()
     profile = json.loads(CONFIG.read_text())['judges'][args.judge]
     safe_model(profile['model'])
+    if sha(args.blind.read_bytes()) != json.loads(CONFIG.read_text())['main_sha256']:
+        parser.error('Original main.csv hash mismatch')
     rows = load_rows(args.blind)
     verify_full(rows, args.dataset)
     if args.mode == 'pilot':
         rows = pilot_sample(rows)
+    try:
+        confirm_batch(args.out, args.first_batch, profile['model'], args.blind, rows)
+    except ValueError as error:
+        parser.error(str(error))
     key = credential(profile['key_env'])
     if not key:
         parser.error(f"Set {profile['key_env']} in the environment or macOS Keychain before scoring")
-    return run(rows, rubric, args.out, profile, key, args.mode, args.dataset, args.blind, args.workers)
+    return run(rows, rubric, args.out, profile, key, args.mode, args.dataset, args.blind, args.workers, first_batch=args.first_batch)
 
 
 if __name__ == '__main__':

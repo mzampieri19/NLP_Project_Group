@@ -1,5 +1,7 @@
 # Slides evaluation: seed 42 core protocol
 
+**Scoring and analysis:** [v1.2 is the current protocol](../formal/eval/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
+
 Frozen before core inference on Dec 1, 2026 (America/New_York). All twelve configurations are required: Qwen3-8B, Llama-3.1-8B-Instruct and Mistral-7B-Instruct-v0.3, each in Base, Original, Reduced and Enhanced. All trained arms use the accepted seed 42 Epoch 3 adapters; Base has no training seed. No training result is edited. Original–Base estimates the change from general supportive-dialogue SFT. Enhanced–Reduced is the main contrast.
 
 - **Empathy:** 100 ESConv + 100 ED dialogue prefixes. The ESConv project list contains 20 reserved conversations, not 100; retain all 20 (9 validation, 11 test) and add 80 from the frozen test split. Use ED's official test split. Use one target turn per dialogue, omit the target and its subsequent turns, and mirror training's alternating roles, omission of a leading assistant opener and ESConv same-speaker merge. Reject candidate prefixes exactly matching a training prefix and check conversation IDs against all 4,058 frozen training items.

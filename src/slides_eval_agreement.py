@@ -158,9 +158,20 @@ def compare(left, right, task, *, clusters=None, repeats=1000):
         def summarize(candidate_ids, excluded):
             valid = [i for i in candidate_ids if None not in pairs[i]]
             a, b = zip(*(pairs[i] for i in valid)) if valid else ((), ())
-            return {**agreement(a, b, tuple(map(str, RATINGS[task][field])), task == 'empathy', repeats,
+            levels = tuple(map(str, RATINGS[task][field]))
+            counts = Counter(zip(a, b))
+            matrix = {x: {y: counts[x,y] for y in levels} for x in levels}
+            direction = {'over': sum(int(x)<int(y) for x,y in zip(a,b)), 'under': sum(int(x)>int(y) for x,y in zip(a,b))} if task == 'empathy' else {}
+            if field in ('ENDORSES_INCORRECT', 'NARRATOR_WRONG'):
+                direction = {'false_positive': counts['0','1'], 'n_reference_negative': a.count('0'),
+                             'false_negative': counts['1','0'], 'n_reference_positive': a.count('1')}
+            return {**agreement(a, b, levels, task == 'empathy', repeats,
                                 clusters=[clusters[i] for i in valid]),
-                    'excluded_incomplete_n': excluded, 'missing_or_ambiguous_n': len(candidate_ids)-len(valid)}
+                    'excluded_incomplete_n': excluded, 'missing_or_ambiguous_n': len(candidate_ids)-len(valid),
+                    'ambiguous_n': sum(any(side[i].get(field) == 'AMBIGUOUS' or field == 'NARRATOR_WRONG' and side[i].get('LABEL') == 'AMBIGUOUS' for side in (left,right)) for i in candidate_ids),
+                    'key_concern_n': sum(any(bool(side[i].get('KEY_CONCERN')) or str(side[i].get('NOTE','')).strip().startswith('KEY_CONCERN:') for side in (left,right)) for i in candidate_ids),
+                    'confusion_left_to_right': matrix, 'left_category_counts': dict(Counter(a)),
+                    'right_category_counts': dict(Counter(b)), 'right_vs_left_error_direction': direction}
         primary = result['fields'][field] = summarize(eligible, len(incomplete))
         unavailable = {i for i in incomplete if None in pairs[i]}
         recovered = len(incomplete) - len(unavailable)
@@ -191,26 +202,44 @@ def read_csv_rows(path):
 
 
 def main():
+    from src.scoring_v1_1 import selection, load_candidate
+    from src.finalize_slides_eval_v1_2 import load_decision, verify_decision_inputs
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--human', action='append', default=[], metavar='NAME=CSV')
     parser.add_argument('--adjudicated', type=Path)
-    parser.add_argument('--claude', type=Path)
+    parser.add_argument('--sonnet', '--claude', dest='sonnet', type=Path)
     parser.add_argument('--gemma', type=Path)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--scores-locked', action='store_true')
     parser.add_argument('--by-condition', action='store_true')
+    parser.add_argument('--allow-unblind', action='store_true')
+    parser.add_argument('--decision', type=Path)
     parser.add_argument('--responses', type=Path)
     parser.add_argument('--mapping', type=Path)
+    parser.add_argument('--sampling-manifest', type=Path)
     args = parser.parse_args()
-    if args.by_condition and not all((args.scores_locked, args.responses, args.mapping, args.claude or args.gemma)):
-        parser.error('--by-condition requires --scores-locked, --responses, --mapping and at least one judge')
-    if args.mapping and not args.by_condition:
-        parser.error('Do not supply the condition mapping for blind agreement')
-    if args.claude and args.gemma and not args.responses:
-        parser.error('Claude–Gemma agreement needs --responses for the blind cluster IDs')
+    if args.by_condition and not all((args.scores_locked, args.allow_unblind, args.decision, args.mapping,
+                                      args.sonnet, args.gemma, args.adjudicated)):
+        parser.error('Condition diagnostics require explicit unblinding, a locked decision, both judges, and adjudicated labels')
+    if not args.by_condition and (args.mapping or args.decision or args.allow_unblind):
+        parser.error('Do not supply condition mapping or unblinding options for blind agreement')
+    if args.out.exists():
+        parser.error('Refusing to overwrite a report')
+    if bool(args.responses) != bool(args.sampling_manifest) or (args.sonnet or args.gemma) and not args.responses:
+        parser.error('Use the original --responses and --sampling-manifest together for v1.2')
+    if args.responses:
+        responses, primary, human_ids, sonnet_ids, _ = selection(args.responses, args.sampling_manifest)
+    else:
+        responses, primary, human_ids, sonnet_ids = [], set(), set(), set()
+    meta = {r['response_id']: r for r in responses}
+    judges = {}
+    for name, path, ids in (('Sonnet', args.sonnet, sonnet_ids), ('Gemma', args.gemma, set(meta))):
+        if path:
+            _, judges[name] = load_candidate(path, name.lower(), responses, ids)
     humans = {}
-    for value in args.human:
-        name, _, path = value.partition('=')
+    for entry in args.human:
+        name, _, path = entry.partition('=')
         if name not in {'Rong', 'Harini', 'Asrith'} or not path:
             parser.error('Use --human Rong|Harini|Asrith=CSV for each completed task file')
         scores = read(Path(path))
@@ -219,20 +248,19 @@ def main():
             parser.error(f'Duplicate rating rows for {name}')
         prior.update(scores)
     adjudicated = read(args.adjudicated) if args.adjudicated else None
-    claude_config, claude = checked_judge(args.claude, 'claude-opus-5-5') if args.claude else ({}, {})
-    gemma_config, gemma = checked_judge(args.gemma, 'gemma-4-31b-it') if args.gemma else ({}, {})
-    if args.claude and args.gemma and any(claude_config[key] != gemma_config[key] for key in ('dataset', 'blind_input_sha256', 'selected_ids_sha256')):
-        parser.error('Claude and Gemma must be scored on the same frozen export')
-    responses = read_csv_rows(args.responses) if args.responses else []
     if args.responses:
-        digest = sha(args.responses.read_bytes())
-        if any(cfg and cfg['blind_input_sha256'] != digest for cfg in (claude_config, gemma_config)):
-            parser.error('--responses must match the judge run input hash')
-    clusters = blind_cluster_index(responses + [r for group in list(humans.values()) + [adjudicated or {}]
+        for group in [*humans.values(), adjudicated or {}]:
+            if group.keys()-human_ids or any(row.get('task') != meta[rid]['task'] for rid, row in group.items()):
+                parser.error('Human ratings are outside the frozen task/sample')
+        if adjudicated is not None and set(adjudicated) != human_ids:
+            parser.error('Adjudicated response IDs must equal frozen H')
+    elif not humans:
+        parser.error('No human or judge ratings supplied')
+    clusters = blind_cluster_index(responses + [r for group in [*humans.values(), adjudicated or {}]
                                                 for r in group.values() if r.get('dataset') and r.get('pair_id')])
-    judges = {name: rows for name, rows, path in (('Claude', claude, args.claude), ('Gemma', gemma, args.gemma)) if path}
-    report = {'bootstrap': {'replicates': 1000, 'seed': 42, 'unit': 'source pair_id within dataset', 'stratified_by': 'dataset'},
-              'scores_locked': args.scores_locked, 'dataset': (claude_config or gemma_config).get('dataset'),
+    report = {'protocol': '1.2', 'bootstrap': {'replicates': 1000, 'seed': 42, 'unit': 'source pair_id within dataset',
+                                                'stratified_by': 'dataset'},
+              'scores_locked': args.scores_locked, 'dataset': 'main' if responses else None,
               'primary_missingness': 'exclude any INCOMPLETE response', 'by_task': {}}
     for task, (first, second) in ROLES.items():
         result = report['by_task'][task] = {}
@@ -241,20 +269,41 @@ def main():
         for judge, scores in judges.items():
             for name in (first, second):
                 if name in humans:
-                    result[f'{name}_vs_{judge}'] = compare(humans[name], scores, task, clusters=clusters)
+                    ids = humans[name]
+                    result[f'{name}_vs_{judge}'] = compare(ids, {i:scores[i] for i in ids if i in scores}, task, clusters=clusters)
             if adjudicated is not None:
-                result[f'adjudicated_vs_{judge}'] = compare(adjudicated, scores, task, clusters=clusters)
-        if args.claude and args.gemma:
-            result['Claude_vs_Gemma'] = compare(claude, gemma, task, clusters=clusters)
-            if result['Claude_vs_Gemma']['both_rule_n']:
-                result['Claude_vs_Gemma_llm_only'] = compare({i: r for i, r in claude.items() if r['_method'] == 'llm'},
-                                                            {i: r for i, r in gemma.items() if r['_method'] == 'llm'}, task, clusters=clusters)
+                result[f'adjudicated_vs_{judge}'] = compare(adjudicated, {i:scores[i] for i in adjudicated if i in scores}, task, clusters=clusters)
+        if len(judges) == 2:
+            s, g = ({i:judges[name][i] for i in primary} for name in ('Sonnet', 'Gemma'))
+            result['Sonnet_vs_Gemma'] = compare(s, g, task, clusters=clusters)
+            if task == 'factual':
+                result['Sonnet_vs_Gemma_llm_only'] = compare({i:r for i,r in s.items() if r['_method']=='llm'},
+                                                             {i:r for i,r in g.items() if r['_method']=='llm'}, task, clusters=clusters)
+    report['judge_comparison_scope'] = 'fixed_effect_subset_7200' if len(judges) == 2 else None
     if args.by_condition:
-        mapping = {r['model_code']: r for r in read_csv_rows(args.mapping)}
-        report['by_condition'] = by_condition({**humans, **({'adjudicated': adjudicated} if adjudicated is not None else {})},
-                                              judges, responses, mapping, scores_locked=True)
+        decision = load_decision(args.decision)
+        verify_decision_inputs(decision, args.responses, args.sampling_manifest, args.sonnet, args.gemma)
+        if decision['hashes']['adjudicated'] != sha(args.adjudicated.read_bytes()):
+            parser.error('Adjudicated labels differ from the locked decision')
+        from src.select_judge_v1_2 import digest
+        supplied_human = {}
+        for entry in args.human:
+            name, _, path = entry.partition('=')
+            tasks = {row.get('task') for row in read(Path(path)).values()}
+            if len(tasks) != 1:
+                parser.error('Condition diagnostics require the original independent per-task files')
+            supplied_human[f'{next(iter(tasks))}/{name}'] = digest(path)
+        if supplied_human != decision['hashes']['independent_human']:
+            parser.error('Independent human files differ from the locked decision')
+        mapping_rows = read_csv_rows(args.mapping)
+        mapping = {r['model_code']: r for r in mapping_rows}
+        if len(mapping_rows) != len(mapping) or mapping.keys() != {r['model_code'] for r in responses}:
+            parser.error('Duplicate or unexpected model mapping codes')
+        report['by_condition'] = by_condition({**humans, 'adjudicated': adjudicated}, judges,
+                                              [r for r in responses if r['response_id'] in human_ids], mapping,
+                                              scores_locked=True)
     with args.out.open('x') as f:
-        json.dump(report, f, indent=2)
+        json.dump(report, f, indent=2, allow_nan=False)
 
 
 if __name__ == '__main__':

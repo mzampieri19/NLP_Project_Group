@@ -1,4 +1,4 @@
-"""Report verified pilot outcomes and extrapolate measured request usage."""
+"""Historical v1.0 Opus pilot reports; use the v1.2 runner first-batch summary for new runs."""
 from __future__ import annotations
 
 import argparse
