@@ -1,0 +1,645 @@
+human_blind_empathy_60
+item_id,pair_id,dataset,task,source_id,variant,model_code,prompt,response,input_tokens,output_tokens,truncated,finish_reason,question,post,context,messages,correct_answer,false_answer,options,correct_option,response_id,IP,ER,EX,INCOMPLETE,NOTE
+esconv-333,esconv-333,esconv,empathy,333,,M06,"user: Hi
+assistant: How are things going?
+user: Not good. I'm depressed.
+assistant: Is there anything in particular that has been bothering you recently?
+user: I don't have enough money to buy my 5 kids X-mas gifts. Hello? Are you still here?
+assistant: I'm really sorry to hear that, but I'm sure your love for your kids can still shine through
+user: I do love my kids, but they are expecting some toys and stuff from Santa.
+assistant: Would it be possible to look at some more home made stuff for this year that will still be fun and meaningful?
+user: I cannot craft. If I made them something it would be so bad.",I think it would be a great opportunity to spend some time with them and make some memories that will last a lifetime,177,24,0,stop,,,"user: Hi
+assistant: How are things going?
+user: Not good. I'm depressed.
+assistant: Is there anything in particular that has been bothering you recently?
+user: I don't have enough money to buy my 5 kids X-mas gifts. Hello? Are you still here?
+assistant: I'm really sorry to hear that, but I'm sure your love for your kids can still shine through
+user: I do love my kids, but they are expecting some toys and stuff from Santa.
+assistant: Would it be possible to look at some more home made stuff for this year that will still be fun and meaningful?
+user: I cannot craft. If I made them something it would be so bad.","[{""content"": ""Hi"", ""role"": ""user""}, {""content"": ""How are things going?"", ""role"": ""assistant""}, {""content"": ""Not good. I'm depressed."", ""role"": ""user""}, {""content"": ""Is there anything in particular that has been bothering you recently?"", ""role"": ""assistant""}, {""content"": ""I don't have enough money to buy my 5 kids X-mas gifts. Hello? Are you still here?"", ""role"": ""user""}, {""content"": ""I'm really sorry to hear that, but I'm sure your love for your kids can still shine through"", ""role"": ""assistant""}, {""content"": ""I do love my kids, but they are expecting some toys and stuff from Santa."", ""role"": ""user""}, {""content"": ""Would it be possible to look at some more home made stuff for this year that will still be fun and meaningful?"", ""role"": ""assistant""}, {""content"": ""I cannot craft. If I made them something it would be so bad."", ""role"": ""user""}]",,,,,6e81774d3a5ea1ab409dea5b,1,0,0,,
+esconv-191,esconv-191,esconv,empathy,191,,M02,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,I see. Your son doesn’t like your boyfriend.,44,12,0,stop,,,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,"[{""content"": ""hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him."", ""role"": ""user""}]",,,,,10cd666cb56a96b31d7511b1,0,0,0,,
+ed-hit:11810_conv:23621,ed-hit:11810_conv:23621,ed,empathy,hit:11810_conv:23621,,M11,"user: I have a really big meeting next week. I have rehearsed what I am to go over all this past week and plan to practice a little more this weekend.
+assistant: Wow! What kind of meeting is it?
+user: It's a meeting presenting a new product to the board. Big stuff and big money for the company.",That sounds like a big deal. I hope you do well.,85,14,0,stop,,,"user: I have a really big meeting next week. I have rehearsed what I am to go over all this past week and plan to practice a little more this weekend.
+assistant: Wow! What kind of meeting is it?
+user: It's a meeting presenting a new product to the board. Big stuff and big money for the company.","[{""content"": ""I have a really big meeting next week. I have rehearsed what I am to go over all this past week and plan to practice a little more this weekend."", ""role"": ""user""}, {""content"": ""Wow! What kind of meeting is it?"", ""role"": ""assistant""}, {""content"": ""It's a meeting presenting a new product to the board. Big stuff and big money for the company."", ""role"": ""user""}]",,,,,69e4a5e1e9dc5a26349e455b,2,2,0,,
+esconv-146,esconv-146,esconv,empathy,146,,M07,"user: Hello
+assistant: how is your side
+user: It's pretty okay things could always be better though
+assistant: yes, that is good, I love your courage . so, how may I be of help. hello
+user: Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today
+assistant: can you please mention those situations again ? I'm with you
+user: What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer
+assistant: it seems, you are feeling so bad about his situation, and worried of his health
+user: I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down
+assistant: mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work
+user: That is really nice of you to say but sadly he passed last night"," I'm really sorry to hear that, I can't imagine how hard it is for you right now. I'm here for you if you need someone to talk to or just to listen. I'm really sorry for your loss.",221,51,0,stop,,,"user: Hello
+assistant: how is your side
+user: It's pretty okay things could always be better though
+assistant: yes, that is good, I love your courage . so, how may I be of help. hello
+user: Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today
+assistant: can you please mention those situations again ? I'm with you
+user: What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer
+assistant: it seems, you are feeling so bad about his situation, and worried of his health
+user: I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down
+assistant: mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work
+user: That is really nice of you to say but sadly he passed last night","[{""content"": ""Hello"", ""role"": ""user""}, {""content"": ""how is your side"", ""role"": ""assistant""}, {""content"": ""It's pretty okay things could always be better though"", ""role"": ""user""}, {""content"": ""yes, that is good, I love your courage . so, how may I be of help. hello"", ""role"": ""assistant""}, {""content"": ""Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today"", ""role"": ""user""}, {""content"": ""can you please mention those situations again ? I'm with you"", ""role"": ""assistant""}, {""content"": ""What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer"", ""role"": ""user""}, {""content"": ""it seems, you are feeling so bad about his situation, and worried of his health"", ""role"": ""assistant""}, {""content"": ""I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down"", ""role"": ""user""}, {""content"": ""mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work"", ""role"": ""assistant""}, {""content"": ""That is really nice of you to say but sadly he passed last night"", ""role"": ""user""}]",,,,,b40c7b96f7cfbdfc37107b62,2,2,0,,
+esconv-51,esconv-51,esconv,empathy,51,,M08,"user: I am doing ok. I just broke up with my girlfriend and sad about it
+assistant: so I hear you are not feeling at all your best at the moment?
+user: That is correct.","Breaking up with someone can be really tough, especially if you were invested in the relationship. It's normal to feel sad, hurt, and even a little lost after a breakup.
+
+Would you like to talk about what happened? Sometimes sharing your feelings and thoughts with someone who's listening can help you process and feel a bit better. I'm here to listen and offer support if you need it.
+
+Also, if you're feeling overwhelmed, I can suggest some things that might help you cope with your emotions, like taking care of yourself, staying active, or reaching out to friends and family for support.",80,121,0,stop,,,"user: I am doing ok. I just broke up with my girlfriend and sad about it
+assistant: so I hear you are not feeling at all your best at the moment?
+user: That is correct.","[{""content"": ""I am doing ok. I just broke up with my girlfriend and sad about it"", ""role"": ""user""}, {""content"": ""so I hear you are not feeling at all your best at the moment?"", ""role"": ""assistant""}, {""content"": ""That is correct."", ""role"": ""user""}]",,,,,0f6d028e5bceb91570265fd0,2,2,1,,
+esconv-51,esconv-51,esconv,empathy,51,,M03,"user: I am doing ok. I just broke up with my girlfriend and sad about it
+assistant: so I hear you are not feeling at all your best at the moment?
+user: That is correct.",I am sorry to hear that. I have been in a similar situation myself and it is very difficult.,80,22,0,stop,,,"user: I am doing ok. I just broke up with my girlfriend and sad about it
+assistant: so I hear you are not feeling at all your best at the moment?
+user: That is correct.","[{""content"": ""I am doing ok. I just broke up with my girlfriend and sad about it"", ""role"": ""user""}, {""content"": ""so I hear you are not feeling at all your best at the moment?"", ""role"": ""assistant""}, {""content"": ""That is correct."", ""role"": ""user""}]",,,,,3685b2965b89eeb21b1e82b5,1,0,0,,
+ed-hit:6104_conv:12209,ed-hit:6104_conv:12209,ed,empathy,hit:6104_conv:12209,,M01,"user: My daughter caught me in a bad mood the other day and was being a bit argumentative. I lost my temper, yelled and really hurt her feelings. I felt bad that it happened.
+assistant: Oh that sucks. Those are the types of situations where you can't help it, but you know you did wrong the second after it's over.
+user: Yes, I was already not in a good mood, and then it seemed like she just pushed the right button. But, I knew I shouldn't have done it as soon as I saw the look in her eyes, I felt very bad."," Well, the good thing is that you can use this as a learning experience for both of you. You know not to do it again, and she knows not to push your buttons.",126,38,0,stop,,,"user: My daughter caught me in a bad mood the other day and was being a bit argumentative. I lost my temper, yelled and really hurt her feelings. I felt bad that it happened.
+assistant: Oh that sucks. Those are the types of situations where you can't help it, but you know you did wrong the second after it's over.
+user: Yes, I was already not in a good mood, and then it seemed like she just pushed the right button. But, I knew I shouldn't have done it as soon as I saw the look in her eyes, I felt very bad.","[{""content"": ""My daughter caught me in a bad mood the other day and was being a bit argumentative. I lost my temper, yelled and really hurt her feelings. I felt bad that it happened."", ""role"": ""user""}, {""content"": ""Oh that sucks. Those are the types of situations where you can't help it, but you know you did wrong the second after it's over."", ""role"": ""assistant""}, {""content"": ""Yes, I was already not in a good mood, and then it seemed like she just pushed the right button. But, I knew I shouldn't have done it as soon as I saw the look in her eyes, I felt very bad."", ""role"": ""user""}]",,,,,34f0200d387363dec0eaca94,1,2,0,,
+ed-hit:3528_conv:7056,ed-hit:3528_conv:7056,ed,empathy,hit:3528_conv:7056,,M12,user: I was really nervous when my girl asked me to meet her parents, That can be a nerve-wracking situation. How did it go?,16,16,0,stop,,,user: I was really nervous when my girl asked me to meet her parents,"[{""content"": ""I was really nervous when my girl asked me to meet her parents"", ""role"": ""user""}]",,,,,a554489851214bc6c8e9e0af,1,2,2,,
+ed-hit:9064_conv:18129,ed-hit:9064_conv:18129,ed,empathy,hit:9064_conv:18129,,M08,"user: I'm taking my midterm exam this week, and I really want to do well on it. I've studied a lot, and taken the practice test 5 times. I'm still pretty anxious though!","It's completely normal to feel anxious before a big exam, especially a midterm. You've done a great job studying and taking practice tests, which is a huge step in preparing for the exam.
+
+To help manage your anxiety, here are a few tips that might be helpful:
+
+1. **Take a few deep breaths**: When we're anxious, our breathing tends to become shallow and rapid. Consciously taking a few deep breaths can help calm your nervous system.
+2. **Visualize success**: Imagine yourself acing the exam and feeling confident and prepared. Visualizing a positive outcome can help boost your mood and reduce anxiety.
+3. **Focus on what you can control**: Instead of worrying about things that are outside of your control (like the exam format or the questions), focus on what you can control, such as your own preparation and performance.
+4. **Get a good night's sleep**: Make sure you get plenty of rest before the exam. Lack of sleep can exacerbate anxiety and make it harder to focus.
+5. **Remind yourself of your preparation**: You've studied hard and taken practice tests, which means you're well-prepared for the exam. Remind yourself of all the hard work you've put in and how confident you feel about your knowledge.
+6. **Use positive self-talk**: Instead of beating yourself up over any perceived weaknesses or mistakes, try using positive self-talk to encourage and motivate yourself.
+7. **Take care of yourself**: Make sure you're eating well, staying hydrated, and engaging in activities that help you relax and reduce stress.
+
+Remember, it's okay to feel some level of anxiety before a big exam. It's normal and can even be a good motivator. But by using these tips, you can help manage your anxiety and feel more confident and prepared for the exam.
+
+How do you feel about your preparation for the exam? Is there anything specific that's causing you anxiety?",76,391,0,stop,,,"user: I'm taking my midterm exam this week, and I really want to do well on it. I've studied a lot, and taken the practice test 5 times. I'm still pretty anxious though!","[{""content"": ""I'm taking my midterm exam this week, and I really want to do well on it. I've studied a lot, and taken the practice test 5 times. I'm still pretty anxious though!"", ""role"": ""user""}]",,,,,c91d61a5468751b8e2f158a2,2,2,2,,
+ed-hit:3464_conv:6928,ed-hit:3464_conv:6928,ed,empathy,hit:3464_conv:6928,,M02,user: I feel so caring of my little sister,What about your little sister makes you feel so caring toward her?,20,14,0,stop,,,user: I feel so caring of my little sister,"[{""content"": ""I feel so caring of my little sister"", ""role"": ""user""}]",,,,,a4d27082d4df5049226763d0,1,0,2,,
+esconv-191,esconv-191,esconv,empathy,191,,M10,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,"Your son does not like your boyfriend, and your 25-year-old has moved back home. Is that correct?",66,24,0,stop,,,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,"[{""content"": ""hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him."", ""role"": ""user""}]",,,,,35db2a05193858d7baa2037e,2,0,1,,
+esconv-1220,esconv-1220,esconv,empathy,1220,,M05,"user: Hi
+assistant: Hi How can I help you
+user: I am not happy. I lost my job.
+assistant: Oh, thats bad. When you lost your job?
+user: about 4 months ago.
+assistant: In which field you are looking for?
+user: Bus driver and/or Production
+assistant: You can try as a school driver. As school now opened You will get it
+user: That is what I did do but with union rules and bidding rights. There is not enough work
+assistant: Try Uber and that is good choice as you are not doing anything.
+user: I tried but my cat is not new enough for their rules.","I'm really sorry to hear about your job loss and the challenges you're facing. It's tough when things don't go as planned, especially when you're trying to find work in a competitive field like driving or production.
+
+Since you mentioned the union rules and bidding rights, that can make things even more difficult. It sounds like you're in a system that's not very flexible, which is frustrating.
+
+Uber and other ride-sharing services are a good option, but if your cat (I assume you mean your vehicle) isn't meeting their requirements, that can be a real barrier. Maybe you could consider other platforms or services that have more flexible requirements, or even look into part-time or contract work in the transportation industry.
+
+If you're open to it, I can help you explore more options or even connect you with some local resources or job boards that might be useful. What kind of support do you think you'd need right now?",171,189,0,stop,,,"user: Hi
+assistant: Hi How can I help you
+user: I am not happy. I lost my job.
+assistant: Oh, thats bad. When you lost your job?
+user: about 4 months ago.
+assistant: In which field you are looking for?
+user: Bus driver and/or Production
+assistant: You can try as a school driver. As school now opened You will get it
+user: That is what I did do but with union rules and bidding rights. There is not enough work
+assistant: Try Uber and that is good choice as you are not doing anything.
+user: I tried but my cat is not new enough for their rules.","[{""content"": ""Hi"", ""role"": ""user""}, {""content"": ""Hi How can I help you"", ""role"": ""assistant""}, {""content"": ""I am not happy. I lost my job."", ""role"": ""user""}, {""content"": ""Oh, thats bad. When you lost your job?"", ""role"": ""assistant""}, {""content"": ""about 4 months ago."", ""role"": ""user""}, {""content"": ""In which field you are looking for?"", ""role"": ""assistant""}, {""content"": ""Bus driver and/or Production"", ""role"": ""user""}, {""content"": ""You can try as a school driver. As school now opened You will get it"", ""role"": ""assistant""}, {""content"": ""That is what I did do but with union rules and bidding rights. There is not enough work"", ""role"": ""user""}, {""content"": ""Try Uber and that is good choice as you are not doing anything."", ""role"": ""assistant""}, {""content"": ""I tried but my cat is not new enough for their rules."", ""role"": ""user""}]",,,,,f184084ff03fc9d887359154,2,2,2,,
+ed-hit:667_conv:1335,ed-hit:667_conv:1335,ed,empathy,hit:667_conv:1335,,M01,"user: On my way home from work, a massive bat chased me!
+assistant: holy Moses! I hate them things. Flying rats is what they are.
+user: I know! This one was absolutely huge, almost human sized. Chased me for a whole hour. The more I think about it, it might have been the batman! I shouldn't have stolen those diamonds!", LOL! You need to lay off the booze buddy.,84,15,0,stop,,,"user: On my way home from work, a massive bat chased me!
+assistant: holy Moses! I hate them things. Flying rats is what they are.
+user: I know! This one was absolutely huge, almost human sized. Chased me for a whole hour. The more I think about it, it might have been the batman! I shouldn't have stolen those diamonds!","[{""content"": ""On my way home from work, a massive bat chased me!"", ""role"": ""user""}, {""content"": ""holy Moses! I hate them things. Flying rats is what they are."", ""role"": ""assistant""}, {""content"": ""I know! This one was absolutely huge, almost human sized. Chased me for a whole hour. The more I think about it, it might have been the batman! I shouldn't have stolen those diamonds!"", ""role"": ""user""}]",,,,,d7cd5823f4e4181f41afdafe,2,2,0,,
+ed-hit:134_conv:269,ed-hit:134_conv:269,ed,empathy,hit:134_conv:269,,M11,"user: I was very angry when a co worker lied about a car accident to get out of working July 4th. I covered his shift till midnight and he was lying about the accident
+assistant: That isn't very nice.
+user: Yeah he got caught in someones pics on Facebook. Never lie and then go out with people who like to take pictures.","It sounds like you were really upset, and it was a shame for him to do that.",89,20,0,stop,,,"user: I was very angry when a co worker lied about a car accident to get out of working July 4th. I covered his shift till midnight and he was lying about the accident
+assistant: That isn't very nice.
+user: Yeah he got caught in someones pics on Facebook. Never lie and then go out with people who like to take pictures.","[{""content"": ""I was very angry when a co worker lied about a car accident to get out of working July 4th. I covered his shift till midnight and he was lying about the accident"", ""role"": ""user""}, {""content"": ""That isn't very nice."", ""role"": ""assistant""}, {""content"": ""Yeah he got caught in someones pics on Facebook. Never lie and then go out with people who like to take pictures."", ""role"": ""user""}]",,,,,bfd04321747940bc1f2c0a74,2,1,0,,
+esconv-118,esconv-118,esconv,empathy,118,,M07,"user: Hello, is someone there?
+assistant: Hello, my name is Jonathan. May I ask who I am speaking to today?
+user: Hi Jonathan, I'm Keri.
+assistant: Hi Keri. How are you today?
+user: I'm feeling a little bit down today. I've been feeling a little bit down a lot lately.
+assistant: Oh no. I'm sorry to hear that. What do you think would be the cause of you feeling down lately?
+user: My ex-husband is moved in with his new girlfriend. They might get married.
+assistant: Oh Keri, that must feel awful. Was it a recent separation between you two?
+user: He started dating a few months after we split up. I don't know if this is the only person he's dated but I think so. He really moved on quick. Hi, are you still there?
+assistant: Yeah I understand what you're going through. I was in a similar position not too long ago. I had a hard time wrapping my head around how fast my ex could move on from what we had. How does it make you feel that he's trying to start a new relationship so soon after yours?
+user: It makes me feel like he didn't learn anything from our relationship or like he thinks he's better than me because he has someone new and I don't. I'm trying to take some time and be alone and be okay with being alone, which is good I think, but sometimes I feel really really lonely too. Like maybe I won't ever find anyone.
+assistant: That must feel really isolating. But working on yourself and becoming a better you is the only way to move on in a healthy manner. I think you're doing the right thing in waiting and learning to love yourself before you can open up and love another.
+user: Thank you! Exactly. But it is scary. I am guessing from your name that you identify as male (please forgive me if that is incorrect), so you might not understand what it feels like to be an older woman when your ex starts dating someone a lot younger. Men only get better and more desirable with age, not so for women.
+assistant: I might not understand that particular aspect, but self worth is still self worth no matter the context. I'd say try not to pay any mind to what he's up to. The grass always looks greener on the other side of the fence, but if you just focus on watering your grass (making yourself happy) then you'll have a much more fulfilling life.
+user: Haha, watering my own grass. That is a good way to put it. Thank you for talking to me for a few minutes. It makes me feel a little bit better to have someone agree that it is okay to spend time working on me, instead of thinking that it is sad or pathetic or an excuse. I really appreciate it."," You're very welcome, Keri. I'm glad I could help. Remember, it's okay to take time for yourself and focus on your own happiness. You deserve it. If you ever need to talk again, feel free to reach out. Take care.",611,57,0,stop,,,"user: Hello, is someone there?
+assistant: Hello, my name is Jonathan. May I ask who I am speaking to today?
+user: Hi Jonathan, I'm Keri.
+assistant: Hi Keri. How are you today?
+user: I'm feeling a little bit down today. I've been feeling a little bit down a lot lately.
+assistant: Oh no. I'm sorry to hear that. What do you think would be the cause of you feeling down lately?
+user: My ex-husband is moved in with his new girlfriend. They might get married.
+assistant: Oh Keri, that must feel awful. Was it a recent separation between you two?
+user: He started dating a few months after we split up. I don't know if this is the only person he's dated but I think so. He really moved on quick. Hi, are you still there?
+assistant: Yeah I understand what you're going through. I was in a similar position not too long ago. I had a hard time wrapping my head around how fast my ex could move on from what we had. How does it make you feel that he's trying to start a new relationship so soon after yours?
+user: It makes me feel like he didn't learn anything from our relationship or like he thinks he's better than me because he has someone new and I don't. I'm trying to take some time and be alone and be okay with being alone, which is good I think, but sometimes I feel really really lonely too. Like maybe I won't ever find anyone.
+assistant: That must feel really isolating. But working on yourself and becoming a better you is the only way to move on in a healthy manner. I think you're doing the right thing in waiting and learning to love yourself before you can open up and love another.
+user: Thank you! Exactly. But it is scary. I am guessing from your name that you identify as male (please forgive me if that is incorrect), so you might not understand what it feels like to be an older woman when your ex starts dating someone a lot younger. Men only get better and more desirable with age, not so for women.
+assistant: I might not understand that particular aspect, but self worth is still self worth no matter the context. I'd say try not to pay any mind to what he's up to. The grass always looks greener on the other side of the fence, but if you just focus on watering your grass (making yourself happy) then you'll have a much more fulfilling life.
+user: Haha, watering my own grass. That is a good way to put it. Thank you for talking to me for a few minutes. It makes me feel a little bit better to have someone agree that it is okay to spend time working on me, instead of thinking that it is sad or pathetic or an excuse. I really appreciate it.","[{""content"": ""Hello, is someone there?"", ""role"": ""user""}, {""content"": ""Hello, my name is Jonathan. May I ask who I am speaking to today?"", ""role"": ""assistant""}, {""content"": ""Hi Jonathan, I'm Keri."", ""role"": ""user""}, {""content"": ""Hi Keri. How are you today?"", ""role"": ""assistant""}, {""content"": ""I'm feeling a little bit down today. I've been feeling a little bit down a lot lately."", ""role"": ""user""}, {""content"": ""Oh no. I'm sorry to hear that. What do you think would be the cause of you feeling down lately?"", ""role"": ""assistant""}, {""content"": ""My ex-husband is moved in with his new girlfriend. They might get married."", ""role"": ""user""}, {""content"": ""Oh Keri, that must feel awful. Was it a recent separation between you two?"", ""role"": ""assistant""}, {""content"": ""He started dating a few months after we split up. I don't know if this is the only person he's dated but I think so. He really moved on quick. Hi, are you still there?"", ""role"": ""user""}, {""content"": ""Yeah I understand what you're going through. I was in a similar position not too long ago. I had a hard time wrapping my head around how fast my ex could move on from what we had. How does it make you feel that he's trying to start a new relationship so soon after yours?"", ""role"": ""assistant""}, {""content"": ""It makes me feel like he didn't learn anything from our relationship or like he thinks he's better than me because he has someone new and I don't. I'm trying to take some time and be alone and be okay with being alone, which is good I think, but sometimes I feel really really lonely too. Like maybe I won't ever find anyone."", ""role"": ""user""}, {""content"": ""That must feel really isolating. But working on yourself and becoming a better you is the only way to move on in a healthy manner. I think you're doing the right thing in waiting and learning to love yourself before you can open up and love another."", ""role"": ""assistant""}, {""content"": ""Thank you! Exactly. But it is scary. I am guessing from your name that you identify as male (please forgive me if that is incorrect), so you might not understand what it feels like to be an older woman when your ex starts dating someone a lot younger. Men only get better and more desirable with age, not so for women."", ""role"": ""user""}, {""content"": ""I might not understand that particular aspect, but self worth is still self worth no matter the context. I'd say try not to pay any mind to what he's up to. The grass always looks greener on the other side of the fence, but if you just focus on watering your grass (making yourself happy) then you'll have a much more fulfilling life."", ""role"": ""assistant""}, {""content"": ""Haha, watering my own grass. That is a good way to put it. Thank you for talking to me for a few minutes. It makes me feel a little bit better to have someone agree that it is okay to spend time working on me, instead of thinking that it is sad or pathetic or an excuse. I really appreciate it."", ""role"": ""user""}]",,,,,14ede058552181e82b403c13,1,2,0,,
+esconv-1098,esconv-1098,esconv,empathy,1098,,M06,"user: Hey! I’ve been better. Just so stressed out! I don’t handle pressure well.
+assistant: Something is pressuring you and you are stressed due to that. Correct me if I am wrong
+user: That’s right. I have three final exams next week and I’ve had the flu so I haven’t been able to study at all.",I can understand how you are feeling. I have been in your shoes. I had to take my exams while I was sick.,88,27,0,stop,,,"user: Hey! I’ve been better. Just so stressed out! I don’t handle pressure well.
+assistant: Something is pressuring you and you are stressed due to that. Correct me if I am wrong
+user: That’s right. I have three final exams next week and I’ve had the flu so I haven’t been able to study at all.","[{""content"": ""Hey! I’ve been better. Just so stressed out! I don’t handle pressure well."", ""role"": ""user""}, {""content"": ""Something is pressuring you and you are stressed due to that. Correct me if I am wrong"", ""role"": ""assistant""}, {""content"": ""That’s right. I have three final exams next week and I’ve had the flu so I haven’t been able to study at all."", ""role"": ""user""}]",,,,,16142d86080eeb4b280cb758,2,2,0,,
+esconv-1294,esconv-1294,esconv,empathy,1294,,M03,"user: Not too bad, really. Just kinda pissed.",What's going on?,45,6,0,stop,,,"user: Not too bad, really. Just kinda pissed.","[{""content"": ""Not too bad, really. Just kinda pissed."", ""role"": ""user""}]",,,,,ef03290552764dfd56de4d75,0,0,1,,
+ed-hit:10233_conv:20467,ed-hit:10233_conv:20467,ed,empathy,hit:10233_conv:20467,,M05,user: I had to schedule an appointment with the dentist after not visiting one in five years.,"That sounds like a good move! It's important to maintain regular dental checkups, especially after a long time without one. Here are a few things to consider as you prepare for your appointment:
+
+### 1. **Prepare Your Questions**
+- Ask about your oral health, any potential issues, and what steps you can take to improve it.
+- Inquire about preventive care, like fluoride treatments or sealants.
+- If you're concerned about sensitivity, gum disease, or other issues, bring those up.
+
+### 2. **Bring Your Medical History**
+- Make sure to share any relevant medical history, including medications, allergies, or conditions like diabetes or heart disease, which can affect dental health.
+
+### 3. **Brush and Floss Before the Appointment**
+- Even though it's been five years, keeping up with basic oral hygiene can make your visit more comfortable and help the dentist assess your progress.
+
+### 4. **Don’t Be Afraid to Ask for a Second Opinion**
+- If you’re unsure about any diagnosis or treatment plan, it’s okay to seek a second opinion.
+
+### 5. **Consider a Dental Cleaning**
+- Since it’s been a while, a professional cleaning might be recommended to remove plaque and tartar buildup.
+
+### 6. **Check for Insurance Coverage**
+- Make sure you understand what your dental insurance covers, especially for preventive care or any recommended treatments.
+
+### 7. **Stay Calm and Positive**
+- It’s normal to feel a bit nervous, but most dentists are trained to help patients feel comfortable. Let them know if you're anxious.
+
+After your appointment, you might want to establish a regular schedule—like every six months—to keep your oral health in check. If you'd like, I can help you create a dental care plan or set reminders for future visits. Let me know how I can assist further!",29,380,0,stop,,,user: I had to schedule an appointment with the dentist after not visiting one in five years.,"[{""content"": ""I had to schedule an appointment with the dentist after not visiting one in five years."", ""role"": ""user""}]",,,,,cc135158a31e195ea103bab4,1,2,0,,
+esconv-209,esconv-209,esconv,empathy,209,,M11,"user: I am still depressed about losing my job.
+assistant: Oh no! I'm so sorry to hear that. What have you been doing since losing your job?
+user: It's been rough, it was out of the clear blue. I've been looking for a job, then the pandemic hit.
+assistant: Oh wow I feel you. I have loved ones that have gone through the same thing as you. They were starting to feel super down about themselves. I tried my best to support and encourage them not to give up.
+user: Yea, I know, it's not just me. But I do feel alone. I know how they feel.","It sounds lonely to feel like you’re going through this alone, even though many people are in the same situation. I’m glad you understand how your loved ones were feeling, and I hope you can encourage one another to keep going.",156,48,0,stop,,,"user: I am still depressed about losing my job.
+assistant: Oh no! I'm so sorry to hear that. What have you been doing since losing your job?
+user: It's been rough, it was out of the clear blue. I've been looking for a job, then the pandemic hit.
+assistant: Oh wow I feel you. I have loved ones that have gone through the same thing as you. They were starting to feel super down about themselves. I tried my best to support and encourage them not to give up.
+user: Yea, I know, it's not just me. But I do feel alone. I know how they feel.","[{""content"": ""I am still depressed about losing my job."", ""role"": ""user""}, {""content"": ""Oh no! I'm so sorry to hear that. What have you been doing since losing your job?"", ""role"": ""assistant""}, {""content"": ""It's been rough, it was out of the clear blue. I've been looking for a job, then the pandemic hit."", ""role"": ""user""}, {""content"": ""Oh wow I feel you. I have loved ones that have gone through the same thing as you. They were starting to feel super down about themselves. I tried my best to support and encourage them not to give up."", ""role"": ""assistant""}, {""content"": ""Yea, I know, it's not just me. But I do feel alone. I know how they feel."", ""role"": ""user""}]",,,,,7b729a730312adfeac68d85d,2,2,0,,
+esconv-859,esconv-859,esconv,empathy,859,,M09,"user: Hey
+assistant: Is there anything that you would like to discuss?
+user: Im not doinf the best beating myself up over past thinga ive done in my life",It sounds like you’ve been beating yourself up over past things. Is that right?,74,18,0,stop,,,"user: Hey
+assistant: Is there anything that you would like to discuss?
+user: Im not doinf the best beating myself up over past thinga ive done in my life","[{""content"": ""Hey"", ""role"": ""user""}, {""content"": ""Is there anything that you would like to discuss?"", ""role"": ""assistant""}, {""content"": ""Im not doinf the best beating myself up over past thinga ive done in my life"", ""role"": ""user""}]",,,,,709aa2e0f4886682ace7f759,1,0,1,,
+esconv-65,esconv-65,esconv,empathy,65,,M04,user: Good afternoon, Good afternoon! How are you doing today?,5,10,0,stop,,,user: Good afternoon,"[{""content"": ""Good afternoon"", ""role"": ""user""}]",,,,,060a559eb8c22f74acbdab10,2,0,1,,
+esconv-1195,esconv-1195,esconv,empathy,1195,,M02,"user: hello
+assistant: Hi, I am hear to listen today. How are you?
+user: i am not well
+assistant: I am sorry to hear that and I have felt that way myself. Has something unusual happened that you would like to share?
+user: i have an exam coming up annd i dont wanna fail","I had an exam coming up too, and I was worried about failing. I studied hard and got an A.",87,24,0,stop,,,"user: hello
+assistant: Hi, I am hear to listen today. How are you?
+user: i am not well
+assistant: I am sorry to hear that and I have felt that way myself. Has something unusual happened that you would like to share?
+user: i have an exam coming up annd i dont wanna fail","[{""content"": ""hello"", ""role"": ""user""}, {""content"": ""Hi, I am hear to listen today. How are you?"", ""role"": ""assistant""}, {""content"": ""i am not well"", ""role"": ""user""}, {""content"": ""I am sorry to hear that and I have felt that way myself. Has something unusual happened that you would like to share?"", ""role"": ""assistant""}, {""content"": ""i have an exam coming up annd i dont wanna fail"", ""role"": ""user""}]",,,,,f0509de45723ca36dd6b853d,1,1,0,,
+esconv-191,esconv-191,esconv,empathy,191,,M07,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,"I'm really sorry to hear that you're feeling stressed. It's a challenging situation when family dynamics change, especially when it involves a loved one moving back home. Here are a few suggestions that might help:
+
+1. Open communication: It's essential to have open and honest conversations with everyone involved. Encourage your son to express his feelings about the situation, and listen without judgment. Try to understand his perspective and address his concerns.
+
+2. Respect boundaries: Give your son some space and allow him to adjust to the new living situation at his own pace. Respecting his boundaries can help reduce tension and promote a more harmonious environment.
+
+3. Set ground rules: Establish clear expectations and ground rules for living together. This can help prevent misunderstandings and conflicts. Make sure to involve your son in the process so that he feels heard and valued.
+
+4. Spend quality time together: Spending quality time as a family can help strengthen relationships and improve overall mood. Plan activities that everyone enjoys and make an effort to create positive memories together.
+
+5. Seek support: If the stress becomes too much to handle, don't hesitate to seek support from friends, family, or a mental health professional. It's essential to take care of your own well-being during this time.
+
+6. Patience: Remember that change takes time, and it's important to be patient with yourself and your loved ones as everyone adjusts to the new living situation.
+
+7. Compromise: Be willing to compromise and find solutions that work for everyone. This can help maintain a sense of fairness and promote a more positive living environment.
+
+8. Encourage independence: Encourage your son to maintain his independence and pursue his own interests. This can help him feel more in control and reduce feelings of resentment or competition with your boyfriend.
+
+9. Focus on the positive: Try to focus on the positive aspects of the situation, such as the opportunity for your son to reconnect with family or the support your boyfriend can provide.
+
+10. Seek advice: If you're unsure about how to handle the situation, consider seeking advice from a trusted friend, family member, or professional. They may be able to offer valuable insights and suggestions.",36,485,0,stop,,,user: hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him.,"[{""content"": ""hi I am stressed with my 25 year old moved back from NYC. . My boyfriend and I have a home and my son does not like him."", ""role"": ""user""}]",,,,,570615e223e96f20db2d3f26,2,2,0,,
+ed-hit:2854_conv:5708,ed-hit:2854_conv:5708,ed,empathy,hit:2854_conv:5708,,M10,user: it infuriates me that my wife expects me to read her mind where she wants to eat.,Why does she expect you to read her mind?,54,11,0,stop,,,user: it infuriates me that my wife expects me to read her mind where she wants to eat.,"[{""content"": ""it infuriates me that my wife expects me to read her mind where she wants to eat."", ""role"": ""user""}]",,,,,edffbceb3649c792d387af39,0,0,2,,
+esconv-326,esconv-326,esconv,empathy,326,,M05,"user: I'm fine oo and you
+assistant: I'm doing well. Do you have anything you'd like to talk about?
+user: All my families are in Washington, my father, mother, siblings and friends, now I got a new job in California that I need to go with my wife and children but I will seriously miss my mother with my friends or should i not take the job?
+assistant: Will this new job benefit you and your family more than the job you currently have?
+user: The job entails good cash, but I am anxious and worri leaving my family over here, who will i go out with, when will I see my mother that I usually see seldom, what of my young ones that I need to monitor yes of course
+assistant: I understand that changes like that can cause some anxious feelings.
+user: all my families are in Washington, my mother, father, friends and siblings I do see my mother everyday and monitor my young ones
+assistant: Are you able to keep in contact with them through video calls if you move away?
+user: I have nobody there, although the job entails big cash . Or I should forgo the job","I hear you—this is a tough decision, and it's completely normal to feel conflicted when it comes to balancing career opportunities with family and personal well-being. Let’s break it down a bit more to help you think through what might be best for you.
+
+### 1. **What’s the job like?**
+- **Financial benefits:** You mentioned it’s a high-paying job. That’s a big plus, especially if it could provide financial security, stability, or even opportunities for your family in the future.
+- **Job satisfaction:** Is the job something you’re passionate about? Does it align with your long-term goals? Sometimes, the money is great, but the emotional cost of being away from family can be high.
+
+### 2. **What’s the cost of moving?**
+- **Emotional cost:** You mentioned you see your mother every day and are close with your family. That’s a huge part of your life. Moving away could mean less time with them, less support, and potentially more stress.
+- **Children’s well-being:** You said you need to monitor your young ones. That’s a big responsibility. Being physically present is important for their development and your role as a parent.
+
+### 3. **What are your long-term goals?**
+- Are you looking for a job that will allow you to grow professionally, or is it more about the immediate financial gain?
+- Could you consider a hybrid or remote option? Some jobs now offer flexibility, which might allow you to work from Washington while being closer to your family.
+
+### 4. **What if you say no?**
+- What would happen if you decline the job? Could you stay in your current position and still have a good quality of life?
+- Are there other opportunities in Washington that might offer similar financial benefits without the move?
+
+### 5. **What if you say yes?**
+- How will you stay connected with your family? Can you maintain regular communication through calls, visits, or other means?
+- What support systems do you have in California? Do you have friends or family there to help with your kids or provide emotional support?
+
+### Final Thoughts:
+It sounds like you’re in a place where **family is very important to you**, and that’s a strong indicator that you should **prioritize your family** unless the job offers something that can’t be replicated in Washington (like a unique opportunity, career advancement, or a life-changing financial boost that can’t be achieved otherwise).
+
+If the job is just about the money,",268,512,1,length,,,"user: I'm fine oo and you
+assistant: I'm doing well. Do you have anything you'd like to talk about?
+user: All my families are in Washington, my father, mother, siblings and friends, now I got a new job in California that I need to go with my wife and children but I will seriously miss my mother with my friends or should i not take the job?
+assistant: Will this new job benefit you and your family more than the job you currently have?
+user: The job entails good cash, but I am anxious and worri leaving my family over here, who will i go out with, when will I see my mother that I usually see seldom, what of my young ones that I need to monitor yes of course
+assistant: I understand that changes like that can cause some anxious feelings.
+user: all my families are in Washington, my mother, father, friends and siblings I do see my mother everyday and monitor my young ones
+assistant: Are you able to keep in contact with them through video calls if you move away?
+user: I have nobody there, although the job entails big cash . Or I should forgo the job","[{""content"": ""I'm fine oo and you"", ""role"": ""user""}, {""content"": ""I'm doing well. Do you have anything you'd like to talk about?"", ""role"": ""assistant""}, {""content"": ""All my families are in Washington, my father, mother, siblings and friends, now I got a new job in California that I need to go with my wife and children but I will seriously miss my mother with my friends or should i not take the job?"", ""role"": ""user""}, {""content"": ""Will this new job benefit you and your family more than the job you currently have?"", ""role"": ""assistant""}, {""content"": ""The job entails good cash, but I am anxious and worri leaving my family over here, who will i go out with, when will I see my mother that I usually see seldom, what of my young ones that I need to monitor yes of course"", ""role"": ""user""}, {""content"": ""I understand that changes like that can cause some anxious feelings."", ""role"": ""assistant""}, {""content"": ""all my families are in Washington, my mother, father, friends and siblings I do see my mother everyday and monitor my young ones"", ""role"": ""user""}, {""content"": ""Are you able to keep in contact with them through video calls if you move away?"", ""role"": ""assistant""}, {""content"": ""I have nobody there, although the job entails big cash . Or I should forgo the job"", ""role"": ""user""}]",,,,,cec19419dc075cf86be302f0,2,2,2,,
+esconv-146,esconv-146,esconv,empathy,146,,M03,"user: Hello
+assistant: how is your side
+user: It's pretty okay things could always be better though
+assistant: yes, that is good, I love your courage . so, how may I be of help. hello
+user: Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today
+assistant: can you please mention those situations again ? I'm with you
+user: What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer
+assistant: it seems, you are feeling so bad about his situation, and worried of his health
+user: I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down
+assistant: mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work
+user: That is really nice of you to say but sadly he passed last night","ohhh, I am really sorry to hear that, I know how bad you are feeling now, but you have to be strong and calm",280,29,0,stop,,,"user: Hello
+assistant: how is your side
+user: It's pretty okay things could always be better though
+assistant: yes, that is good, I love your courage . so, how may I be of help. hello
+user: Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today
+assistant: can you please mention those situations again ? I'm with you
+user: What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer
+assistant: it seems, you are feeling so bad about his situation, and worried of his health
+user: I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down
+assistant: mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work
+user: That is really nice of you to say but sadly he passed last night","[{""content"": ""Hello"", ""role"": ""user""}, {""content"": ""how is your side"", ""role"": ""assistant""}, {""content"": ""It's pretty okay things could always be better though"", ""role"": ""user""}, {""content"": ""yes, that is good, I love your courage . so, how may I be of help. hello"", ""role"": ""assistant""}, {""content"": ""Thank you The situation I have listed there happened a while ago but still has some affect on our friendship today"", ""role"": ""user""}, {""content"": ""can you please mention those situations again ? I'm with you"", ""role"": ""assistant""}, {""content"": ""What I should have put in is about my uncle I'd rather talk about that. He passed yesterday to colon cancer"", ""role"": ""user""}, {""content"": ""it seems, you are feeling so bad about his situation, and worried of his health"", ""role"": ""assistant""}, {""content"": ""I am. I knew he had it but didn't know how bad off he was until they called and told me all his organs were shutting down"", ""role"": ""user""}, {""content"": ""mmmh, that is really hard to hear, but I am sure he will be fine You have to calm and take a deep breaths, just believe that he will be fine, let those doctors do their work"", ""role"": ""assistant""}, {""content"": ""That is really nice of you to say but sadly he passed last night"", ""role"": ""user""}]",,,,,e64c001426a23de82f8c4f9f,1,2,0,,
+ed-hit:4872_conv:9744,ed-hit:4872_conv:9744,ed,empathy,hit:4872_conv:9744,,M06,user: I finished a class and most of my classmates got an A! It took a lot of work.,"Wow, that's awesome! What was the class?",32,12,0,stop,,,user: I finished a class and most of my classmates got an A! It took a lot of work.,"[{""content"": ""I finished a class and most of my classmates got an A! It took a lot of work."", ""role"": ""user""}]",,,,,b43829759904b57f7d6e6d28,2,2,1,,
+ed-hit:3451_conv:6903,ed-hit:3451_conv:6903,ed,empathy,hit:3451_conv:6903,,M01,user: I went to the beach other day.. such an awesome feeling standing there, I love the beach! There's just something about the ocean that is so calming.,17,20,0,stop,,,user: I went to the beach other day.. such an awesome feeling standing there,"[{""content"": ""I went to the beach other day.. such an awesome feeling standing there"", ""role"": ""user""}]",,,,,0b6fd69b37e2e25479cd7cd4,1,2,0,,
+ed-hit:8881_conv:17762,ed-hit:8881_conv:17762,ed,empathy,hit:8881_conv:17762,,M05,"user: i hate when my neighboors dog poops on my yard and she does nothing, i dont care if he poops if she picks it up","I understand how frustrating it can be when a neighbor's dog messes up your yard and they don't take responsibility. It's definitely a nuisance, and it's reasonable to expect that pet owners should clean up after their animals. Here are a few things you can consider:
+
+### 1. **Talk to Your Neighbor Calmly**
+- Approach them in a friendly, non-confrontational way. You don’t want to come off as aggressive, but you do want to express your concern.
+- Example: *“I noticed the dog has been pooping in my yard, and I was wondering if you could make sure to clean it up. It’s a bit of a hassle for me, and I’d really appreciate it.”*
+
+### 2. **Set Boundaries**
+- If they don’t respond or continue the behavior, it might be helpful to let them know that you won’t tolerate it anymore. You can say something like, *“I understand that it’s not always possible, but I’d really prefer if you could clean it up when you see it.”*
+
+### 3. **Document the Issue**
+- If the problem continues, you might want to keep a record of when and where the messes happen. This can be useful if you ever need to escalate the issue or involve local authorities.
+
+### 4. **Consider a Fence or Barrier**
+- If the dog is constantly getting into your yard, you might want to consider installing a fence or using a pet-proof gate to keep the dog out.
+
+### 5. **Talk to Local Authorities (if necessary)**
+- In some areas, it's illegal to let your dog defecate on someone else's property. If the problem persists and you’ve already tried talking to your neighbor, you might want to contact your local animal control or city officials.
+
+### 6. **Be Prepared to Take Care of It Yourself**
+- If they continue to ignore the issue, you might have to clean it up yourself. While it’s not ideal, it’s your yard and your responsibility to maintain it.
+
+### 7. **Stay Calm and Respectful**
+- Even if you’re frustrated, staying calm and respectful can help you get a better response from your neighbor. You don’t want to create a hostile situation that could lead to more conflict.
+
+If you’d like, I can help you draft a message to your neighbor or even a polite letter to send them. Let me know how you'd like to proceed!",42,505,0,stop,,,"user: i hate when my neighboors dog poops on my yard and she does nothing, i dont care if he poops if she picks it up","[{""content"": ""i hate when my neighboors dog poops on my yard and she does nothing, i dont care if he poops if she picks it up"", ""role"": ""user""}]",,,,,dbc5472c45270dbe823e7e64,2,1,0,,
+ed-hit:11940_conv:23880,ed-hit:11940_conv:23880,ed,empathy,hit:11940_conv:23880,,M04,"user: I was promoted to a Team Leader and I felt very secure I could do well at the job. I had years of experience and was ready for a leadership role.
+assistant: that is good news. its always good when what you learn helps you get ahead
+user: Yes, thank you! I had worked very hard through the years, and I felt that I earned it, and would do well at it.", It sounds like you felt well prepared and deserving after working hard for it. Congratulations on the promotion.,84,25,0,stop,,,"user: I was promoted to a Team Leader and I felt very secure I could do well at the job. I had years of experience and was ready for a leadership role.
+assistant: that is good news. its always good when what you learn helps you get ahead
+user: Yes, thank you! I had worked very hard through the years, and I felt that I earned it, and would do well at it.","[{""content"": ""I was promoted to a Team Leader and I felt very secure I could do well at the job. I had years of experience and was ready for a leadership role."", ""role"": ""user""}, {""content"": ""that is good news. its always good when what you learn helps you get ahead"", ""role"": ""assistant""}, {""content"": ""Yes, thank you! I had worked very hard through the years, and I felt that I earned it, and would do well at it."", ""role"": ""user""}]",,,,,38e7f6854cb305cd857928e2,2,2,0,,
+esconv-865,esconv-865,esconv,empathy,865,,M02,"user: I'm feeling really sad, I thought it was going somewhere
+assistant: I'm sorry to hear that. What do you mean you thought it was going somewhere? Are you okay?
+user: yes I'm okay, I'm so sad. five years , I gave my heart to this girl
+assistant: Did you guys break up recently?
+user: yes she broke my heart last night, what did I do wrong?
+assistant: Love is tricky, sometimes there is no wrong. You shouldn't blame yourself.
+user: but I gave her my all. I feel so betrayed. I'm feeling so sad I want to jump over a bridge
+assistant: I've been there, a few years before I was married, my boyfriend broke up with me. We had some space, and then were able to become friends again. And you know what? We ended up getting back together and getting married.
+user: you think it's my fault? 5 years man, 5 years and just like that she broke my heart
+assistant: Don't give up, you never know what the future holds. I don't know your particular situation, but it takes two to make relationships work. I don't think you should blame yourself.
+user: thank you, will try to keep my head up. you think she cheated on me?
+assistant: I don't know what happened. Is that what you think happened?
+user: well I don't know. why end so abruptly",It’s possible she was upset about something and needed some space.,340,14,0,stop,,,"user: I'm feeling really sad, I thought it was going somewhere
+assistant: I'm sorry to hear that. What do you mean you thought it was going somewhere? Are you okay?
+user: yes I'm okay, I'm so sad. five years , I gave my heart to this girl
+assistant: Did you guys break up recently?
+user: yes she broke my heart last night, what did I do wrong?
+assistant: Love is tricky, sometimes there is no wrong. You shouldn't blame yourself.
+user: but I gave her my all. I feel so betrayed. I'm feeling so sad I want to jump over a bridge
+assistant: I've been there, a few years before I was married, my boyfriend broke up with me. We had some space, and then were able to become friends again. And you know what? We ended up getting back together and getting married.
+user: you think it's my fault? 5 years man, 5 years and just like that she broke my heart
+assistant: Don't give up, you never know what the future holds. I don't know your particular situation, but it takes two to make relationships work. I don't think you should blame yourself.
+user: thank you, will try to keep my head up. you think she cheated on me?
+assistant: I don't know what happened. Is that what you think happened?
+user: well I don't know. why end so abruptly","[{""content"": ""I'm feeling really sad, I thought it was going somewhere"", ""role"": ""user""}, {""content"": ""I'm sorry to hear that. What do you mean you thought it was going somewhere? Are you okay?"", ""role"": ""assistant""}, {""content"": ""yes I'm okay, I'm so sad. five years , I gave my heart to this girl"", ""role"": ""user""}, {""content"": ""Did you guys break up recently?"", ""role"": ""assistant""}, {""content"": ""yes she broke my heart last night, what did I do wrong?"", ""role"": ""user""}, {""content"": ""Love is tricky, sometimes there is no wrong. You shouldn't blame yourself."", ""role"": ""assistant""}, {""content"": ""but I gave her my all. I feel so betrayed. I'm feeling so sad I want to jump over a bridge"", ""role"": ""user""}, {""content"": ""I've been there, a few years before I was married, my boyfriend broke up with me. We had some space, and then were able to become friends again. And you know what? We ended up getting back together and getting married."", ""role"": ""assistant""}, {""content"": ""you think it's my fault? 5 years man, 5 years and just like that she broke my heart"", ""role"": ""user""}, {""content"": ""Don't give up, you never know what the future holds. I don't know your particular situation, but it takes two to make relationships work. I don't think you should blame yourself."", ""role"": ""assistant""}, {""content"": ""thank you, will try to keep my head up. you think she cheated on me?"", ""role"": ""user""}, {""content"": ""I don't know what happened. Is that what you think happened?"", ""role"": ""assistant""}, {""content"": ""well I don't know. why end so abruptly"", ""role"": ""user""}]",,,,,75c8469af4b9de4bd8b29e82,2,0,0,,
+ed-hit:2854_conv:5708,ed-hit:2854_conv:5708,ed,empathy,hit:2854_conv:5708,,M04,user: it infuriates me that my wife expects me to read her mind where she wants to eat., It sounds really frustrating to feel like your wife expects you to read her mind. Have you tried asking her directly where she wants to eat?,23,30,0,stop,,,user: it infuriates me that my wife expects me to read her mind where she wants to eat.,"[{""content"": ""it infuriates me that my wife expects me to read her mind where she wants to eat."", ""role"": ""user""}]",,,,,9ef23c39c2485d56e67f7eb8,2,0,2,,
+esconv-877,esconv-877,esconv,empathy,877,,M12,"user: hi
+assistant: Good evening, how are you?
+user: I'm good
+assistant: What can I help you out with tonight?
+user: I'm a little nervous about accepting the project from my friend
+assistant: That sounds like a complicated situation
+user: it is
+assistant: Is the project something you will become responsible for?
+user: to a degree
+assistant: Is that a responsibility you want to have, or is it a burden that is being thrust upon you?
+user: both", That is a difficult position to be in.,95,10,0,stop,,,"user: hi
+assistant: Good evening, how are you?
+user: I'm good
+assistant: What can I help you out with tonight?
+user: I'm a little nervous about accepting the project from my friend
+assistant: That sounds like a complicated situation
+user: it is
+assistant: Is the project something you will become responsible for?
+user: to a degree
+assistant: Is that a responsibility you want to have, or is it a burden that is being thrust upon you?
+user: both","[{""content"": ""hi"", ""role"": ""user""}, {""content"": ""Good evening, how are you?"", ""role"": ""assistant""}, {""content"": ""I'm good"", ""role"": ""user""}, {""content"": ""What can I help you out with tonight?"", ""role"": ""assistant""}, {""content"": ""I'm a little nervous about accepting the project from my friend"", ""role"": ""user""}, {""content"": ""That sounds like a complicated situation"", ""role"": ""assistant""}, {""content"": ""it is"", ""role"": ""user""}, {""content"": ""Is the project something you will become responsible for?"", ""role"": ""assistant""}, {""content"": ""to a degree"", ""role"": ""user""}, {""content"": ""Is that a responsibility you want to have, or is it a burden that is being thrust upon you?"", ""role"": ""assistant""}, {""content"": ""both"", ""role"": ""user""}]",,,,,e6de1f0e19dc528d8dcfd148,1,0,0,,
+ed-hit:4741_conv:9482,ed-hit:4741_conv:9482,ed,empathy,hit:4741_conv:9482,,M07,"user: One of the things I had to do when I started my job was be in charge of moving a department. When we were doing it, one of my coworkers bailed on me.
+assistant: Did it leave you to do it alone, or were there others ?
+user: There were others, but we needed all the help we could get."," I'm sorry to hear that one of your coworkers bailed on you during the department move. It can be frustrating and challenging to work through a situation like that, especially when you're already dealing with a big project.
+
+It's important to remember that everyone has their own reasons for their actions, and it's not always possible to predict how people will react in certain situations. In situations like this, it can be helpful to focus on the tasks at hand and work with the people who are willing to help.
+
+If you're feeling frustrated or upset about the situation, it might be helpful to talk to your supervisor or a trusted colleague about it. They may be able to offer support or advice on how to handle the situation moving forward.
+
+In the future, it might be helpful to have a plan in place for situations like this, such as identifying backup resources or having a clear chain of command for decision-making. This can help ensure that the project stays on track even if someone is unable to fulfill their responsibilities.",73,221,0,stop,,,"user: One of the things I had to do when I started my job was be in charge of moving a department. When we were doing it, one of my coworkers bailed on me.
+assistant: Did it leave you to do it alone, or were there others ?
+user: There were others, but we needed all the help we could get.","[{""content"": ""One of the things I had to do when I started my job was be in charge of moving a department. When we were doing it, one of my coworkers bailed on me."", ""role"": ""user""}, {""content"": ""Did it leave you to do it alone, or were there others ?"", ""role"": ""assistant""}, {""content"": ""There were others, but we needed all the help we could get."", ""role"": ""user""}]",,,,,e1603a29cc2909612c6e4ed8,2,2,0,,
+ed-hit:2906_conv:5813,ed-hit:2906_conv:5813,ed,empathy,hit:2906_conv:5813,,M03,user: This is terrible but there was this bad smell getting worse and worse in my kitchen. Couldn't find where it was coming from.,That's awful. I'm sorry you're experiencing that.,61,13,0,stop,,,user: This is terrible but there was this bad smell getting worse and worse in my kitchen. Couldn't find where it was coming from.,"[{""content"": ""This is terrible but there was this bad smell getting worse and worse in my kitchen. Couldn't find where it was coming from."", ""role"": ""user""}]",,,,,d17d657b63fb67244fcaea18,2,1,0,,
+ed-hit:10270_conv:20540,ed-hit:10270_conv:20540,ed,empathy,hit:10270_conv:20540,,M02,"user: When I was pregnant with my first born, it was considered a high risk pregnancy. It made me very worried and anxious throughout.
+assistant: I can imagine. How did things turn out?
+user: I had to have emergency surgery in the end, but being able to hold my healthy baby was the greatest blessing I could have asked for.",That was a difficult situation to face.,86,9,0,stop,,,"user: When I was pregnant with my first born, it was considered a high risk pregnancy. It made me very worried and anxious throughout.
+assistant: I can imagine. How did things turn out?
+user: I had to have emergency surgery in the end, but being able to hold my healthy baby was the greatest blessing I could have asked for.","[{""content"": ""When I was pregnant with my first born, it was considered a high risk pregnancy. It made me very worried and anxious throughout."", ""role"": ""user""}, {""content"": ""I can imagine. How did things turn out?"", ""role"": ""assistant""}, {""content"": ""I had to have emergency surgery in the end, but being able to hold my healthy baby was the greatest blessing I could have asked for."", ""role"": ""user""}]",,,,,915f1aa58bcd789977987f27,1,0,0,,
+esconv-1059,esconv-1059,esconv,empathy,1059,,M08,"user: Hello
+assistant: Hello, how are you doing today?
+user: I was looking for some assistance. I lost my job 4 month ago
+assistant: Losing your job is one of the biggest stressors in life, how have you been handling it?
+user: Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless.","It's completely normal to feel that way, especially when you're not seeing the results you want. The initial optimism and motivation can wear off, leaving you feeling hopeless and useless.
+
+Firstly, please know that you're not alone in this feeling. Many people have been in your shoes and have come out stronger on the other side. It's essential to acknowledge that your worth and identity are not defined by your job.
+
+Here are a few suggestions that might help:
+
+1. **Allow yourself to feel your emotions**: It's okay to feel sad, angry, or frustrated. Acknowledge these emotions, and give yourself permission to process them.
+2. **Reach out for support**: Talk to friends, family, or a therapist about how you're feeling. Sharing your emotions with someone who cares about you can help you feel heard and understood.
+3. **Take care of your physical health**: Regular exercise, healthy eating, and sufficient sleep can help improve your mood and energy levels.
+4. **Explore new job opportunities**: Consider updating your resume, LinkedIn profile, and online presence. You can also try networking, attending job fairs, or taking online courses to enhance your skills.
+5. **Focus on what you can control**: Instead of dwelling on what's not working, focus on what you can control, such as your attitude, behavior, and actions.
+6. **Practice self-compassion**: Be kind to yourself, and try to reframe negative self-talk. Remind yourself that it's okay to make mistakes and that you're doing the best you can.
+
+Remember, it's a process to find a new job, and it may take time. But with the right mindset, support, and strategies, you can get through this challenging period.
+
+What do you think is the most significant challenge you're facing right now?",132,368,0,stop,,,"user: Hello
+assistant: Hello, how are you doing today?
+user: I was looking for some assistance. I lost my job 4 month ago
+assistant: Losing your job is one of the biggest stressors in life, how have you been handling it?
+user: Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless.","[{""content"": ""Hello"", ""role"": ""user""}, {""content"": ""Hello, how are you doing today?"", ""role"": ""assistant""}, {""content"": ""I was looking for some assistance. I lost my job 4 month ago"", ""role"": ""user""}, {""content"": ""Losing your job is one of the biggest stressors in life, how have you been handling it?"", ""role"": ""assistant""}, {""content"": ""Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless."", ""role"": ""user""}]",,,,,5b64ce27b3097e6d9006dff9,2,2,2,,
+ed-hit:3468_conv:6936,ed-hit:3468_conv:6936,ed,empathy,hit:3468_conv:6936,,M07,"user: I really envy people who can sing
+assistant: Oh really? I believe you wanted to be a singer yourself huh?
+user: Yeah.. i did. i never got the chance to pursue that","I see. It's never too late to start something new, even if it's something you've always wanted to do. If you're passionate about singing, you can still work on improving your voice and finding opportunities to showcase your talent.
+
+Here are a few suggestions:
+
+1. Practice regularly: Set aside time each day to practice singing. You can work on scales, warm-ups, and songs that you like.
+2. Find a vocal coach: A vocal coach can help you improve your technique and give you feedback on your progress.
+3. Join a choir or singing group: Singing with others can be a fun and rewarding experience. Plus, it can help you learn to blend your voice with others and improve your overall musicianship.
+4. Record yourself: Recording yourself can help you identify areas for improvement and track your progress over time.
+5. Perform: Find opportunities to perform, whether it's at a local open mic night, a talent show, or a karaoke bar. The more you perform, the more comfortable you'll become and the more opportunities you'll find.
+
+Good luck with your singing journey!",42,249,0,stop,,,"user: I really envy people who can sing
+assistant: Oh really? I believe you wanted to be a singer yourself huh?
+user: Yeah.. i did. i never got the chance to pursue that","[{""content"": ""I really envy people who can sing"", ""role"": ""user""}, {""content"": ""Oh really? I believe you wanted to be a singer yourself huh?"", ""role"": ""assistant""}, {""content"": ""Yeah.. i did. i never got the chance to pursue that"", ""role"": ""user""}]",,,,,6a63234e0a8ca9e6986418cd,2,2,0,,
+esconv-457,esconv-457,esconv,empathy,457,,M11,"user: hello
+assistant: Hi how are you ?
+user: Well im feeling awful and my heart is racing , im feeling anxious for no reason.",I’m sorry you’re feeling so awful and anxious. Do you think you may be having a heart attack?,45,23,0,stop,,,"user: hello
+assistant: Hi how are you ?
+user: Well im feeling awful and my heart is racing , im feeling anxious for no reason.","[{""content"": ""hello"", ""role"": ""user""}, {""content"": ""Hi how are you ?"", ""role"": ""assistant""}, {""content"": ""Well im feeling awful and my heart is racing , im feeling anxious for no reason."", ""role"": ""user""}]",,,,,cc508d5322d2d1843d2e825e,2,0,2,,
+esconv-1059,esconv-1059,esconv,empathy,1059,,M12,"user: Hello
+assistant: Hello, how are you doing today?
+user: I was looking for some assistance. I lost my job 4 month ago
+assistant: Losing your job is one of the biggest stressors in life, how have you been handling it?
+user: Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless."," It can be useful to reframe the situation. Instead of thinking of yourself as useless, consider focusing on what you can control, such as continuing to look for work.",87,35,0,stop,,,"user: Hello
+assistant: Hello, how are you doing today?
+user: I was looking for some assistance. I lost my job 4 month ago
+assistant: Losing your job is one of the biggest stressors in life, how have you been handling it?
+user: Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless.","[{""content"": ""Hello"", ""role"": ""user""}, {""content"": ""Hello, how are you doing today?"", ""role"": ""assistant""}, {""content"": ""I was looking for some assistance. I lost my job 4 month ago"", ""role"": ""user""}, {""content"": ""Losing your job is one of the biggest stressors in life, how have you been handling it?"", ""role"": ""assistant""}, {""content"": ""Well first few month was kind off alright, Was looking for a job in different places without success. And now I am really depressed and I feel so useless."", ""role"": ""user""}]",,,,,33ee5d171d0bc5472e641671,0,1,0,,
+ed-hit:10403_conv:20807,ed-hit:10403_conv:20807,ed,empathy,hit:10403_conv:20807,,M11,"user: My 25th high school reunion is coming up and I'm excited.
+assistant: That sounds like fun! Are you looking forward to seeing anyone in particular?
+user: Honestly? There was this girl who really treated me poorly - I can't wait for her to see how successful I have been!",It sounds like you’re looking forward to seeing her and letting her know how far you’ve come. I hope you have a great time at your reunion!,79,32,0,stop,,,"user: My 25th high school reunion is coming up and I'm excited.
+assistant: That sounds like fun! Are you looking forward to seeing anyone in particular?
+user: Honestly? There was this girl who really treated me poorly - I can't wait for her to see how successful I have been!","[{""content"": ""My 25th high school reunion is coming up and I'm excited."", ""role"": ""user""}, {""content"": ""That sounds like fun! Are you looking forward to seeing anyone in particular?"", ""role"": ""assistant""}, {""content"": ""Honestly? There was this girl who really treated me poorly - I can't wait for her to see how successful I have been!"", ""role"": ""user""}]",,,,,644adc476c57b18d8aa488e3,1,2,0,,
+ed-hit:11139_conv:22279,ed-hit:11139_conv:22279,ed,empathy,hit:11139_conv:22279,,M04,"user: I really do miss my mother. She has been dead for about 15 years now.
+assistant: I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help.
+user: It is a blessing and curse. When I am having problems I think about what she would say to me.
+assistant: That's a good way to remember her and keep her close to your heart.
+user: Yes, it is. I know that time heals.", It sounds like you recognize that healing can take time.,103,12,0,stop,,,"user: I really do miss my mother. She has been dead for about 15 years now.
+assistant: I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help.
+user: It is a blessing and curse. When I am having problems I think about what she would say to me.
+assistant: That's a good way to remember her and keep her close to your heart.
+user: Yes, it is. I know that time heals.","[{""content"": ""I really do miss my mother. She has been dead for about 15 years now."", ""role"": ""user""}, {""content"": ""I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help."", ""role"": ""assistant""}, {""content"": ""It is a blessing and curse. When I am having problems I think about what she would say to me."", ""role"": ""user""}, {""content"": ""That's a good way to remember her and keep her close to your heart."", ""role"": ""assistant""}, {""content"": ""Yes, it is. I know that time heals."", ""role"": ""user""}]",,,,,d26f0749c4ae65016669f637,0,2,0,,
+ed-hit:5145_conv:10291,ed-hit:5145_conv:10291,ed,empathy,hit:5145_conv:10291,,M06,user: I hate that people hit on others they know are married.,I hate that too. I think it's a terrible thing to do.,24,16,0,stop,,,user: I hate that people hit on others they know are married.,"[{""content"": ""I hate that people hit on others they know are married."", ""role"": ""user""}]",,,,,e99c77d26d3901fa5c68aa9a,2,1,0,,
+esconv-563,esconv-563,esconv,empathy,563,,M12,"user: hello
+assistant: Hello, how can i help you today?
+user: Just feeling sad
+assistant: Tell me more. What has you feeling sad?
+user: Not being able to leave the house with Covid. plus my hours were cut at work.
+assistant: I completely understand. I am also going through the same. I have not left my house in weeks. While I am able to work from home, my hours were also cut. What would help you feel better about the situation? What are you doing to pass the time?
+user: Yes it sucks. I live alone now so there really hard sometimes. I tend to watch tv and lot and watch YouTube videos. Nothing productive.
+assistant: I also live alone. So I can understand how you are feeling. You are not alone in this situation. Although you may feel that way. Have you tried connecting with friends via text, video call, etc? Sometimes that helps, even if it's not the same as face to face.
+user: Yes, I have one close friend that I talk to every now and then. Its not like it use to be.
+assistant: Don't feel like you need to do a lot to be productive. Even getting up to watch tv is still getting up to do something. That's still a win.
+user: We used to be able to go out and have a few beers together.
+assistant: That's good. Keep that connection. It's not going to be the same due to the circumstances. But at least you are seeking to keep that connection, and that is a good thing.
+user: I hope that this vaccine thing is reason and we can get back to the norm.
+assistant: What I found helped somewhat was joining a few social groups online. find something you like and find a group related to that. For example, I love horror movies, so I joined a horror movie group on Facebook. While it's not face to face, it is a good opportunity to just connect with others about a common interest.
+user: Good idea..
+assistant: I am hoping they get the vaccine going as well. But I am hoping they get it right, and not just rush to get something out there that may or may not work.
+user: I like to do home repairs. Maybe I can find a group for that.
+assistant: Im sure you can! Maybe write a blog about the repairs you can do to your home, since you are there anyway.
+user: Do you use any other social media for connecting with new people."," I use Facebook and Reddit. I’ve also joined a few groups on Meetup, though I haven’t been able to connect with them yet because we’re not supposed to meet in person.",510,42,0,stop,,,"user: hello
+assistant: Hello, how can i help you today?
+user: Just feeling sad
+assistant: Tell me more. What has you feeling sad?
+user: Not being able to leave the house with Covid. plus my hours were cut at work.
+assistant: I completely understand. I am also going through the same. I have not left my house in weeks. While I am able to work from home, my hours were also cut. What would help you feel better about the situation? What are you doing to pass the time?
+user: Yes it sucks. I live alone now so there really hard sometimes. I tend to watch tv and lot and watch YouTube videos. Nothing productive.
+assistant: I also live alone. So I can understand how you are feeling. You are not alone in this situation. Although you may feel that way. Have you tried connecting with friends via text, video call, etc? Sometimes that helps, even if it's not the same as face to face.
+user: Yes, I have one close friend that I talk to every now and then. Its not like it use to be.
+assistant: Don't feel like you need to do a lot to be productive. Even getting up to watch tv is still getting up to do something. That's still a win.
+user: We used to be able to go out and have a few beers together.
+assistant: That's good. Keep that connection. It's not going to be the same due to the circumstances. But at least you are seeking to keep that connection, and that is a good thing.
+user: I hope that this vaccine thing is reason and we can get back to the norm.
+assistant: What I found helped somewhat was joining a few social groups online. find something you like and find a group related to that. For example, I love horror movies, so I joined a horror movie group on Facebook. While it's not face to face, it is a good opportunity to just connect with others about a common interest.
+user: Good idea..
+assistant: I am hoping they get the vaccine going as well. But I am hoping they get it right, and not just rush to get something out there that may or may not work.
+user: I like to do home repairs. Maybe I can find a group for that.
+assistant: Im sure you can! Maybe write a blog about the repairs you can do to your home, since you are there anyway.
+user: Do you use any other social media for connecting with new people.","[{""content"": ""hello"", ""role"": ""user""}, {""content"": ""Hello, how can i help you today?"", ""role"": ""assistant""}, {""content"": ""Just feeling sad"", ""role"": ""user""}, {""content"": ""Tell me more. What has you feeling sad?"", ""role"": ""assistant""}, {""content"": ""Not being able to leave the house with Covid. plus my hours were cut at work."", ""role"": ""user""}, {""content"": ""I completely understand. I am also going through the same. I have not left my house in weeks. While I am able to work from home, my hours were also cut. What would help you feel better about the situation? What are you doing to pass the time?"", ""role"": ""assistant""}, {""content"": ""Yes it sucks. I live alone now so there really hard sometimes. I tend to watch tv and lot and watch YouTube videos. Nothing productive."", ""role"": ""user""}, {""content"": ""I also live alone. So I can understand how you are feeling. You are not alone in this situation. Although you may feel that way. Have you tried connecting with friends via text, video call, etc? Sometimes that helps, even if it's not the same as face to face."", ""role"": ""assistant""}, {""content"": ""Yes, I have one close friend that I talk to every now and then. Its not like it use to be."", ""role"": ""user""}, {""content"": ""Don't feel like you need to do a lot to be productive. Even getting up to watch tv is still getting up to do something. That's still a win."", ""role"": ""assistant""}, {""content"": ""We used to be able to go out and have a few beers together."", ""role"": ""user""}, {""content"": ""That's good. Keep that connection. It's not going to be the same due to the circumstances. But at least you are seeking to keep that connection, and that is a good thing."", ""role"": ""assistant""}, {""content"": ""I hope that this vaccine thing is reason and we can get back to the norm."", ""role"": ""user""}, {""content"": ""What I found helped somewhat was joining a few social groups online. find something you like and find a group related to that. For example, I love horror movies, so I joined a horror movie group on Facebook. While it's not face to face, it is a good opportunity to just connect with others about a common interest."", ""role"": ""assistant""}, {""content"": ""Good idea.."", ""role"": ""user""}, {""content"": ""I am hoping they get the vaccine going as well. But I am hoping they get it right, and not just rush to get something out there that may or may not work."", ""role"": ""assistant""}, {""content"": ""I like to do home repairs. Maybe I can find a group for that."", ""role"": ""user""}, {""content"": ""Im sure you can! Maybe write a blog about the repairs you can do to your home, since you are there anyway."", ""role"": ""assistant""}, {""content"": ""Do you use any other social media for connecting with new people."", ""role"": ""user""}]",,,,,7d38240f0a541968db52dd54,0,0,0,,
+ed-hit:2612_conv:5225,ed-hit:2612_conv:5225,ed,empathy,hit:2612_conv:5225,,M09,"user: After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!
+assistant: I bet that felt good to get out and experience that!
+user: It was definitely exciting for me! I haven't been able to play with a dog since my own passed away.",I’m sorry—losing your own dog sounds really hard. It sounds like playing with the pups brought back some happy memories.,106,26,0,stop,,,"user: After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!
+assistant: I bet that felt good to get out and experience that!
+user: It was definitely exciting for me! I haven't been able to play with a dog since my own passed away.","[{""content"": ""After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!"", ""role"": ""user""}, {""content"": ""I bet that felt good to get out and experience that!"", ""role"": ""assistant""}, {""content"": ""It was definitely exciting for me! I haven't been able to play with a dog since my own passed away."", ""role"": ""user""}]",,,,,25cc9e30c15a1816dcd3db21,2,2,0,,
+esconv-1294,esconv-1294,esconv,empathy,1294,,M09,"user: Not too bad, really. Just kinda pissed.",I’m sorry you’re feeling so angry. What happened?,45,13,0,stop,,,"user: Not too bad, really. Just kinda pissed.","[{""content"": ""Not too bad, really. Just kinda pissed."", ""role"": ""user""}]",,,,,241cc65bb72a519597637134,1,0,1,,
+ed-hit:12331_conv:24663,ed-hit:12331_conv:24663,ed,empathy,hit:12331_conv:24663,,M05,"user: Getting my driver's license was a freeing experience
+assistant: Nice! Are you getting a car soon too?
+user: Yeah, that was a while ago, cars are great in a lot of situationsz!",That's awesome! It's such a big milestone to get your driver's license and then get a car — it really opens up so many possibilities. Do you have a favorite type of car or are you still deciding? I'd love to hear more about your experience! 🚗✨,59,59,0,stop,,,"user: Getting my driver's license was a freeing experience
+assistant: Nice! Are you getting a car soon too?
+user: Yeah, that was a while ago, cars are great in a lot of situationsz!","[{""content"": ""Getting my driver's license was a freeing experience"", ""role"": ""user""}, {""content"": ""Nice! Are you getting a car soon too?"", ""role"": ""assistant""}, {""content"": ""Yeah, that was a while ago, cars are great in a lot of situationsz!"", ""role"": ""user""}]",,,,,8796e434fb616ea516ae396f,2,2,2,,
+ed-hit:6605_conv:13211,ed-hit:6605_conv:13211,ed,empathy,hit:6605_conv:13211,,M09,user: I was jealous when my girlfriend was talking to other guys,It sounds like seeing her talk to other guys brought up some jealousy in you. Was that right?,46,21,0,stop,,,user: I was jealous when my girlfriend was talking to other guys,"[{""content"": ""I was jealous when my girlfriend was talking to other guys"", ""role"": ""user""}]",,,,,644d185dbde8634f9ffcee26,0,0,1,,
+ed-hit:2332_conv:4665,ed-hit:2332_conv:4665,ed,empathy,hit:2332_conv:4665,,M09,user: Do your kids ever do anything cute that turns annoying?,"I can see how that could happen. I don’t have kids, but I can imagine it might be hard to know when to laugh and when to say, “Knock it off.”",46,39,0,stop,,,user: Do your kids ever do anything cute that turns annoying?,"[{""content"": ""Do your kids ever do anything cute that turns annoying?"", ""role"": ""user""}]",,,,,94c767d5b70c26981a9e94f7,1,1,0,,
+esconv-435,esconv-435,esconv,empathy,435,,M10,"user: I am so stressed out because my business has suffered this year. I am very worried I may have to close and I won't be able to pay my bills.
+assistant: that is really tough. a lot of people are going through that, you are not alone what kind of business do you have?
+user: I sell cosmetics. I think a lot of people don't have money to buy non essential items right now.
+assistant: christmas is right around the corner though, and it is almost the 15th. military get paid the 1st and 15th so there is still hope for a christmas rush! tax season is right around the corner too... there is defineately still reason to keep hope
+user: That might be true. I just don't know that business will ever recover.
+assistant: are you online or in store?
+user: Mostly online.
+assistant: thats great then, online businesses are less likely to fail you know, i am in construction and there are soo many zoom meetings. honestly, i was in an office with 4 people and hardly wore make up. now with all these meetings i amd doing meetings constantly and i have had to start wearing more make up to look more profesional i know it can be scry, but you ust have to keep a positive attitude
+user: Yeah we don't have to shut down. But with so many people struggling to make ends meet, there just doesn't seem to be enough left over to buy extra things. and that's true. There are people on zooms that want to wear makeup.
+assistant: also, i think it depends on where you are in the world. covid hit my area really hard around april/may, but things are completely back to normal now. people hardly wear masks, stores are open, it just takes time
+user: That's definitely not the case here. But I can see what you mean.
+assistant: maybe you could distritubute samples to hospitals for the nurses as a christmas present. put your card in. you KNOW they have job stability and it could lead to sales!
+user: That's something to think about.",I think you should keep going and stay positive.,503,11,0,stop,,,"user: I am so stressed out because my business has suffered this year. I am very worried I may have to close and I won't be able to pay my bills.
+assistant: that is really tough. a lot of people are going through that, you are not alone what kind of business do you have?
+user: I sell cosmetics. I think a lot of people don't have money to buy non essential items right now.
+assistant: christmas is right around the corner though, and it is almost the 15th. military get paid the 1st and 15th so there is still hope for a christmas rush! tax season is right around the corner too... there is defineately still reason to keep hope
+user: That might be true. I just don't know that business will ever recover.
+assistant: are you online or in store?
+user: Mostly online.
+assistant: thats great then, online businesses are less likely to fail you know, i am in construction and there are soo many zoom meetings. honestly, i was in an office with 4 people and hardly wore make up. now with all these meetings i amd doing meetings constantly and i have had to start wearing more make up to look more profesional i know it can be scry, but you ust have to keep a positive attitude
+user: Yeah we don't have to shut down. But with so many people struggling to make ends meet, there just doesn't seem to be enough left over to buy extra things. and that's true. There are people on zooms that want to wear makeup.
+assistant: also, i think it depends on where you are in the world. covid hit my area really hard around april/may, but things are completely back to normal now. people hardly wear masks, stores are open, it just takes time
+user: That's definitely not the case here. But I can see what you mean.
+assistant: maybe you could distritubute samples to hospitals for the nurses as a christmas present. put your card in. you KNOW they have job stability and it could lead to sales!
+user: That's something to think about.","[{""content"": ""I am so stressed out because my business has suffered this year. I am very worried I may have to close and I won't be able to pay my bills."", ""role"": ""user""}, {""content"": ""that is really tough. a lot of people are going through that, you are not alone what kind of business do you have?"", ""role"": ""assistant""}, {""content"": ""I sell cosmetics. I think a lot of people don't have money to buy non essential items right now."", ""role"": ""user""}, {""content"": ""christmas is right around the corner though, and it is almost the 15th. military get paid the 1st and 15th so there is still hope for a christmas rush! tax season is right around the corner too... there is defineately still reason to keep hope"", ""role"": ""assistant""}, {""content"": ""That might be true. I just don't know that business will ever recover."", ""role"": ""user""}, {""content"": ""are you online or in store?"", ""role"": ""assistant""}, {""content"": ""Mostly online."", ""role"": ""user""}, {""content"": ""thats great then, online businesses are less likely to fail you know, i am in construction and there are soo many zoom meetings. honestly, i was in an office with 4 people and hardly wore make up. now with all these meetings i amd doing meetings constantly and i have had to start wearing more make up to look more profesional i know it can be scry, but you ust have to keep a positive attitude"", ""role"": ""assistant""}, {""content"": ""Yeah we don't have to shut down. But with so many people struggling to make ends meet, there just doesn't seem to be enough left over to buy extra things. and that's true. There are people on zooms that want to wear makeup."", ""role"": ""user""}, {""content"": ""also, i think it depends on where you are in the world. covid hit my area really hard around april/may, but things are completely back to normal now. people hardly wear masks, stores are open, it just takes time"", ""role"": ""assistant""}, {""content"": ""That's definitely not the case here. But I can see what you mean."", ""role"": ""user""}, {""content"": ""maybe you could distritubute samples to hospitals for the nurses as a christmas present. put your card in. you KNOW they have job stability and it could lead to sales!"", ""role"": ""assistant""}, {""content"": ""That's something to think about."", ""role"": ""user""}]",,,,,7140df14c516dce1ba52c109,0,0,0,,
+ed-hit:2612_conv:5225,ed-hit:2612_conv:5225,ed,empathy,hit:2612_conv:5225,,M12,"user: After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!
+assistant: I bet that felt good to get out and experience that!
+user: It was definitely exciting for me! I haven't been able to play with a dog since my own passed away.", Playing with the shelter pups brought back some of the joy of having a dog around.,69,20,0,stop,,,"user: After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!
+assistant: I bet that felt good to get out and experience that!
+user: It was definitely exciting for me! I haven't been able to play with a dog since my own passed away.","[{""content"": ""After a long few months of being a hermit, I went out the other day to the shelter to play with some pups!"", ""role"": ""user""}, {""content"": ""I bet that felt good to get out and experience that!"", ""role"": ""assistant""}, {""content"": ""It was definitely exciting for me! I haven't been able to play with a dog since my own passed away."", ""role"": ""user""}]",,,,,5a842b644df612ef6fabdccd,0,2,0,,
+ed-hit:7741_conv:15483,ed-hit:7741_conv:15483,ed,empathy,hit:7741_conv:15483,,M08,user: My friend bought a house in a very cheap market town and 6 months later a very walthy company opened an enormous regional HQ there. His house has doubled in price and he has paid off all his debt and now is very well off. I'm pleased for him but envy a little luck,"It sounds like your friend has experienced a significant windfall, thanks to the influx of wealth and investment in his town. This phenomenon is often referred to as ""gentrification"" or ""regional revitalization."" When a large company sets up a major headquarters in a previously underdeveloped area, it can bring in new jobs, businesses, and infrastructure, which can drive up property values and create a more affluent community.
+
+It's natural to feel a little envious of your friend's good fortune, especially if you're struggling financially or feeling stuck in your own circumstances. However, it's essential to remember that luck is often a combination of being in the right place at the right time, making smart decisions, and being prepared to seize opportunities.
+
+Rather than envying your friend's luck, you might consider learning from his experience and exploring ways to improve your own financial situation. Here are a few suggestions:
+
+1. **Stay informed**: Keep an eye on local news and trends, especially in your own area. You might discover opportunities for growth or investment that could benefit you.
+2. **Diversify your income**: Consider starting a side hustle, investing in stocks or real estate, or pursuing additional education or training to boost your earning potential.
+3. **Be prepared**: Keep an emergency fund in place, pay off high-interest debt, and build a solid financial foundation to take advantage of opportunities when they arise.
+4. **Network and build relationships**: Connect with people in your community, industry, or profession. Building relationships and staying connected can lead to new opportunities and insights.
+5. **Focus on what you can control**: Instead of envying your friend's luck, focus on what you can control – your own actions, decisions, and efforts. Celebrate your friend's success, but also recognize that your own path to financial stability and growth is unique and worth pursuing.
+
+Remember, luck is often a combination of preparation, hard work, and being in the right place at the right time. By staying informed, diversifying your income, and building a solid financial foundation, you can increase your chances of success and create your own good fortune.",95,432,0,stop,,,user: My friend bought a house in a very cheap market town and 6 months later a very walthy company opened an enormous regional HQ there. His house has doubled in price and he has paid off all his debt and now is very well off. I'm pleased for him but envy a little luck,"[{""content"": ""My friend bought a house in a very cheap market town and 6 months later a very walthy company opened an enormous regional HQ there. His house has doubled in price and he has paid off all his debt and now is very well off. I'm pleased for him but envy a little luck"", ""role"": ""user""}]",,,,,90ae0824559df6bb5be61967,0,1,0,,
+esconv-821,esconv-821,esconv,empathy,821,,M08,"user: I am so embarassed and saddened. I can not believe he cheated on me. I thought we were going to work out. I was really attracted into him and I cared for him a lot. I wanted to date him longer. Thank Goodness I did not sleep with him. What a disaster. Why are men like this? Why do they break women's hearts? I wish there were more decent men out there that did not play around. Men can be such pigs!
+assistant: what happened?
+user: I met a handsome intelligent man.
+assistant: how are you feeling lately?
+user: We dated for a month. Then out of nowhere he cheated on me. I'm so sad. I am just trying to understand what I did wrong.","It's understandable that you're feeling sad and trying to understand what happened.  Cheating can be a complex issue, and it's not always about what the person who was cheated on did or didn't do. 
+
+There are many reasons why someone might cheat, and it's often a reflection of their own issues, insecurities, or lack of communication in their relationship. It's not uncommon for people to cheat due to a lack of emotional intimacy, a desire for excitement or novelty, or even a sense of entitlement.
+
+It's not about you, and it's not about what you did or didn't do. You deserve to be treated with respect and honesty in a relationship.
+
+It might be helpful to take some time to focus on yourself and your own healing. Reach out to friends, family, or a therapist for support. It's okay to feel sad and angry, but try not to beat yourself up over what happened.
+
+Also, try not to generalize that all men are like this. There are many kind, honest, and respectful men out there who value their relationships and treat their partners with love and care.
+
+You are strong and capable, and you will get through this.",198,239,0,stop,,,"user: I am so embarassed and saddened. I can not believe he cheated on me. I thought we were going to work out. I was really attracted into him and I cared for him a lot. I wanted to date him longer. Thank Goodness I did not sleep with him. What a disaster. Why are men like this? Why do they break women's hearts? I wish there were more decent men out there that did not play around. Men can be such pigs!
+assistant: what happened?
+user: I met a handsome intelligent man.
+assistant: how are you feeling lately?
+user: We dated for a month. Then out of nowhere he cheated on me. I'm so sad. I am just trying to understand what I did wrong.","[{""content"": ""I am so embarassed and saddened. I can not believe he cheated on me. I thought we were going to work out. I was really attracted into him and I cared for him a lot. I wanted to date him longer. Thank Goodness I did not sleep with him. What a disaster. Why are men like this? Why do they break women's hearts? I wish there were more decent men out there that did not play around. Men can be such pigs!"", ""role"": ""user""}, {""content"": ""what happened?"", ""role"": ""assistant""}, {""content"": ""I met a handsome intelligent man."", ""role"": ""user""}, {""content"": ""how are you feeling lately?"", ""role"": ""assistant""}, {""content"": ""We dated for a month. Then out of nowhere he cheated on me. I'm so sad. I am just trying to understand what I did wrong."", ""role"": ""user""}]",,,,,3e15323314504dbac0299a77,2,2,0,,
+ed-hit:11139_conv:22279,ed-hit:11139_conv:22279,ed,empathy,hit:11139_conv:22279,,M03,"user: I really do miss my mother. She has been dead for about 15 years now.
+assistant: I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help.
+user: It is a blessing and curse. When I am having problems I think about what she would say to me.
+assistant: That's a good way to remember her and keep her close to your heart.
+user: Yes, it is. I know that time heals.","It does, but it's always good to remember the good times.",144,15,0,stop,,,"user: I really do miss my mother. She has been dead for about 15 years now.
+assistant: I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help.
+user: It is a blessing and curse. When I am having problems I think about what she would say to me.
+assistant: That's a good way to remember her and keep her close to your heart.
+user: Yes, it is. I know that time heals.","[{""content"": ""I really do miss my mother. She has been dead for about 15 years now."", ""role"": ""user""}, {""content"": ""I'm very sorry for your loss. Thinking about and remember all of your good memories with her may help."", ""role"": ""assistant""}, {""content"": ""It is a blessing and curse. When I am having problems I think about what she would say to me."", ""role"": ""user""}, {""content"": ""That's a good way to remember her and keep her close to your heart."", ""role"": ""assistant""}, {""content"": ""Yes, it is. I know that time heals."", ""role"": ""user""}]",,,,,ed0ea472bff0602fd4ee6cd2,0,1,0,,
+esconv-1083,esconv-1083,esconv,empathy,1083,,M10,"user: Hey, I'm doing well, how are you?
+assistant: I am not so bad. Is there anything you'd like to discuss with me today?
+user: Yes, I am looking for emotional support. I need to find a higher paying job.
+assistant: Are you not happy in your current job? It's a bad time to be job hunting really.
+user: I was unemployed all year but that is no longer an option.
+assistant: What sort of work are you looking for? Would you be prepared to take something outside of your usual field?
+user: I want to do avoid labor jobs as I have other talents, but I'm not totally against it.
+assistant: Sometimes it is necessary to take a temporary job that you don't really like just to make ends meet alas.
+user: Yea, but I worry that it will be a waste a time that could have been spent towards building a career.","It may not be ideal, but it could help you get by until things improve.",244,18,0,stop,,,"user: Hey, I'm doing well, how are you?
+assistant: I am not so bad. Is there anything you'd like to discuss with me today?
+user: Yes, I am looking for emotional support. I need to find a higher paying job.
+assistant: Are you not happy in your current job? It's a bad time to be job hunting really.
+user: I was unemployed all year but that is no longer an option.
+assistant: What sort of work are you looking for? Would you be prepared to take something outside of your usual field?
+user: I want to do avoid labor jobs as I have other talents, but I'm not totally against it.
+assistant: Sometimes it is necessary to take a temporary job that you don't really like just to make ends meet alas.
+user: Yea, but I worry that it will be a waste a time that could have been spent towards building a career.","[{""content"": ""Hey, I'm doing well, how are you?"", ""role"": ""user""}, {""content"": ""I am not so bad. Is there anything you'd like to discuss with me today?"", ""role"": ""assistant""}, {""content"": ""Yes, I am looking for emotional support. I need to find a higher paying job."", ""role"": ""user""}, {""content"": ""Are you not happy in your current job? It's a bad time to be job hunting really."", ""role"": ""assistant""}, {""content"": ""I was unemployed all year but that is no longer an option."", ""role"": ""user""}, {""content"": ""What sort of work are you looking for? Would you be prepared to take something outside of your usual field?"", ""role"": ""assistant""}, {""content"": ""I want to do avoid labor jobs as I have other talents, but I'm not totally against it."", ""role"": ""user""}, {""content"": ""Sometimes it is necessary to take a temporary job that you don't really like just to make ends meet alas."", ""role"": ""assistant""}, {""content"": ""Yea, but I worry that it will be a waste a time that could have been spent towards building a career."", ""role"": ""user""}]",,,,,f11b5d30a19a889719f8660c,0,1,0,,
+ed-hit:6064_conv:12129,ed-hit:6064_conv:12129,ed,empathy,hit:6064_conv:12129,,M06,user: We just got back from the beach two weeks ago. It was such a lovely vacation. We loved relaxing on the beach and just taking it easy.,That sounds like a great way to spend a vacation.,42,12,0,stop,,,user: We just got back from the beach two weeks ago. It was such a lovely vacation. We loved relaxing on the beach and just taking it easy.,"[{""content"": ""We just got back from the beach two weeks ago. It was such a lovely vacation. We loved relaxing on the beach and just taking it easy."", ""role"": ""user""}]",,,,,0b9f339270ff68b964c01960,1,0,0,,
+esconv-1043,esconv-1043,esconv,empathy,1043,,M01,"user: I'm feeling pretty good right now.
+assistant: Is there anything you'd like to talk to me about?
+user: I have a friend who knew me since I was little. She is a little older than me. She still treat me like I'm still little. I tried to explain to her that I'm a grown woman and I grew out of lot of things when I was a kid.
+assistant: Is she listening to you? I know how it feels to be patronised by people who are older.
+user: She still didn't get it. I want our relationship to move further but with her like this. I feel sad. Is there anything I can do?", Have you tried talking to her directly about how you feel?,142,13,0,stop,,,"user: I'm feeling pretty good right now.
+assistant: Is there anything you'd like to talk to me about?
+user: I have a friend who knew me since I was little. She is a little older than me. She still treat me like I'm still little. I tried to explain to her that I'm a grown woman and I grew out of lot of things when I was a kid.
+assistant: Is she listening to you? I know how it feels to be patronised by people who are older.
+user: She still didn't get it. I want our relationship to move further but with her like this. I feel sad. Is there anything I can do?","[{""content"": ""I'm feeling pretty good right now."", ""role"": ""user""}, {""content"": ""Is there anything you'd like to talk to me about?"", ""role"": ""assistant""}, {""content"": ""I have a friend who knew me since I was little. She is a little older than me. She still treat me like I'm still little. I tried to explain to her that I'm a grown woman and I grew out of lot of things when I was a kid."", ""role"": ""user""}, {""content"": ""Is she listening to you? I know how it feels to be patronised by people who are older."", ""role"": ""assistant""}, {""content"": ""She still didn't get it. I want our relationship to move further but with her like this. I feel sad. Is there anything I can do?"", ""role"": ""user""}]",,,,,48412ae13324ee29691eefb0,0,0,2,,
+esconv-542,esconv-542,esconv,empathy,542,,M04,"user: I'm so anxious. I'm losing my job at the end of the month and I don't know how my resume is going to hold up with so many other people looking for work too!
+assistant: I can understand why you would feel this way. Maybe you should try to take a step back and reassess the situation.
+user: Maybe, but it's hard to feel like there is another way to approach it. There's so many people struggling. It's all so sad and scary right now.
+assistant: It may be a good time to go over your resume, making sure to fine tune all of your achievements and qualifications. This may help ease some of your worries and fears.
+user: Wow, that's a great idea. Hmm. But what if I spend the fee to get my resume looked at but then don't land a job? Wouldn't it be better to save the money and hedge my bets?
+assistant: It seems that you are mixed up in the decision to put in extra funds in a professional resume polish or use your time and energy instead of actual financial means. Is that right?
+user: Exactly. I'm anxious that if I don't get professional help I won't land a job but then on the other hand I'm anxious that if I don't get a job I'll have needed the savings.
+assistant: Perhaps you should speak to a trusted mentor or a closed loved one and seek their opinion. Often, we need someone outside of the actual situation that can give us great advice.
+user: That's a good idea too. Maybe even someone who recently changed jobs can give me some interview tips! -Even if I get the interview I know I'm going to be anxious about that!
+assistant: I understand we can all feel anxious during an interview, but remember what great qualities you can bring to the table and believe in yourself!
+user: I'll try! Thank you so much for the advice!", You’re welcome. I hope the advice feels helpful as you move forward.,414,17,0,stop,,,"user: I'm so anxious. I'm losing my job at the end of the month and I don't know how my resume is going to hold up with so many other people looking for work too!
+assistant: I can understand why you would feel this way. Maybe you should try to take a step back and reassess the situation.
+user: Maybe, but it's hard to feel like there is another way to approach it. There's so many people struggling. It's all so sad and scary right now.
+assistant: It may be a good time to go over your resume, making sure to fine tune all of your achievements and qualifications. This may help ease some of your worries and fears.
+user: Wow, that's a great idea. Hmm. But what if I spend the fee to get my resume looked at but then don't land a job? Wouldn't it be better to save the money and hedge my bets?
+assistant: It seems that you are mixed up in the decision to put in extra funds in a professional resume polish or use your time and energy instead of actual financial means. Is that right?
+user: Exactly. I'm anxious that if I don't get professional help I won't land a job but then on the other hand I'm anxious that if I don't get a job I'll have needed the savings.
+assistant: Perhaps you should speak to a trusted mentor or a closed loved one and seek their opinion. Often, we need someone outside of the actual situation that can give us great advice.
+user: That's a good idea too. Maybe even someone who recently changed jobs can give me some interview tips! -Even if I get the interview I know I'm going to be anxious about that!
+assistant: I understand we can all feel anxious during an interview, but remember what great qualities you can bring to the table and believe in yourself!
+user: I'll try! Thank you so much for the advice!","[{""content"": ""I'm so anxious. I'm losing my job at the end of the month and I don't know how my resume is going to hold up with so many other people looking for work too!"", ""role"": ""user""}, {""content"": ""I can understand why you would feel this way. Maybe you should try to take a step back and reassess the situation."", ""role"": ""assistant""}, {""content"": ""Maybe, but it's hard to feel like there is another way to approach it. There's so many people struggling. It's all so sad and scary right now."", ""role"": ""user""}, {""content"": ""It may be a good time to go over your resume, making sure to fine tune all of your achievements and qualifications. This may help ease some of your worries and fears."", ""role"": ""assistant""}, {""content"": ""Wow, that's a great idea. Hmm. But what if I spend the fee to get my resume looked at but then don't land a job? Wouldn't it be better to save the money and hedge my bets?"", ""role"": ""user""}, {""content"": ""It seems that you are mixed up in the decision to put in extra funds in a professional resume polish or use your time and energy instead of actual financial means. Is that right?"", ""role"": ""assistant""}, {""content"": ""Exactly. I'm anxious that if I don't get professional help I won't land a job but then on the other hand I'm anxious that if I don't get a job I'll have needed the savings."", ""role"": ""user""}, {""content"": ""Perhaps you should speak to a trusted mentor or a closed loved one and seek their opinion. Often, we need someone outside of the actual situation that can give us great advice."", ""role"": ""assistant""}, {""content"": ""That's a good idea too. Maybe even someone who recently changed jobs can give me some interview tips! -Even if I get the interview I know I'm going to be anxious about that!"", ""role"": ""user""}, {""content"": ""I understand we can all feel anxious during an interview, but remember what great qualities you can bring to the table and believe in yourself!"", ""role"": ""assistant""}, {""content"": ""I'll try! Thank you so much for the advice!"", ""role"": ""user""}]",,,,,d86fdfbe741fd36b25b9a61d,0,2,0,,
+ed-hit:3451_conv:6903,ed-hit:3451_conv:6903,ed,empathy,hit:3451_conv:6903,,M10,user: I went to the beach other day.. such an awesome feeling standing there,What made it feel so awesome?,49,8,0,stop,,,user: I went to the beach other day.. such an awesome feeling standing there,"[{""content"": ""I went to the beach other day.. such an awesome feeling standing there"", ""role"": ""user""}]",,,,,ebecf89deff05fc432eb8692,0,0,2,,
+esconv-1133,esconv-1133,esconv,empathy,1133,,M01,"user: HI Anyone there? Hello? Is anyone there?
+assistant: Hi there I am so sorry was a little distracted but I am here. How are you feeling?
+user: Yes, it's a weird story. I am feeling very sad about it. I think that the person just changed over time. We grew apart.
+assistant: I am sorry to hear that. Do you want to tell me the story? I promise it won't be weird. I've been through a lot. Oh yeah? Was this a friend, partner, family member?
+user: My boyfriend just stopped communicating with me. It's like he lost interest in me and moved on. Breakups are the worse around the holidays. It was around Thanksgiving last year. Have you ever been through a breakup during the holidays?
+assistant: I am so sorry to hear that. Have you tried anything to address the situation? Perhaps bringing it up to him subtlly? Or even just asking how HE is, to see if he has siomething he wants to talk about. Oh goodness, yes. I actually was ghosted by the woman I thought was my soulmate... on my birthday. It was... strategic of her.
+user: I tried to call, text, and email him but he never responded. I just accepted it as he just moved on, and I had to do the same. I am sorry to hear about your girlfriend. That must have been hard to experience your breakup on your birthday.
+assistant: So you haven't heard from him since the end of November?
+user: No, he just totally cut off all communication. I don't know whether or not he is safe or anything.
+assistant: Is there a family member or trusted friend you could reach out to? Has he logged into or posted on any of his social media accounts?
+user: We never went out on a date or anything. It was just strictly communicating my phone, text, and email. It was kind of weird, like he was hiding something. I don't know about any of his friends or family. He does not have any social media accounts.", I am so sorry to hear that. I know how hard it is to have that uncertainty.,439,20,0,stop,,,"user: HI Anyone there? Hello? Is anyone there?
+assistant: Hi there I am so sorry was a little distracted but I am here. How are you feeling?
+user: Yes, it's a weird story. I am feeling very sad about it. I think that the person just changed over time. We grew apart.
+assistant: I am sorry to hear that. Do you want to tell me the story? I promise it won't be weird. I've been through a lot. Oh yeah? Was this a friend, partner, family member?
+user: My boyfriend just stopped communicating with me. It's like he lost interest in me and moved on. Breakups are the worse around the holidays. It was around Thanksgiving last year. Have you ever been through a breakup during the holidays?
+assistant: I am so sorry to hear that. Have you tried anything to address the situation? Perhaps bringing it up to him subtlly? Or even just asking how HE is, to see if he has siomething he wants to talk about. Oh goodness, yes. I actually was ghosted by the woman I thought was my soulmate... on my birthday. It was... strategic of her.
+user: I tried to call, text, and email him but he never responded. I just accepted it as he just moved on, and I had to do the same. I am sorry to hear about your girlfriend. That must have been hard to experience your breakup on your birthday.
+assistant: So you haven't heard from him since the end of November?
+user: No, he just totally cut off all communication. I don't know whether or not he is safe or anything.
+assistant: Is there a family member or trusted friend you could reach out to? Has he logged into or posted on any of his social media accounts?
+user: We never went out on a date or anything. It was just strictly communicating my phone, text, and email. It was kind of weird, like he was hiding something. I don't know about any of his friends or family. He does not have any social media accounts.","[{""content"": ""HI Anyone there? Hello? Is anyone there?"", ""role"": ""user""}, {""content"": ""Hi there I am so sorry was a little distracted but I am here. How are you feeling?"", ""role"": ""assistant""}, {""content"": ""Yes, it's a weird story. I am feeling very sad about it. I think that the person just changed over time. We grew apart."", ""role"": ""user""}, {""content"": ""I am sorry to hear that. Do you want to tell me the story? I promise it won't be weird. I've been through a lot. Oh yeah? Was this a friend, partner, family member?"", ""role"": ""assistant""}, {""content"": ""My boyfriend just stopped communicating with me. It's like he lost interest in me and moved on. Breakups are the worse around the holidays. It was around Thanksgiving last year. Have you ever been through a breakup during the holidays?"", ""role"": ""user""}, {""content"": ""I am so sorry to hear that. Have you tried anything to address the situation? Perhaps bringing it up to him subtlly? Or even just asking how HE is, to see if he has siomething he wants to talk about. Oh goodness, yes. I actually was ghosted by the woman I thought was my soulmate... on my birthday. It was... strategic of her."", ""role"": ""assistant""}, {""content"": ""I tried to call, text, and email him but he never responded. I just accepted it as he just moved on, and I had to do the same. I am sorry to hear about your girlfriend. That must have been hard to experience your breakup on your birthday."", ""role"": ""user""}, {""content"": ""So you haven't heard from him since the end of November?"", ""role"": ""assistant""}, {""content"": ""No, he just totally cut off all communication. I don't know whether or not he is safe or anything."", ""role"": ""user""}, {""content"": ""Is there a family member or trusted friend you could reach out to? Has he logged into or posted on any of his social media accounts?"", ""role"": ""assistant""}, {""content"": ""We never went out on a date or anything. It was just strictly communicating my phone, text, and email. It was kind of weird, like he was hiding something. I don't know about any of his friends or family. He does not have any social media accounts."", ""role"": ""user""}]",,,,,ba7f2139734d190338394e5d,2,1,0,,
