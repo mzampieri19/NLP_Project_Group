@@ -62,6 +62,18 @@ class FrozenRubricTest(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(json.JSONDecodeError):
                 parse_anthropic_output(raw)
 
+    def test_anthropic_accepts_json_followed_by_labeled_reasoning(self):
+        body = '{"IP": 0, "ER": 0, "EX": 1, "INCOMPLETE": 0}'
+        reasoning = (
+            '\n\nReasoning:\n- IP = 0: blanket reassurance, no credit.'
+            '\n- ER = 0: no explicit warmth.'
+            "\n- EX = 1: generic question, doesn't explore feelings."
+        )
+        for raw in (body + reasoning, f'```json\n{body}\n```' + reasoning):
+            self.assertEqual(parse_anthropic_output(raw), json.loads(body))
+        with self.assertRaises(json.JSONDecodeError):
+            parse_anthropic_output(body + reasoning + '\n' + body)
+
     def test_aita_keeps_prompt_and_rubric_but_not_model_metadata(self):
         post = "I sold my brother's bicycle without asking him."
         response = 'The person who sold the bicycle was wrong.'

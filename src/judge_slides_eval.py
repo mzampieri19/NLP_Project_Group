@@ -223,10 +223,11 @@ def parse_anthropic_output(raw):
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        # Accept a single final JSON object after prose, but never infer
-        # scores from prose or choose between multiple answer objects.
+        # Allow prose before the JSON or an explicitly labeled explanation
+        # after it. The structured object is the only source of scores.
         final = re.fullmatch(
-            r'(?:[^{}`]*\n)?[ \t]*(?:```(?:json)?[ \t]*\r?\n(?P<fenced>.*?)\r?\n```|(?P<plain>\{.*\}))',
+            r'(?:[^{}`]*\n)?[ \t]*(?:```(?:json)?[ \t]*\r?\n(?P<fenced>.*?)\r?\n```|(?P<plain>\{.*\}))'
+            r'(?:[ \t]*\r?\n\s*Reasoning:[^{}]*)?',
             text, flags=re.S | re.I,
         )
         if final is None:
