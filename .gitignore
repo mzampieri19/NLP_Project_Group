@@ -54,3 +54,4 @@ formal/release/*/paired_rewrites_*.jsonl
 formal/release/*/*_sft_*.jsonl
 formal/generation/*/raw_rewrites.jsonl
 formal/generation/*/pairs.jsonl
+WORK/
