@@ -6,6 +6,8 @@ Use the [frozen scoring rubric v1.0-final](../formal/eval/evaluation_rubric_v1.0
 
 ## Human blind ratings
 
+See the [submission status](HUMAN_RATINGS_STATUS.md) for recorded coverage and rating provenance.
+
 Read B0 and the sections for your two tasks. Use the two assigned 60-row CSVs from the course team. Each CSV contains the inputs, model responses, and columns to fill. Rate independently and return the completed CSVs privately to Rong. You do not need an API key or the full inference export.
 
 | Rater | Tasks |
