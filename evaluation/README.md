@@ -18,6 +18,8 @@ The earlier [rating guide](Human_Evaluation_Instructions.md) and [blank CSV](hum
 
 ## LLM judging
 
+See [Asrith's submission summary](ASRITH_EVALUATION_SUMMARY.md) for verified coverage and the actual model used.
+
 Follow the [v1.2 runbook and commands](../formal/eval/SCORING_V1_2_AMENDMENT.md) and [candidate configuration](../formal/eval/judge_v1.2.json). Harini runs Sonnet on the fixed 7,320 responses (7,200 for matched effects, plus 120 for human validation only); Asrith runs Gemma on all 21,000 core responses. The task-level primary judge is chosen from common valid adjudicated human labels in the blind data. Use the [original frozen Sonnet sampling manifest](Sonnet_Sampling_Manifest_v1.1.json) from this directory. It lists anonymous response IDs, including the human-validation subset. Qwen sensitivity exports remain separate and deferred.
 
 See [data sources](DATA_SOURCES.md) for dataset links, release notes, and how the evaluation inputs were constructed.
