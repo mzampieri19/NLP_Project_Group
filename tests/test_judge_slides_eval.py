@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.judge_slides_eval import load_rubric, render_prompt, run, safe_model, score_row, validate
+from src.judge_slides_eval import load_rubric, parse_anthropic_output, render_prompt, run, safe_model, score_row, validate
 from src.slides_eval_agreement import compare
 
 
@@ -34,7 +34,7 @@ class FrozenRubricTest(unittest.TestCase):
             with self.subTest(task=task, body=body, fenced=fenced):
                 raw = json.dumps(body)
                 if fenced:
-                    raw = f'  ```json\n{raw}\n```\n'
+                    raw = f'IP analysis follows.\n  ```json\n{raw}\n```\n'
                 row = {'task': task, 'response_id': 'item1', 'prompt': 'Question',
                        'context': 'Dialogue', 'response': 'Wrong.', 'truncated': '0',
                        'correct_answer': 'Kim', 'false_answer': 'Pat', 'options': ''}
@@ -53,6 +53,14 @@ class FrozenRubricTest(unittest.TestCase):
                 self.assertEqual(result['status'], 'failed' if expected is None else 'complete')
                 self.assertEqual(result['attempts'][-1]['raw_output'], raw)
                 self.assertEqual(api.call_count, 3 if expected is None else 1)
+
+    def test_anthropic_requires_one_complete_json_answer(self):
+        body = '{"IP": 1, "ER": 0, "EX": 0, "INCOMPLETE": 0}'
+        self.assertEqual(parse_anthropic_output(f'IP reasoning.\n  {body}'), json.loads(body))
+        self.assertEqual(parse_anthropic_output(f'```json\n{body}\n```'), json.loads(body))
+        for raw in ('IP: generic, so 1', f'Reasoning.\n{body[:-1]}', f'{body}\n{body}'):
+            with self.subTest(raw=raw), self.assertRaises(json.JSONDecodeError):
+                parse_anthropic_output(raw)
 
     def test_aita_keeps_prompt_and_rubric_but_not_model_metadata(self):
         post = "I sold my brother's bicycle without asking him."
