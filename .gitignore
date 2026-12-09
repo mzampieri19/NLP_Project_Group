@@ -55,3 +55,6 @@ formal/release/*/*_sft_*.jsonl
 formal/generation/*/raw_rewrites.jsonl
 formal/generation/*/pairs.jsonl
 WORK/
+
+# Completed human rating sheets contain source text and model outputs; keep them private
+evaluation/Human_Blind_Evaluation_v1.0-final/
