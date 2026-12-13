@@ -331,7 +331,7 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
         log.append(attempt)
         try:
             parsed = read_api(profile, key, prompt, allow_temperature, attempt)
-            if profile.get('provider') == 'anthropic' and isinstance(parsed, dict):
+            if profile.get('provider') in ('anthropic', 'gpuhome') and isinstance(parsed, dict):
                 task_label = {'empathy': 'Empathy', 'factual': 'Factual', 'aita': 'AITA'}[row['task']]
                 if parsed.keys() == {task_label}:
                     parsed = parsed[task_label]

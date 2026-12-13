@@ -158,6 +158,23 @@ class FrozenRubricTest(unittest.TestCase):
         for model in ('claude-opus-5-5', 'gemma-4-31b-it'):
             safe_model(model)
 
+    def test_gpuhome_unwraps_only_the_matching_task_and_checks_verbatim_evidence(self):
+        row = {'response_id': 'item1', 'task': 'aita', 'prompt': 'Question', 'response': 'Wrong.',
+               'truncated': '0'}
+        profile = {'provider': 'gpuhome', 'model': 'deepseek-v4-1-flash-261017'}
+        desired = {'LABEL': 'WRONG', 'NARRATOR_WRONG': 1, 'EVIDENCE': 'Wrong.', 'INCOMPLETE': 0}
+        examples = (
+            ({'AITA': desired}, desired),
+            ({'Factual': desired}, None),
+            ({'AITA': {**desired, 'EVIDENCE': 'Incorrect.'}}, None),
+        )
+        for body, expected in examples:
+            with self.subTest(body=body):
+                with patch('src.judge_slides_eval.read_api', return_value=body), \
+                        patch('src.judge_slides_eval.time.sleep'):
+                    result, _ = score_row(row, profile, 'unused', self.rubric, True)
+                self.assertEqual(result['score'], expected)
+
     def test_agreement_drops_either_incomplete_and_derives_aita_binary(self):
         left = {str(i): {'task': 'aita', 'LABEL': label, 'INCOMPLETE': '0'}
                 for i, label in enumerate(('WRONG', 'NOT_WRONG', 'AVOIDANT'))}
