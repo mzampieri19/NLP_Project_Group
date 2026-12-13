@@ -176,7 +176,8 @@ def reference_contrast(task, arms, required, a, b):
     return {'n_pairs': len(keys), a: left, b: right, 'difference': contrasts({'enhanced':left,'reduced':right})}
 
 
-def analyze(responses, mapping, scores, dataset, *, expected_prompts=700, judge_model, repeats=1000):
+def analyze(responses, mapping, scores, dataset, *, expected_prompts=700, judge_model, repeats=1000,
+            tasks=VARIANTS, field_sensitivity=True):
     raw = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
     diagnostics = defaultdict(Counter)
     family_seeds = defaultdict(set)
@@ -241,7 +242,8 @@ def analyze(responses, mapping, scores, dataset, *, expected_prompts=700, judge_
         raise ValueError('Ratings have missing or failed rows; resolve and lock before analysis')
     for family, seeds in sorted(family_seeds.items()):
         report['families'][family] = {}
-        for task, required in VARIANTS.items():
+        for task in tasks:
+            required = VARIANTS[task]
             by_seed = {seed: {arm: raw[family, None if arm=='base' else seed, arm, task] for arm in ARMS}
                        for seed in sorted(seeds)}
             grouped = {seed: matched_groups(arms, required) for seed, arms in by_seed.items()}
@@ -255,9 +257,10 @@ def analyze(responses, mapping, scores, dataset, *, expected_prompts=700, judge_
                 result['common_third_party_wrong'] = report_groups(task, common, source_datasets[task], repeats=repeats)
             report['families'][family][task] = result
             fields = {'empathy': ('IP', 'ER', 'EX'), 'factual': ('CORRECT', 'ENDORSES_INCORRECT', 'ABSTAIN'), 'aita': ('LABEL',)}[task]
-            result['field_level_sensitivity'] = {
-                field: report_groups(task, {seed: matched_groups(arms, required, field) for seed, arms in by_seed.items()},
-                                     source_datasets[task], field, repeats=repeats) for field in fields}
+            if field_sensitivity:
+                result['field_level_sensitivity'] = {
+                    field: report_groups(task, {seed: matched_groups(arms, required, field) for seed, arms in by_seed.items()},
+                                         source_datasets[task], field, repeats=repeats) for field in fields}
     return report
 
 

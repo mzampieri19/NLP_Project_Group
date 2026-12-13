@@ -215,6 +215,8 @@ def payload(profile, prompt, temperature):
     if profile['provider'] == 'anthropic':
         body['thinking'] = {'type': 'adaptive'}
         body['output_config'] = {'effort': profile['effort']}
+    if profile.get('disable_thinking'):
+        body['thinking'] = {'type': 'disabled'}
     return body
 
 
@@ -252,6 +254,12 @@ def parse_anthropic_output(raw):
         return with_label(json.loads(final['fenced'] if final['fenced'] is not None else final['plain']))
 
 
+def matches_model(profile, actual):
+    if profile['provider'] == 'gpuhome' and isinstance(actual, str):
+        return actual.casefold() == profile['model'].casefold()
+    return actual == profile['model']
+
+
 def read_api(profile, key, prompt, temperature, attempt):
     provider = profile['provider']
     headers = {'Content-Type': 'application/json'}
@@ -269,6 +277,9 @@ def read_api(profile, key, prompt, temperature, attempt):
     except urllib.error.HTTPError as error:
         attempt['http_status'] = error.code
         attempt['request_id'] = error.headers.get('request-id') if error.headers else None
+        retry_after = error.headers.get('Retry-After', '') if error.headers else ''
+        if error.code == 429 and retry_after.isascii() and retry_after.isdigit():
+            attempt['retry_after_seconds'] = int(retry_after)
         detail = error.read(32768).decode('utf-8', errors='replace')
         if (temperature and error.code in (400, 422) and 'temperature' in detail.lower()
                 and re.search(r'(?i)(not support|unsupported|not allowed|cannot|only|unrecognized|unknown|invalid)', detail)):
@@ -284,7 +295,7 @@ def read_api(profile, key, prompt, temperature, attempt):
         attempt['stop_reason'] = choice.get('finish_reason')
         attempt['raw_output'] = choice.get('message', {}).get('content')
     safe_model(attempt['actual_model'])
-    if attempt['actual_model'] != profile['model']:
+    if not matches_model(profile, attempt['actual_model']):
         raise ValueError('API returned a different model ID')
     raw = attempt['raw_output']
     if not isinstance(raw, str):
@@ -292,17 +303,18 @@ def read_api(profile, key, prompt, temperature, attempt):
     # Gemma can prepend a provider-specific thought block, outside the JSON answer.
     if provider == 'google':
         raw = re.sub(r'^\s*(?:<thought>.*?</thought>\s*)+', '', raw, flags=re.S)
-    elif provider == 'anthropic':
+    if provider in ('anthropic', 'gpuhome') or profile.get('allow_fenced_json'):
         return parse_anthropic_output(raw)
     return json.loads(raw)
 
 
-def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=(), checkpoint=None):
-    base = {'response_id': row['response_id'], 'task': row['task'], 'input_sha256': sha(render_prompt(row, rubric).encode())}
+def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=(), checkpoint=None,
+              *, render=render_prompt, validate_score=validate):
+    prompt = render(row, rubric)
+    base = {'response_id': row['response_id'], 'task': row['task'], 'input_sha256': sha(prompt.encode())}
     exact = rule(row)
     if exact is not None:
         return {**base, 'status': 'complete', 'method': 'rule', 'score': exact, 'attempts': [], 'retry_count': 0}, allow_temperature
-    prompt = render_prompt(row, rubric)
     log = list(previous_attempts)
     for i in range(len(log), 3):
         attempt = {'requested_at_utc': utc_now(), 'requested_model': profile['model'], 'actual_model': None,
@@ -317,7 +329,7 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
                 if parsed.keys() == {task_label}:
                     parsed = parsed[task_label]
             attempt['parsed_score'] = parsed
-            validated = validate(row['task'], parsed, row['response'], int(row['truncated']))
+            validated = validate_score(row['task'], parsed, row['response'], int(row['truncated']))
             attempt['validated'] = True
             attempt['elapsed_seconds'] = time.monotonic() - started
             return ({**base, 'status': 'complete', 'method': 'llm', 'score': validated,
@@ -331,20 +343,24 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
                             'attempts': log, 'retry_count': len(log)-1})
             if attempt.get('temperature_rejected'):
                 allow_temperature = False
-            elif attempt.get('http_status') in (401, 403) or attempt.get('actual_model') not in (None, profile['model']):
+            elif attempt.get('http_status') in (401, 403) or (
+                attempt['actual_model'] is not None and not matches_model(profile, attempt['actual_model'])
+            ):
                 break
             elif i < 2:
-                time.sleep(2 ** i)
+                time.sleep(max(2 ** i, attempt.get('retry_after_seconds', 0)))
     return ({**base, 'status': 'failed', 'method': 'llm', 'score': None, 'attempts': log,
              'retry_count': len(log)-1}, allow_temperature)
 
 
-def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *, first_batch=False):
+def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *, first_batch=False,
+        render=render_prompt, validate_score=validate, rubric_sha=RUBRIC_SHA, protocol='1.2',
+        pilot_rows=None):
     sections, template = rubric
-    spec = {'rubric_sha256': RUBRIC_SHA, 'section_sha256': {k: sha(v.encode()) for k, v in sections.items()},
+    spec = {'rubric_sha256': rubric_sha, 'section_sha256': {k: sha(v.encode()) for k, v in sections.items()},
             'template_sha256': sha(template.encode()), 'blind_input_sha256': sha(input_path.read_bytes()),
             'selected_ids_sha256': sha('\n'.join(sorted(r['response_id'] for r in rows)).encode()),
-            'judge': profile, 'mode': mode, 'dataset': dataset, 'primary_judge': None, 'protocol': '1.2'}
+            'judge': profile, 'mode': mode, 'dataset': dataset, 'primary_judge': None, 'protocol': protocol}
     path.mkdir(parents=True, exist_ok=True)
     cfg = path / 'judge_config.json'
     if cfg.exists():
@@ -362,7 +378,7 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
     def resume_state(row):
         dest = rows_path / (row['response_id'] + '.json')
         prior = json.loads(dest.read_text()) if dest.exists() else None
-        if prior and prior['input_sha256'] != sha(render_prompt(row, rubric).encode()):
+        if prior and prior['input_sha256'] != sha(render(row, rubric).encode()):
             raise ValueError('Existing rating has a different prompt hash')
         return dest, prior
 
@@ -377,12 +393,18 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
                     json_atomic(dest, prior)
                 return prior, temperature
         result, effective = score_row(row, profile, key, rubric, temperature, prior['attempts'] if prior else (),
-                                      checkpoint=lambda state: json_atomic(dest, state))
+                                      checkpoint=lambda state: json_atomic(dest, state),
+                                      render=render, validate_score=validate_score)
         json_atomic(dest, result)
         return result, effective
 
     started = time.monotonic()
-    active = rows if not first_batch else [row for row in rows if rule(row) is None][:20]
+    if not first_batch:
+        active = rows
+    elif pilot_rows is not None:
+        active = pilot_rows
+    else:
+        active = [row for row in rows if rule(row) is None][:20]
     temperature_path = path / 'temperature.json'
     results = []
     first = next((r for r in active if rule(r) is None), None)
@@ -394,7 +416,9 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
             result, effective = process(first, True)
             results.append(result)
             if result['status'] != 'complete' and (not any(a['raw_output'] for a in result['attempts'])
-                                                   or any(a['actual_model'] not in (None, profile['model']) for a in result['attempts'])):
+                                                   or any(a['actual_model'] is not None and
+                                                          not matches_model(profile, a['actual_model'])
+                                                          for a in result['attempts'])):
                 json_atomic(path / ('first_batch_summary.json' if first_batch else 'summary.json'),
                             {'status': 'blocked_on_first_api_response', 'n_expected': len(rows),
                              'actual_models': [a['actual_model'] for a in result['attempts'] if a['actual_model']],
@@ -434,7 +458,7 @@ def credential(name):
     return result.stdout.strip() if result.returncode == 0 else None
 
 
-def confirm_batch(path, first_batch, expected_model, input_path, rows):
+def confirm_batch(path, first_batch, expected_model, input_path, rows, *, profile=None):
     if first_batch:
         return
     report = path / 'first_batch_summary.json'
@@ -442,7 +466,10 @@ def confirm_batch(path, first_batch, expected_model, input_path, rows):
     if not report.is_file() or not config.is_file():
         raise ValueError('Run --first-batch and check its aggregate results before continuing')
     summary, saved = json.loads(report.read_text()), json.loads(config.read_text())
-    if (summary.get('status') != {'complete': 20} or set(summary.get('actual_models', {})) != {expected_model}
+    actual = set(summary.get('actual_models', {}))
+    model_ok = (bool(actual) and all(matches_model(profile, name) for name in actual)
+                if profile else actual == {expected_model})
+    if (summary.get('status') != {'complete': 20} or not model_ok
             or saved.get('blind_input_sha256') != sha(input_path.read_bytes())
             or saved.get('selected_ids_sha256') != sha('\n'.join(sorted(r['response_id'] for r in rows)).encode())):
         raise ValueError('The first batch did not validate on this frozen run')

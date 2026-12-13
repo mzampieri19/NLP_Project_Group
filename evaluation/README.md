@@ -20,6 +20,8 @@ The earlier [rating guide](Human_Evaluation_Instructions.md) and [blank CSV](hum
 
 ## LLM judging
 
+The [course judge supplement](../formal/eval/COURSE_JUDGE_SUPPLEMENT.md) documents DeepSeek validation, full factual/AITA scoring, cross-judge analysis with archived Gemini results, and optional Gemini acknowledgment scoring.
+
 See [Asrith's submission summary](ASRITH_EVALUATION_SUMMARY.md) for verified coverage and the actual model used.
 
 The report uses Gemini 3.5 Flash-Lite on 200 empathy contexts and 100 AITA accounts per model. Claude Sonnet 5.5 covers the fixed 45-question factual analysis. Gemini scores over 150 factual questions support a sensitivity analysis. Gemma 4 31B Instruct provides supplementary checks.
