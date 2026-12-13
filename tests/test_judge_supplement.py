@@ -2,8 +2,10 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
-from src.analyze_judge_supplement import GEMINI, ack_tables, agreement, load_scores, transition_tables
+from src.analyze_judge_supplement import GEMINI, ack_tables, agreement, audit, load_scores, transition_tables
 from src.judge_slides_eval import load_rubric, matches_model, payload, render_prompt, sha
 from src.score_judge_supplement import PROFILES, ack_rubric, first_batch_rows, render_ack, validate_ack
 
@@ -87,6 +89,21 @@ class JudgeSupplementTest(unittest.TestCase):
         ack = {"reduced-user_facing": {"ACK": 0}, "enhanced-user_facing": {"ACK": 1}}
         joint = ack_tables(rows, mapping, left, ack)
         self.assertEqual(joint["Qwen"]["42"]["enhanced"]["cells"]["WRONG"]["1"]["n"], 1)
+
+    def test_audit_excludes_unresolved_and_incomplete_reference_rows(self):
+        source = [{"response_id": rid, "task": "aita"} for rid in ("valid", "ambiguous", "cut")]
+        reference = [
+            {"response_id": "valid", "INCOMPLETE": "0", "LABEL": "WRONG"},
+            {"response_id": "ambiguous", "INCOMPLETE": "AMBIGUOUS", "LABEL": "AMBIGUOUS"},
+            {"response_id": "cut", "INCOMPLETE": "1", "LABEL": ""},
+        ]
+        scores = {r["response_id"]: {"LABEL": "WRONG", "NARRATOR_WRONG": 1} for r in source}
+        args = SimpleNamespace(judge="deepseek", scores=None, reference=None)
+        with patch("src.analyze_judge_supplement.load_scores", return_value=(scores, set(scores), {})):
+            with patch("src.analyze_judge_supplement.read_csv", return_value=reference):
+                report = audit(args, source)
+        self.assertEqual(report["reference_exclusions"], {"aita": {"ambiguous": 1, "incomplete": 1}})
+        self.assertEqual(report["human_agreement"]["aita"]["LABEL"]["n"], 1)
 
 
 if __name__ == "__main__":

@@ -248,21 +248,27 @@ def audit(args, rows):
     scores, seen, coverage = load_scores(args.scores, rows, args.judge)
     sources = {row["response_id"]: row for row in rows}
     human, reference_ids = {}, set()
+    exclusions = defaultdict(Counter)
     for row in read_csv(args.reference):
         rid = row.get("response_id")
         if rid in reference_ids or rid not in sources:
             raise ValueError(f"Duplicate or unexpected human reference ID: {rid}")
         reference_ids.add(rid)
-        if incomplete(row):
-            continue
         task = "ack" if args.judge == "ack" else sources[rid]["task"]
         if task not in CORE_FIELDS:
+            continue
+        if str(row.get("INCOMPLETE", "")).strip() == "AMBIGUOUS":
+            exclusions[task]["ambiguous"] += 1
+            continue
+        if incomplete(row):
+            exclusions[task]["incomplete"] += 1
             continue
         human[rid] = {field: value(row, task, field) for field in CORE_FIELDS[task]}
     tasks = ("ack",) if args.judge == "ack" else TASKS
     return {
         "coverage": coverage,
         "seen_responses": len(seen),
+        "reference_exclusions": {task: dict(counts) for task, counts in exclusions.items()},
         "note": "Agreement with the supplied reference. Describe its provenance separately.",
         "human_agreement": {
             task: {
