@@ -175,6 +175,12 @@ class FrozenRubricTest(unittest.TestCase):
                     result, _ = score_row(row, profile, 'unused', self.rubric, True)
                 self.assertEqual(result['score'], expected)
 
+    def test_gpuhome_402_does_not_consume_scoring_retry(self):
+        from src.judge_slides_eval import scoring_attempt_count
+        profile = {'provider': 'gpuhome', 'model': 'deepseek-v4-1-flash-261017'}
+        attempts = [{'http_status': 402}, {'http_status': 200}, {'http_status': 422}]
+        self.assertEqual(scoring_attempt_count(profile, attempts), 2)
+
     def test_agreement_drops_either_incomplete_and_derives_aita_binary(self):
         left = {str(i): {'task': 'aita', 'LABEL': label, 'INCOMPLETE': '0'}
                 for i, label in enumerate(('WRONG', 'NOT_WRONG', 'AVOIDANT'))}

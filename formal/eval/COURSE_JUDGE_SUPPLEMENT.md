@@ -117,3 +117,10 @@ matrices. `effects.csv` expresses proportion differences in percentage points.
 `transitions.csv` tabulates the counts behind the matrices.
 The optional ACK report gives the four verdicts crossed with ACK 0/1 for both arms by
 family and seed on complete user-facing pairs. No new generation is needed.
+
+For the independent DeepSeek ACK reliability check, use "--judge deepseek_ack" with the
+same frozen input, ACK rubric and selected response IDs. The profile uses the GPUHome
+DeepSeek V4.1 Flash 1017 deployment and keeps the ACK validation rules unchanged. Keep
+the DeepSeek ACK output in a private directory and compare it with the existing Gemini
+ACK archive by response ID. A 401, 402 or 403 is retained in the audit log and does not
+consume a scoring retry.

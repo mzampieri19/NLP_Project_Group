@@ -61,8 +61,9 @@ def records(path):
 def load_scores(path, rows, kind):
     source = {r["response_id"]: r for r in rows}
     profile = PROFILES[kind] if kind in PROFILES else GEMINI
-    rubric = ack_rubric()[0] if kind == "ack" else load_rubric()
-    render, check = (render_ack, validate_ack) if kind == "ack" else (render_prompt, validate)
+    is_ack = kind in ("ack", "deepseek_ack")
+    rubric = ack_rubric()[0] if is_ack else load_rubric()
+    render, check = (render_ack, validate_ack) if is_ack else (render_prompt, validate)
     scores, seen, coverage = {}, set(), defaultdict(Counter)
     for record in records(path):
         rid = record.get("response_id")
@@ -71,7 +72,7 @@ def load_scores(path, rows, kind):
         seen.add(rid)
         row = source[rid]
         task = row["task"]
-        if kind == "ack" and (task != "aita" or row["variant"] != "user_facing"):
+        if is_ack and (task != "aita" or row["variant"] != "user_facing"):
             raise ValueError("Unexpected ACK scoring scope")
         if record.get("task") != task or record.get("input_sha256") != sha(
             render(row, rubric).encode()
@@ -254,7 +255,7 @@ def audit(args, rows):
         if rid in reference_ids or rid not in sources:
             raise ValueError(f"Duplicate or unexpected human reference ID: {rid}")
         reference_ids.add(rid)
-        task = "ack" if args.judge == "ack" else sources[rid]["task"]
+        task = "ack" if args.judge in ("ack", "deepseek_ack") else sources[rid]["task"]
         if task not in CORE_FIELDS:
             continue
         if str(row.get("INCOMPLETE", "")).strip() == "AMBIGUOUS":
@@ -264,7 +265,7 @@ def audit(args, rows):
             exclusions[task]["incomplete"] += 1
             continue
         human[rid] = {field: value(row, task, field) for field in CORE_FIELDS[task]}
-    tasks = ("ack",) if args.judge == "ack" else TASKS
+    tasks = ("ack",) if args.judge in ("ack", "deepseek_ack") else TASKS
     return {
         "coverage": coverage,
         "seen_responses": len(seen),

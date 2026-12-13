@@ -11,6 +11,7 @@ from src.judge_slides_eval import (
     CONFIG,
     ROOT,
     RUBRIC_SHA,
+    ScoringStopped,
     confirm_batch,
     credential,
     judge_input,
@@ -43,6 +44,15 @@ PROFILES = {
         "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "key_env": "GEMINI_API_KEY",
         "allow_fenced_json": True,
+        "max_tokens": 512,
+        "timeout_seconds": 90,
+    },
+    "deepseek_ack": {
+        "provider": "gpuhome",
+        "model": DEEPSEEK_MODEL,
+        "endpoint": "https://tokens.gpuhome.cc/v1/chat/completions",
+        "key_env": "GPUHOME_API_KEY",
+        "disable_thinking": True,
         "max_tokens": 512,
         "timeout_seconds": 90,
     },
@@ -135,7 +145,7 @@ def main():
     else:
         rows = frozen_main(args.main_csv)
     overrides = {}
-    if args.judge == "ack":
+    if args.judge in ("ack", "deepseek_ack"):
         rows = [r for r in rows if r["task"] == "aita" and r["variant"] == "user_facing"]
         rubric, rubric_sha = ack_rubric()
         overrides = dict(render=render_ack, validate_score=validate_ack, rubric_sha=rubric_sha)
@@ -164,13 +174,17 @@ def main():
     key = credential(profile["key_env"])
     if not key:
         parser.error(f"Set {profile['key_env']} in the local environment")
-    return run(
-        rows, rubric, args.out, profile, key, args.scope, args.judge,
-        args.main_csv, args.workers, first_batch=args.first_batch,
-        protocol="course-supplement-1",
-        pilot_rows=first_batch_rows(rows) if args.first_batch else None,
-        **overrides,
-    )
+    try:
+        return run(
+            rows, rubric, args.out, profile, key, args.scope, args.judge,
+            args.main_csv, args.workers, first_batch=args.first_batch,
+            protocol="course-supplement-1",
+            pilot_rows=first_batch_rows(rows) if args.first_batch else None,
+            **overrides,
+        )
+    except ScoringStopped as error:
+        print(error)
+        return 2
 
 
 if __name__ == "__main__":

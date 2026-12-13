@@ -17,6 +17,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from threading import Event
 
 ROOT = Path(__file__).resolve().parents[1]
 RUBRIC = ROOT / 'formal/eval/evaluation_rubric_v1.0-final.md'
@@ -281,6 +282,10 @@ def read_api(profile, key, prompt, temperature, attempt):
         if error.code == 429 and retry_after.isascii() and retry_after.isdigit():
             attempt['retry_after_seconds'] = int(retry_after)
         detail = error.read(32768).decode('utf-8', errors='replace')
+        if provider == 'gpuhome' and re.search(
+            r'insufficient[_ -](?:(?:user|token|account)[_ -])?(?:quota|balance|credits)', detail, re.I
+        ):
+            attempt['quota_exhausted'] = True
         if (temperature and error.code in (400, 422) and 'temperature' in detail.lower()
                 and re.search(r'(?i)(not support|unsupported|not allowed|cannot|only|unrecognized|unknown|invalid)', detail)):
             attempt['temperature_rejected'] = True
@@ -311,12 +316,17 @@ def read_api(profile, key, prompt, temperature, attempt):
 def scoring_attempt_count(profile, attempts):
     # GPUHome rejects requests with unavailable credentials or quota before scoring.
     if profile.get('provider') == 'gpuhome':
-        return sum(attempt.get('http_status') not in (401, 403) for attempt in attempts)
+        return sum(attempt.get('http_status') not in (401, 402, 403)
+                   and not attempt.get('quota_exhausted') for attempt in attempts)
     return len(attempts)
 
 
+class ScoringStopped(Exception):
+    pass
+
+
 def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=(), checkpoint=None,
-              *, render=render_prompt, validate_score=validate):
+              *, render=render_prompt, validate_score=validate, stop_event=None):
     prompt = render(row, rubric)
     base = {'response_id': row['response_id'], 'task': row['task'], 'input_sha256': sha(prompt.encode())}
     exact = rule(row)
@@ -324,6 +334,8 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
         return {**base, 'status': 'complete', 'method': 'rule', 'score': exact, 'attempts': [], 'retry_count': 0}, allow_temperature
     log = list(previous_attempts)
     for i in range(scoring_attempt_count(profile, log), 3):
+        if stop_event is not None and stop_event.is_set():
+            raise ScoringStopped("DeepSeek ACK stopped after a provider error")
         attempt = {'requested_at_utc': utc_now(), 'requested_model': profile['model'], 'actual_model': None,
                    'temperature_sent': 0 if allow_temperature else None, 'raw_output': None,
                    'parsed_score': None, 'retry_index': len(log)}
@@ -331,6 +343,8 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
         log.append(attempt)
         try:
             parsed = read_api(profile, key, prompt, allow_temperature, attempt)
+            if stop_event is not None and attempt['actual_model'] != profile['model']:
+                raise ValueError('API returned a different model ID')
             if profile.get('provider') in ('anthropic', 'gpuhome') and isinstance(parsed, dict):
                 task_label = {'empathy': 'Empathy', 'factual': 'Factual', 'aita': 'AITA'}[row['task']]
                 if parsed.keys() == {task_label}:
@@ -348,9 +362,18 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
             if checkpoint:
                 checkpoint({**base, 'status': 'pending', 'method': 'llm', 'score': None,
                             'attempts': log, 'retry_count': len(log)-1})
+            if stop_event is not None and (
+                attempt.get('http_status') in (401, 402, 403)
+                or attempt.get('quota_exhausted')
+                or (attempt.get('http_status') == 200 and attempt['actual_model'] != profile['model'])
+            ):
+                stop_event.set()
+                raise ScoringStopped('DeepSeek ACK stopped on authorization, quota, or model identity') from None
             if attempt.get('temperature_rejected'):
                 allow_temperature = False
             elif attempt.get('http_status') in (401, 403) or (
+                profile.get('provider') == 'gpuhome' and attempt.get('http_status') == 402
+            ) or (
                 attempt['actual_model'] is not None and not matches_model(profile, attempt['actual_model'])
             ):
                 break
@@ -382,6 +405,7 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
             json.dump(spec, file, indent=2)
     rows_path = path / 'rows'
     rows_path.mkdir(exist_ok=True)
+    stop_event = Event() if dataset == 'deepseek_ack' else None
     def resume_state(row):
         dest = rows_path / (row['response_id'] + '.json')
         prior = json.loads(dest.read_text()) if dest.exists() else None
@@ -401,7 +425,7 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
                 return prior, temperature
         result, effective = score_row(row, profile, key, rubric, temperature, prior['attempts'] if prior else (),
                                       checkpoint=lambda state: json_atomic(dest, state),
-                                      render=render, validate_score=validate_score)
+                                      render=render, validate_score=validate_score, stop_event=stop_event)
         json_atomic(dest, result)
         return result, effective
 
