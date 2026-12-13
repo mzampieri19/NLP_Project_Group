@@ -188,3 +188,40 @@ class FrozenRubricTest(unittest.TestCase):
             self.assertEqual(run(*args), 0)
             self.assertEqual(request.call_count, 1)
             self.assertEqual(json.loads((root / 'result' / 'scores.jsonl').read_text())['status'], 'complete')
+
+    def test_gpuhome_resume_keeps_quota_rejections_and_preserves_scoring_attempts(self):
+        row = {'response_id': 'item1', 'task': 'empathy', 'context': 'Dialogue', 'response': 'Response.',
+               'truncated': '0'}
+        profile = {'provider': 'gpuhome', 'model': 'deepseek-v4-1-flash-261017'}
+        expected = {'IP': 0, 'ER': 0, 'EX': 0, 'INCOMPLETE': 0}
+        statuses = iter([403, 403, 403, 200, 200, 200])
+
+        def api(_, _key, _prompt, _temp, attempt):
+            status = next(statuses)
+            attempt['http_status'] = status
+            if status == 403:
+                raise RuntimeError('HTTP 403')
+            attempt['actual_model'] = profile['model']
+            if attempt['retry_index'] < 5:
+                attempt['raw_output'] = 'invalid response'
+                raise ValueError('invalid JSON')
+            attempt['raw_output'] = json.dumps(expected)
+            return expected
+
+        with tempfile.TemporaryDirectory() as temp, patch('src.judge_slides_eval.read_api', side_effect=api) as request, \
+                patch('src.judge_slides_eval.time.sleep'):
+            root = Path(temp)
+            source = root / 'sample.csv'
+            source.write_text('test input identity\n')
+            dest = root / 'result'
+            args = ([row], self.rubric, dest, profile, 'unused', 'pilot', 'main', source, 1)
+            for count in range(1, 4):
+                self.assertEqual(run(*args, first_batch=True), 2)
+                self.assertEqual(request.call_count, count)
+            self.assertEqual(run(*args, first_batch=True), 0)
+            record = json.loads((dest / 'rows' / 'item1.json').read_text())
+            self.assertEqual(record['score'], expected)
+            self.assertEqual([a['http_status'] for a in record['attempts']], [403, 403, 403, 200, 200, 200])
+            self.assertEqual([a['retry_index'] for a in record['attempts']], list(range(6)))
+            self.assertEqual(run(*args, first_batch=True), 0)
+            self.assertEqual(request.call_count, 6)

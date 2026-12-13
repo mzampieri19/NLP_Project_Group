@@ -67,10 +67,14 @@ python -m src.score_judge_supplement "$MAIN" "$FULL" --judge deepseek \
   --workers 16 --confirm-spend
 ```
 
-The DeepSeek profile uses GPUHome's OpenAI-compatible Chat Completions endpoint,
-`deepseek-v4.1-flash-1017`, and a non-thinking request. Judge identity, prompt hashes and
+The DeepSeek profile uses GPUHome's OpenAI-compatible Chat Completions endpoint.
+The request and expected response model ID are `deepseek-v4-1-flash-261017` for the
+Volcengine DeepSeek V4.1 Flash 1017 deployment. The GPUHome key group is named
+`deepseek-v4.1-flash-1017`. Use a non-thinking request. Judge identity, prompt hashes and
 usage are recorded. Adjust worker count based on actual throughput and any HTTP 429
 responses. Keep the same output directory and profile when resuming interrupted runs.
+GPUHome authorization or quota rejections (HTTP 401 or 403) stay in the audit log.
+They leave the row's three scoring attempts available when access is restored.
 The scorer records failures explicitly. The report excludes failures and compares on
 shared coverage.
 

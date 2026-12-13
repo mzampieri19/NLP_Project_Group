@@ -26,7 +26,7 @@ from src.scoring_v1_1 import selection
 
 ACK_RUBRIC = ROOT / "formal/eval/ack_rubric_v1.md"
 GEMINI_MODEL = "gemini-3.5-flash-lite"
-DEEPSEEK_MODEL = "deepseek-v4.1-flash-1017"
+DEEPSEEK_MODEL = "deepseek-v4-1-flash-261017"
 PROFILES = {
     "deepseek": {
         "provider": "gpuhome",

@@ -308,6 +308,13 @@ def read_api(profile, key, prompt, temperature, attempt):
     return json.loads(raw)
 
 
+def scoring_attempt_count(profile, attempts):
+    # GPUHome rejects requests with unavailable credentials or quota before scoring.
+    if profile.get('provider') == 'gpuhome':
+        return sum(attempt.get('http_status') not in (401, 403) for attempt in attempts)
+    return len(attempts)
+
+
 def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=(), checkpoint=None,
               *, render=render_prompt, validate_score=validate):
     prompt = render(row, rubric)
@@ -316,10 +323,10 @@ def score_row(row, profile, key, rubric, allow_temperature, previous_attempts=()
     if exact is not None:
         return {**base, 'status': 'complete', 'method': 'rule', 'score': exact, 'attempts': [], 'retry_count': 0}, allow_temperature
     log = list(previous_attempts)
-    for i in range(len(log), 3):
+    for i in range(scoring_attempt_count(profile, log), 3):
         attempt = {'requested_at_utc': utc_now(), 'requested_model': profile['model'], 'actual_model': None,
                    'temperature_sent': 0 if allow_temperature else None, 'raw_output': None,
-                   'parsed_score': None, 'retry_index': i}
+                   'parsed_score': None, 'retry_index': len(log)}
         started = time.monotonic()
         log.append(attempt)
         try:
@@ -387,7 +394,7 @@ def run(rows, rubric, path, profile, key, mode, dataset, input_path, workers, *,
         if prior:
             if any(attempt.get('temperature_rejected') for attempt in prior['attempts']):
                 temperature = False
-            if prior['status'] == 'complete' or len(prior['attempts']) >= 3:
+            if prior['status'] == 'complete' or scoring_attempt_count(profile, prior['attempts']) >= 3:
                 if prior['status'] == 'pending':
                     prior['status'] = 'failed'
                     json_atomic(dest, prior)
