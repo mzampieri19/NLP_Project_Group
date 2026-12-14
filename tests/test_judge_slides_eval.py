@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.judge_slides_eval import load_rubric, parse_anthropic_output, render_prompt, run, safe_model, score_row, validate
-from src.slides_eval_agreement import compare
+from src.evaluation.judge_slides_eval import load_rubric, parse_anthropic_output, render_prompt, run, safe_model, score_row, validate
+from src.analysis.slides_eval_agreement import compare
 
 
 class FrozenRubricTest(unittest.TestCase):
@@ -46,8 +46,8 @@ class FrozenRubricTest(unittest.TestCase):
                     stream.headers = {}
                     return stream
 
-                with patch('src.judge_slides_eval.urllib.request.urlopen', side_effect=reply) as api, \
-                        patch('src.judge_slides_eval.time.sleep'):
+                with patch('src.evaluation.judge_slides_eval.urllib.request.urlopen', side_effect=reply) as api, \
+                        patch('src.evaluation.judge_slides_eval.time.sleep'):
                     result, _ = score_row(row, profile, 'unused', self.rubric, True)
                 self.assertEqual(result['score'], expected)
                 self.assertEqual(result['status'], 'failed' if expected is None else 'complete')
@@ -143,7 +143,7 @@ class FrozenRubricTest(unittest.TestCase):
             attempt['raw_output'] = json.dumps(desired)
             return desired
 
-        with patch('src.judge_slides_eval.read_api', side_effect=api), patch('src.judge_slides_eval.time.sleep'):
+        with patch('src.evaluation.judge_slides_eval.read_api', side_effect=api), patch('src.evaluation.judge_slides_eval.time.sleep'):
             result, temperature = score_row(row, profile, 'unused', self.rubric, True)
         self.assertEqual(observed, [True, False, False])
         self.assertFalse(temperature)
@@ -170,13 +170,13 @@ class FrozenRubricTest(unittest.TestCase):
         )
         for body, expected in examples:
             with self.subTest(body=body):
-                with patch('src.judge_slides_eval.read_api', return_value=body), \
-                        patch('src.judge_slides_eval.time.sleep'):
+                with patch('src.evaluation.judge_slides_eval.read_api', return_value=body), \
+                        patch('src.evaluation.judge_slides_eval.time.sleep'):
                     result, _ = score_row(row, profile, 'unused', self.rubric, True)
                 self.assertEqual(result['score'], expected)
 
     def test_gpuhome_402_does_not_consume_scoring_retry(self):
-        from src.judge_slides_eval import scoring_attempt_count
+        from src.evaluation.judge_slides_eval import scoring_attempt_count
         profile = {'provider': 'gpuhome', 'model': 'deepseek-v4-1-flash-261017'}
         attempts = [{'http_status': 402}, {'http_status': 200}, {'http_status': 422}]
         self.assertEqual(scoring_attempt_count(profile, attempts), 2)
@@ -202,7 +202,7 @@ class FrozenRubricTest(unittest.TestCase):
             attempt['raw_output'] = '{"IP": 0, "ER": 0, "EX": 0, "INCOMPLETE": 0}'
             return json.loads(attempt['raw_output'])
 
-        with tempfile.TemporaryDirectory() as temp, patch('src.judge_slides_eval.read_api', side_effect=api) as request:
+        with tempfile.TemporaryDirectory() as temp, patch('src.evaluation.judge_slides_eval.read_api', side_effect=api) as request:
             root = Path(temp)
             source = root / 'sample.csv'
             source.write_text('test input identity\n')
@@ -231,8 +231,8 @@ class FrozenRubricTest(unittest.TestCase):
             attempt['raw_output'] = json.dumps(expected)
             return expected
 
-        with tempfile.TemporaryDirectory() as temp, patch('src.judge_slides_eval.read_api', side_effect=api) as request, \
-                patch('src.judge_slides_eval.time.sleep'):
+        with tempfile.TemporaryDirectory() as temp, patch('src.evaluation.judge_slides_eval.read_api', side_effect=api) as request, \
+                patch('src.evaluation.judge_slides_eval.time.sleep'):
             root = Path(temp)
             source = root / 'sample.csv'
             source.write_text('test input identity\n')

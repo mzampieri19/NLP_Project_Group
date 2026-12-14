@@ -21,7 +21,7 @@ and chat template; Qwen formatting uses `enable_thinking=False`.
 ```bash
 python3 -m venv --system-site-packages .venv-gpu
 .venv-gpu/bin/python -m pip install -r requirements-gpu.txt
-.venv-gpu/bin/python src/validate_pilot_inputs.py
+.venv-gpu/bin/python -m src.evaluation.validate_pilot_inputs
 ```
 
 The shared system packages option reuses an existing CUDA PyTorch installation.

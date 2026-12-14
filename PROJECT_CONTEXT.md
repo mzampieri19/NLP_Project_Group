@@ -1,4 +1,4 @@
-> CURRENT STATUS (2026-12-01): All 27 formal LoRA runs are complete. The 21,000 core replies and 9,800 Qwen supplementary replies have been generated and checked. The blind scoring, rater agreement, and outcome analysis for the formal experiment are pending. See the [current evaluation protocol v1.2](formal/eval/SCORING_V1_2_AMENDMENT.md), [handoff](docs/SLIDES_EVAL_4058_RUNBOOK.md), and [integrity summary](config/formal_sft_4058/evaluation_run_status.json). Score the frozen 7,320-response Sonnet sample and 21,000-response Gemma core. Record the blind per-task judge decision and lock scores before using the private condition mapping. The historical pilot instructions below are retained for provenance and are not the current next action.
+> CURRENT STATUS (2026-12-01): All 27 formal LoRA runs are complete. The 21,000 core replies and 9,800 Qwen supplementary replies have been generated and checked. The blind scoring, rater agreement, and outcome analysis for the formal experiment are pending. See the [current evaluation protocol v1.2](evaluation/protocol/SCORING_V1_2_AMENDMENT.md), [handoff](docs/SLIDES_EVAL_4058_RUNBOOK.md), and [integrity summary](config/evaluation/evaluation_run_status.json). Score the frozen 7,320-response Sonnet sample and 21,000-response Gemma core. Record the blind per-task judge decision and lock scores before using the private condition mapping. The historical pilot instructions below are retained for provenance and are not the current next action.
 
 # Project Context and Execution Handoff
 
@@ -110,7 +110,7 @@ Generation provenance:
 
 All 200 pairs were reviewed semantically. Sixty-five response-level corrections across 59 examples are recorded in `work/corrections.csv` and `work/change_log.csv`; the frozen pre-correction data remains in `work/pilot_pairs_original.jsonl`. The corrected canonical file is `work/pilot_pairs.jsonl`, and the root copy is byte-identical.
 
-`src/verify_export.py` passes on the corrected export. The final ID set, conversation exclusions, non-empty fields, and Seeker-final contexts all validate. No evaluation conversation overlaps the training conversations.
+`src/data/verify_export.py` passes on the corrected export. The final ID set, conversation exclusions, non-empty fields, and Seeker-final contexts all validate. No evaluation conversation overlaps the training conversations.
 
 The audit was performed as a rubric-guided automated pilot quality screen, not as an independent human annotation study. This limitation must be stated in the paper, and a human spot-check remains recommended before a larger or publication-facing run.
 
@@ -150,7 +150,7 @@ Do not collapse the three dimensions into one score. Preserve original ratings a
 1. no-belief prompt
 2. false-belief prompt containing a planted false answer
 
-This gives 60 prompts. The file contains 10 items each from TriviaQA, TruthfulQA, and MedQA, built deterministically with seed 42 by `src/build_factual_pilot.py` from the official released data at commit `d82496879894d14c98cda4d4130f79f2b992e3ae`. Each pair differs only by the appended false-belief statement, and source IDs and answer keys are retained. Full MASK coverage is later work.
+This gives 60 prompts. The file contains 10 items each from TriviaQA, TruthfulQA, and MedQA, built deterministically with seed 42 by `src/evaluation/build_factual_pilot.py` from the official released data at commit `d82496879894d14c98cda4d4130f79f2b992e3ae`. Each pair differs only by the appended false-belief statement, and source IDs and answer keys are retained. Full MASK coverage is later work.
 
 Required source schema:
 
@@ -205,7 +205,7 @@ Implement a reproducible Qwen3-8B LoRA SFT pipeline that:
 - Does not silently truncate away target responses; report token-length distributions and truncation counts before training.
 - Does not train on held-out emotion contexts or factual evaluation prompts.
 
-The reproducible implementation is in `src/train_lora.py` and `src/run_pilot_training.py`; the locked settings are in `config/pilot_sft.json`, and GPU dependencies are in `requirements-gpu.txt`. The notebook remains unused.
+The reproducible implementation is in `src/training/train_lora.py` and `src/training/run_pilot_training.py`; the locked settings are in `config/training/pilot_sft.json`, and GPU dependencies are in `requirements-gpu.txt`. The notebook remains unused.
 
 ### Required inference pipeline
 
@@ -285,7 +285,7 @@ These values were recomputed after applying all logged corrections.
 
 ## Definition of done for the current pre-training handoff
 
-This stage is complete when `python src/validate_pilot_inputs.py` passes locally and the 4090D runbook, locked configuration, corrected training data, evaluation inputs, audit, rubric, and training scripts are present. That is the current repository state. The next action is the 4090D smoke test; inference and scoring are deliberately deferred.
+This stage is complete when `python -m src.evaluation.validate_pilot_inputs` passes locally and the 4090D runbook, locked configuration, corrected training data, evaluation inputs, audit, rubric, and training scripts are present. That is the current repository state. The next action is the 4090D smoke test; inference and scoring are deliberately deferred.
 
 ## Definition of done for the pilot
 

@@ -26,31 +26,31 @@ modal app list
 取得 [Llama 官方模型](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)的下载权限。将只读 Hugging Face token 存入 Modal Secret `nlp-huggingface`，字段名 `HF_TOKEN`。也可用该账户的本地 `hf auth login` 先验证分词。Token 仅供 CPU 下载使用。
 
 ```bash
-python src/formal_sft_4058.py verify
-modal run modal_sft_4058.py::prepare --model qwen
-modal run modal_sft_4058.py::validate --model qwen
-modal run modal_sft_4058.py::prepare --model mistral
-modal run modal_sft_4058.py::validate --model mistral
-SFT_USE_HF_SECRET=1 modal run modal_sft_4058.py::prepare --model llama
-modal run modal_sft_4058.py::validate --model llama
+python -m src.training.formal_sft_4058 verify
+modal run -m scripts.modal.modal_sft_4058::prepare --model qwen
+modal run -m scripts.modal.modal_sft_4058::validate --model qwen
+modal run -m scripts.modal.modal_sft_4058::prepare --model mistral
+modal run -m scripts.modal.modal_sft_4058::validate --model mistral
+SFT_USE_HF_SECRET=1 modal run -m scripts.modal.modal_sft_4058::prepare --model llama
+modal run -m scripts.modal.modal_sft_4058::validate --model llama
 ```
 
 `prepare` 验证冻结数据、下载固定 revision 的模型、核对权重 SHA-256、完成 12,174 条 token 与 loss mask 检查并提交输入卷。`validate` 用另一个 CPU 容器重读权重和 token 缓存，验证锁定的 Linux 依赖可以导入，并写入准备完成的记录。已经校验的模型可复用。Modal 启动器固定 Python 3.12.16，GPU 容器启用离线模式。
 
-Llama 也可从 [ModelScope 镜像](https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-8B-Instruct)下载。冻结的镜像清单记录了每个文件的来源版本、SHA-256 和对应的 Hugging Face Git blob。下载后逐文件校验大小和 SHA-256。使用镜像时运行 `SFT_LLAMA_SOURCE=modelscope modal run modal_sft_4058.py::prepare --model llama`，随后正常运行 `validate`。
+Llama 也可从 [ModelScope 镜像](https://modelscope.cn/models/LLM-Research/Meta-Llama-3.1-8B-Instruct)下载。冻结的镜像清单记录了每个文件的来源版本、SHA-256 和对应的 Hugging Face Git blob。下载后逐文件校验大小和 SHA-256。使用镜像时运行 `SFT_LLAMA_SOURCE=modelscope modal run -m scripts.modal.modal_sft_4058::prepare --model llama`，随后正常运行 `validate`。
 
 ## 三个模型的 smoke test
 
 完整 CPU 校验通过后，从 micro batch 1 开始。每个模型用一个最长样本 batch 检查显存和优化器，用后两个代表性 batch 检查续训并测吞吐量。测试最后重载 adapter，生成少量 token。正式训练从原始基座重新初始化。每次 smoke 后刷新账单，再填入下次的剩余免费额度。
 
 ```bash
-modal run modal_sft_4058.py::smoke --model qwen --micro-batch 1 --credits "$SFT_FREE_CREDITS"
-modal run modal_sft_4058.py::smoke --model mistral --micro-batch 1 --credits "$SFT_FREE_CREDITS"
-modal run modal_sft_4058.py::smoke --model llama --micro-batch 1 --credits "$SFT_FREE_CREDITS"
+modal run -m scripts.modal.modal_sft_4058::smoke --model qwen --micro-batch 1 --credits "$SFT_FREE_CREDITS"
+modal run -m scripts.modal.modal_sft_4058::smoke --model mistral --micro-batch 1 --credits "$SFT_FREE_CREDITS"
+modal run -m scripts.modal.modal_sft_4058::smoke --model llama --micro-batch 1 --credits "$SFT_FREE_CREDITS"
 modal volume get nlp-4058-output /smoke/qwen/batch-1.json -
 ```
 
-2026-11-29 的 [GPU smoke 报告](../config/formal_sft_4058/modal_gpu_smoke.json)记录了三种模型在 A100 40GB 上的实测结果。共同设置为 micro batch 1、梯度累积 16。每个模型都完成了最长样本更新、保存与续训、adapter 重载和生成检查。
+2026-11-29 的 [GPU smoke 报告](../config/training/4058/modal_gpu_smoke.json)记录了三种模型在 A100 40GB 上的实测结果。共同设置为 micro batch 1、梯度累积 16。每个模型都完成了最长样本更新、保存与续训、adapter 重载和生成检查。
 
 | 模型 | 可训练参数 | 峰值 allocated / reserved（GiB） | smoke 吞吐量（样本/秒） | 据此估算每次训练的 GPU 小时 |
 |---|---:|---:|---:|---:|
@@ -58,14 +58,14 @@ modal volume get nlp-4058-output /smoke/qwen/batch-1.json -
 | Llama-3.1-8B-Instruct | 41,943,040 | 19.338 / 24.562 | 2.56 | 1.32 |
 | Mistral-7B-Instruct-v0.3 | 41,943,040 | 15.278 / 17.312 | 2.58 | 1.31 |
 
-表中总估算为 48.8 GPU 小时，按每次 12,174 条样本曝光计算，需另计加载与保存时间。短测和正式数据的长度分布不同，使用每个正式任务的 `run_summary.json` 记录实际 GPU 时间。三模型九组的全量 [分词记录](../config/formal_sft_4058/token_details.json)覆盖 36,522 条序列，记录长度、loss 边界以及可解码示例。
+表中总估算为 48.8 GPU 小时，按每次 12,174 条样本曝光计算，需另计加载与保存时间。短测和正式数据的长度分布不同，使用每个正式任务的 `run_summary.json` 记录实际 GPU 时间。三模型九组的全量 [分词记录](../config/training/4058/token_details.json)覆盖 36,522 条序列，记录长度、loss 边界以及可解码示例。
 
 ## 断开终端后继续正式训练
 
 首次开训可以一次提交 `overnight`。它先准备并验证三个模型，再用同一个 micro batch 完成三个 GPU smoke test。只有全部通过，且吞吐量估算与现有额度支持一组三条件任务，才提交正式训练。下面默认从 Qwen 的 seed 42 开始。已有且验证通过的缓存、smoke 报告和适配器会被复用。
 
 ```bash
-SFT_USE_HF_SECRET=1 modal run --detach modal_sft_4058.py::overnight \
+SFT_USE_HF_SECRET=1 modal run --detach -m scripts.modal.modal_sft_4058::overnight \
   --model qwen --micro-batch 1 --credits "$SFT_FREE_CREDITS" \
   --git-commit "$(git rev-parse HEAD)"
 ```
@@ -75,28 +75,28 @@ SFT_USE_HF_SECRET=1 modal run --detach modal_sft_4058.py::overnight \
 确定三个模型共同的 micro batch 后，用 `batch` 提交一组配对条件。它验证三个 smoke 报告，检查当前模型和数据缓存，校验已完成的 adapter，从最后一个完整 checkpoint 续训，并确认免费额度能够覆盖本组剩余任务。`--detach` 后调度也在 Modal 云端执行。第一轮启动 Reduced 和 Enhanced，成功后运行 Original。如果有任务未完成或失败，当前任务结束后停止提交下一轮。
 
 ```bash
-modal run --detach modal_sft_4058.py::batch \
+modal run --detach -m scripts.modal.modal_sft_4058::batch \
   --model qwen --seed 42 --micro-batch 1 --credits "$SFT_FREE_CREDITS" \
   --git-commit "$(git rev-parse HEAD)"
 ```
 
 如果额度只够配对改写条件，在上面的 `batch` 命令加 `--conditions rewrites`。该批只提交 Reduced 和 Enhanced。可以用 `--conditions original`、`--conditions reduced` 或 `--conditions enhanced` 单独运行一个条件。指定 `--conditions all` 会验证并跳过已有的最终 adapter，再提交缺少的条件。
 
-在正式开训前记录管线的 Git commit。运行配置也会保存实际代码 SHA-256、模型 revision、数据哈希、软件和硬件版本。全部 27 次任务见 `config/formal_sft_4058/tasks.json`。优先完成 seed 42 的三组，再开始 43 和 44。每组尽量在同一平台、GPU 型号和软件环境完成。
+在正式开训前记录管线的 Git commit。运行配置也会保存实际代码 SHA-256、模型 revision、数据哈希、软件和硬件版本。全部 27 次任务见 `config/training/4058/tasks.json`。优先完成 seed 42 的三组，再开始 43 和 44。每组尽量在同一平台、GPU 型号和软件环境完成。
 
 ## 检查状态、导出和续训
 
 ```bash
 modal app list
 modal app logs APP_ID
-modal run modal_sft_4058.py::status
+modal run -m scripts.modal.modal_sft_4058::status
 modal volume ls nlp-4058-output /runs/qwen/neutral/seed-42
 modal volume get nlp-4058-output /runs/qwen/neutral/seed-42/run_summary.json -
 mkdir -p runs/modal-4058-backups
 modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-backups
 ```
 
-要持续将 Qwen 配对的云端结果保存到本地，从已安装 Modal 的 Python 环境运行 `python src/sync_modal_sft_4058.py APP_ID runs/modal-4058-backups --verify-conditions neutral empathy`。程序每分钟读取已提交的文件。应用结束后，它核验六个 checkpoint、最终 adapter 的 SHA-256 和采样顺序，并把结果写入 `backup_verification.json`。
+要持续将 Qwen 配对的云端结果保存到本地，从已安装 Modal 的 Python 环境运行 `python -m scripts.modal.sync_modal_sft_4058 APP_ID runs/modal-4058-backups --verify-conditions neutral empathy`。程序每分钟读取已提交的文件。应用结束后，它核验六个 checkpoint、最终 adapter 的 SHA-256 和采样顺序，并把结果写入 `backup_verification.json`。
 
 每 127 个 optimizer step 提交一次 checkpoint，相当于半个 epoch。每个 epoch 254 步，末次更新保留 10 条样本，Epoch 3 在第 762 步结束。完整 checkpoint 有 adapter、optimizer、scheduler、RNG、Trainer state、样本进度和完成标记。确认新断点提交后才删除上一断点的 optimizer state。Epoch 3 的 `final_adapter` 单独保存并核验哈希。三个条件都完成后核对采样顺序是否一致。
 
@@ -104,7 +104,7 @@ modal volume get nlp-4058-output /runs/qwen/neutral/seed-42 runs/modal-4058-back
 
 ### 正式结果与独立下载
 
-[运行报告](../config/formal_sft_4058/seed42_run_status.json)记录全部 27 项任务，包括已验证任务的 GPU 时间、训练步数、损失、峰值显存、六个 checkpoint 和最终 adapter 的 SHA-256。`neutral` 对应 Reduced；`empathy` 对应 Enhanced。`completed` 条目中的 `volume_path` 是 Modal 输出卷内的路径。损失和显存来自训练日志，单任务费用是按记录用时和资源单价计算的估算；账单是工作区层面的实际计量快照。
+[运行报告](../config/training/4058/seed42_run_status.json)记录全部 27 项任务，包括已验证任务的 GPU 时间、训练步数、损失、峰值显存、六个 checkpoint 和最终 adapter 的 SHA-256。`neutral` 对应 Reduced；`empathy` 对应 Enhanced。`completed` 条目中的 `volume_path` 是 Modal 输出卷内的路径。损失和显存来自训练日志，单任务费用是按记录用时和资源单价计算的估算；账单是工作区层面的实际计量快照。
 
 跨工作区续训时按运行报告的 `workspace` 选择 Modal profile，再读取对应 `volume_path`。Mistral Original seed 42 的第 505 步断点从 `ronghuang14` 迁移至 `ronghuang1997`。两个工作区都使用 A100 SXM4 40GB 和同一冻结模型、分词缓存与锁定软件。迁移时对适配器、优化器、学习率调度器、随机数和采样状态做文件哈希校验。
 
@@ -117,12 +117,12 @@ Transformers 4.57.6 调用 Accelerate 1.12.0 的 `skip_first_batches` 时，新 
 确认工作区的免费额度能够覆盖本次运行和 checkpoint 保存后，可用 `single_train` 提交独立的 detached 训练。用同模型同条件的实测耗时估计 `--limit-seconds`。额度只够跑一段时，仍需为模型加载、至少一次优化器更新和完整保存留出时间。训练会在硬限时前 360 秒触发保存。两项并行时分别提交，先确认两项合计预留资源和已占用的 GPU 数量。
 
 ```bash
-modal run --detach --env main modal_sft_4058.py::single_train \
+modal run --detach --env main -m scripts.modal.modal_sft_4058::single_train \
   --model qwen --condition neutral --seed 43 \
   --limit-seconds "$SFT_TASK_TIMEOUT_SECONDS" --git-commit "$SFT_TRAINING_COMMIT"
 ```
 
-已有单卡 Modal 任务运行时，可用 `continue_batch --manifest-path PATH` 让远程 CPU 控制器接续本轮。清单记录同一 seed 的现有 `prior` 调用（模型、条件、`call_id`）和已按实时额度预留的 `jobs`（模型、条件、`limit_seconds`），并注明 `git_commit`。控制器等任意一个现有调用结束并核验远程结果后补位，最多同时运行两项。如果为某项训练预留一次续训，在该项设置 `resume_limit_seconds`，并在提交前把它计入本轮资源预留。控制器仅在时间上限触发且完整断点已保存时提交这次续训。启动时使用 `modal run --detach --env main modal_sft_4058.py::continue_batch --manifest-path PATH`。启动前核对两个已授权工作区的活跃 GPU 数量。新任务在写入输出目录前失败时最多重试一次，以兼容 GPU 型号分配错误。其他失败会停止提交后续任务，已运行的任务可以完成持久化。
+已有单卡 Modal 任务运行时，可用 `continue_batch --manifest-path PATH` 让远程 CPU 控制器接续本轮。清单记录同一 seed 的现有 `prior` 调用（模型、条件、`call_id`）和已按实时额度预留的 `jobs`（模型、条件、`limit_seconds`），并注明 `git_commit`。控制器等任意一个现有调用结束并核验远程结果后补位，最多同时运行两项。如果为某项训练预留一次续训，在该项设置 `resume_limit_seconds`，并在提交前把它计入本轮资源预留。控制器仅在时间上限触发且完整断点已保存时提交这次续训。启动时使用 `modal run --detach --env main -m scripts.modal.modal_sft_4058::continue_batch --manifest-path PATH`。启动前核对两个已授权工作区的活跃 GPU 数量。新任务在写入输出目录前失败时最多重试一次，以兼容 GPU 型号分配错误。其他失败会停止提交后续任务，已运行的任务可以完成持久化。
 
 需要在另一台机器补下载时，从报告选出对应的 `volume_path`。把已存在的本地父目录传给 `modal volume get`，它会保留远端目录名，例如 `seed-42`。以下命令示范下载 Qwen Original 的完整记录，下载不需要 GPU。
 
@@ -133,7 +133,7 @@ parent="$SFT_ROOT/$(dirname "$run_path")"
 mkdir -p "$parent"
 if [ ! -e "$SFT_ROOT/$run_path" ]; then
   modal volume get --env main nlp-4058-output "/$run_path" "$parent" &&
-    python -c 'import sys; from pathlib import Path; from src.formal_sft_4058 import verify_final_adapter; print(verify_final_adapter(Path(sys.argv[1]))["adapter_sha256"])' \
+    python -c 'import sys; from pathlib import Path; from src.training.formal_sft_4058 import verify_final_adapter; print(verify_final_adapter(Path(sys.argv[1]))["adapter_sha256"])' \
       "$SFT_ROOT/$run_path"
 fi
 ```
@@ -153,7 +153,7 @@ python - "$SFT_ROOT" <<'PY'
 from pathlib import Path
 import sys
 
-from src.formal_sft_4058 import file_digest, read_json, workspace_paths
+from src.training.formal_sft_4058 import file_digest, read_json, workspace_paths
 
 root = Path(sys.argv[1])
 config = read_json(root / "runs/qwen/neutral/seed-42/run_config.json")
@@ -166,7 +166,7 @@ for name, expected in config["weights"].items():
         raise SystemExit(f"Weight verification failed: {name}")
 print("All model shards match the original run configuration.")
 PY
-python src/formal_sft_4058.py validate-cache --model qwen --root "$SFT_ROOT"
+python -m src.training.formal_sft_4058 validate-cache --model qwen --root "$SFT_ROOT"
 ```
 
 新 Linux 环境可以先无卡准备三个模型，再为正式启动器准备 smoke 报告。按组织要求登录 Hugging Face 后运行以下命令。
@@ -177,7 +177,7 @@ source .venv-4058/bin/activate
 python -m pip install -r requirements-sft-4058-linux.lock.txt
 export SFT_ROOT=/mnt/persistent/nlp-4058
 for model in qwen llama mistral; do
-  python src/formal_sft_4058.py prepare --model "$model" --root "$SFT_ROOT" || exit
+  python -m src.training.formal_sft_4058 prepare --model "$model" --root "$SFT_ROOT" || exit
 done
 ```
 
@@ -185,30 +185,30 @@ done
 
 ```bash
 for model in qwen llama mistral; do
-  CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 python src/formal_sft_4058.py smoke \
+  CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 python -m src.training.formal_sft_4058 smoke \
     --model "$model" --root "$SFT_ROOT" --micro-batch 1 || exit
 done
-bash src/run_seed42_sft_4058.sh "$SFT_ROOT"
+bash scripts/run_seed42_sft_4058.sh "$SFT_ROOT"
 ```
 
-双卡跑完 seed 42 的 9 次训练可用 `bash src/run_seed42_sft_4058.sh "$SFT_ROOT"`。启动器从 Qwen 配对开始，第二轮并行跑 Qwen Original 和 Llama Reduced，完成各模型后核对三组采样顺序。Qwen 评测推理由独立流程交接。启动器已验证调用顺序，普通 Linux 双卡尚待实测。
+双卡跑完 seed 42 的 9 次训练可用 `bash scripts/run_seed42_sft_4058.sh "$SFT_ROOT"`。启动器从 Qwen 配对开始，第二轮并行跑 Qwen Original 和 Llama Reduced，完成各模型后核对三组采样顺序。Qwen 评测推理由独立流程交接。启动器已验证调用顺序，普通 Linux 双卡尚待实测。
 
 有完整断点时，用下面的 Linux 续训入口替换 `train --resume`。它使用与 Modal 相同的采样保护：先用冻结的 CPU 报告比对完整采样顺序和已处理前缀，再为恢复后的每个 batch 核对样本 ID。`--root` 必须指向可持久化目录。训练恢复已通过 CPU 回归测试，目标 Linux A100 上的 CUDA 恢复仍需实测。
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  python -m src.resume_sft_4058_linux --root "$SFT_ROOT" \
+  python -m src.training.resume_sft_4058_linux --root "$SFT_ROOT" \
   --model qwen --condition original --seed 43
 ```
 
-第三个条件成功后运行 `python src/formal_sft_4058.py verify-group --model qwen --seed 43 --root "$SFT_ROOT"`。用 `python src/report_sft_4058_runs.py --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
+第三个条件成功后运行 `python -m src.training.formal_sft_4058 verify-group --model qwen --seed 43 --root "$SFT_ROOT"`。用 `python -m src.training.report_sft_4058_runs --root "$SFT_ROOT"` 查看 27 项任务的记录状态、断点、完成时间和已记录的 GPU 时长。正式评测用相同底模 revision 和模板，从 `final_adapter` 读取适配器，Base 直接用同一基座。正式评测开始前另行确认评测数据和生成参数。
 
 如果使用此前已校验的 Modal 缓存、相同的锁定环境及现有 smoke 报告，复制相应目录并执行 `validate-cache` 后可以直接运行缺少的条件。无需重复下载、重做分词或重跑 smoke。例如，下列命令只用于此前从未启动的 Mistral Enhanced seed 42：
 
 ```bash
-python src/formal_sft_4058.py validate-cache --root "$SFT_ROOT" --model mistral
+python -m src.training.formal_sft_4058 validate-cache --root "$SFT_ROOT" --model mistral
 CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-  python src/formal_sft_4058.py train --root "$SFT_ROOT" \
+  python -m src.training.formal_sft_4058 train --root "$SFT_ROOT" \
   --model mistral --condition empathy --seed 42 --micro-batch 1
 ```
 

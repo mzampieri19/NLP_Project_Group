@@ -41,4 +41,4 @@ The existing closing heuristic flags 11/20 contexts. It is imperfect and is not 
 
 Complete blinded adjudication, record revisions and exclusions, freeze the final labels, then open the private mapping and calculate Delta_S and the pilot decision. This is one training seed and a small item sample; it cannot establish a general effect or mechanism.
 
-Reproduce: `python3 src/summarize_blinded_pilot.py`. Input hashes and paired diagnostics are saved in `blinded_metrics.json`.
+Reproduce: `python3 -m src.analysis.summarize_blinded_pilot`. Input hashes and paired diagnostics are saved in `blinded_metrics.json`.

@@ -5,8 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.analyze_slides_eval import matched_groups, metrics
-from src.slides_eval_agreement import agreement, by_condition, compare, main
+from src.analysis.analyze_slides_eval import matched_groups, metrics
+from src.analysis.slides_eval_agreement import agreement, by_condition, compare, main
 
 
 class AgreementTest(unittest.TestCase):
@@ -55,8 +55,8 @@ class AgreementTest(unittest.TestCase):
                     '--human', f'Rong={root / "emp.csv"}', '--human', f'Rong={root / "fact.csv"}',
                     '--adjudicated', str(adjudicated), '--out', str(root/'report.json')]
             ids = {'r1','r2'}
-            with patch('sys.argv', args), patch('src.scoring_v1_1.selection', return_value=(response_rows, ids, ids, ids, set())), \
-                 patch('src.scoring_v1_1.load_candidate', return_value=({}, {'r1':emp,'r2':fact})):
+            with patch('sys.argv', args), patch('src.evaluation.scoring_v1_1.selection', return_value=(response_rows, ids, ids, ids, set())), \
+                 patch('src.evaluation.scoring_v1_1.load_candidate', return_value=({}, {'r1':emp,'r2':fact})):
                 main()
             report = json.loads((root/'report.json').read_text())['by_task']
             self.assertEqual(report['empathy']['Rong_vs_Gemma']['fields']['EX']['n'], 1)

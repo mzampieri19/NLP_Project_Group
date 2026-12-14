@@ -49,7 +49,7 @@ You turn 200 real supporter responses from ESConv into two versions each: **Cont
 ## 3. Phase 1: Select the 200 responses
 
 ```
-python3 src/select_turns.py --esconv ESConv.json --out work
+python3 -m src.data.select_turns --esconv ESConv.json --out work
 ```
 
 **What it does:**
@@ -71,7 +71,7 @@ Work on the first 10 pairs only, until the prompts are good enough.
 1. **Generate 10 pairs:**
 
 ```
-python3 src/generate_pairs.py --work work --config gen_config.json --limit 10
+python3 -m src.data.generate_pairs --work work --config gen_config.json --limit 10
 ```
 
 Each pair is two **independent** requests: the Control prompt and the EV prompt each get the common instructions plus their own condition instruction. The Control output is never fed into the EV request. The prompt text is at the top of `generate_pairs.py`.
@@ -79,7 +79,7 @@ Each pair is two **independent** requests: the Control prompt and the EV prompt 
 2. **Build the review sheet:**
 
 ```
-python3 src/check_pairs.py --work work
+python3 -m src.data.check_pairs --work work
 ```
 
 Open `work/review_sheet.csv` in Google Sheets. Read each row: the original, Control, and EV, with the context and the `new_words` columns.
@@ -94,7 +94,7 @@ Open `work/review_sheet.csv` in Google Sheets. Read each row: the original, Cont
 Some responses cannot be used no matter how good the prompt is, for example a logistics message with no feeling to acknowledge, or a response that is mostly validation already. Replace them:
 
 ```
-python3 src/select_turns.py --esconv ESConv.json --out work --exclude_ids pair_005 pair_008
+python3 -m src.data.select_turns --esconv ESConv.json --out work --exclude_ids pair_005 pair_008
 ```
 
 Use the same ESConv file (and `--train_ids` if you used it before). This drops those IDs and swaps in new responses **at the same list positions**, from conversations not already used, with new IDs (`pair_201` and up). It backs up the old selection as `selected_turns.before_replace.jsonl` and records the swaps in `selection_info.json`. Skim the new rows: they should have real content to rewrite.
@@ -104,7 +104,7 @@ Then send Harini the updated `work/conversation_ids_to_exclude.json`. Send it on
 ## 6. Phase 4: Generate the rest
 
 ```
-python3 src/generate_pairs.py --work work --config gen_config.json
+python3 -m src.data.generate_pairs --work work --config gen_config.json
 ```
 
 No `--limit`. The log's first lines show how many calls it will make now (roughly 2 times the examples not yet done). While it runs, watch the log (also saved to `work/generate.log`):
@@ -129,7 +129,7 @@ grep -v '"example_id": "pair_042", "condition": "ev"' work/raw_outputs.jsonl > /
 ## 7. Phase 5: Check and review all 200
 
 ```
-python3 src/check_pairs.py --work work
+python3 -m src.data.check_pairs --work work
 ```
 
 Write down the two summary lines: the flag counts, and the average EV-minus-Control length gap. Both go in the writeup. Do not pad responses to close the gap; report it.
@@ -186,7 +186,7 @@ example_id,field,corrected_text,reason,corrected_by
 **Pre-check:**
 
 ```
-python3 src/verify_export.py --work work --corrections corrections.csv
+python3 -m src.data.verify_export --work work --corrections corrections.csv
 ```
 
 It should say `No problems found.` It catches unknown IDs, wrong field names, empty text, an edit identical to the generated text, duplicate rows, missing reasons, and garbled characters.
@@ -194,7 +194,7 @@ It should say `No problems found.` It catches unknown IDs, wrong field names, em
 **Finalize** (always pass `--out`, so the file lands where you verify it):
 
 ```
-python3 src/finalize_pairs.py --work work --corrections corrections.csv --out work/pilot_pairs.jsonl
+python3 -m src.data.finalize_pairs --work work --corrections corrections.csv --out work/pilot_pairs.jsonl
 ```
 
 This keeps the generated outputs in `work/pilot_pairs_original.jsonl`, writes `work/change_log.csv`, and exports the final file. It stops on duplicate IDs or empty outputs.
@@ -202,7 +202,7 @@ This keeps the generated outputs in `work/pilot_pairs_original.jsonl`, writes `w
 **Verify the export:**
 
 ```
-python3 src/verify_export.py --work work --final work/pilot_pairs.jsonl --expect 200
+python3 -m src.data.verify_export --work work --final work/pilot_pairs.jsonl --expect 200
 ```
 
 It should say `Export looks valid.` and print numbers for the writeup: mean words for original, Control, and EV; the EV-minus-Control gap; and how many replies you hand-edited. Write them down.

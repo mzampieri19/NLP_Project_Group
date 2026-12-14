@@ -22,5 +22,5 @@ Changes from v2.0:
   independent; the teacher never sees the Neutral output).
 
 Validation: Sol (reasoning effort medium) on the 10 pilot contexts, blind-scored by Nikhil
-with per-context applicability labels (`src/prompt_pilot_sheet.py`); pair_001 excluded from
+with per-context applicability labels (`src/data/prompt_pilot_sheet.py`); pair_001 excluded from
 the comparison.

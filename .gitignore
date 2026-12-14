@@ -34,7 +34,7 @@ data/raw/
 .ruff_cache/
 
 # Data
-data/
+/data/
 runs/
 work/answers.csv
 
@@ -58,3 +58,9 @@ WORK/
 
 # Completed human rating sheets contain source text and model outputs; keep them private
 evaluation/Human_Blind_Evaluation_v1.0-final/
+
+# Course report and its original delivery archive
+/report/Group15_Report.pdf
+/report/report.pdf
+/report/report.tex
+/GitHub_README_update*.zip

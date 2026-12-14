@@ -20,7 +20,7 @@ python3 -m venv .venv-gpu
 source .venv-gpu/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements-gpu.txt
-python src/validate_pilot_inputs.py
+python -m src.evaluation.validate_pilot_inputs
 ```
 
 The final command must end with `PRE-TRAINING INPUT VALIDATION PASSED` before any GPU run.
@@ -30,7 +30,7 @@ The final command must end with `PRE-TRAINING INPUT VALIDATION PASSED` before an
 This trains one step for each condition on four examples and verifies model loading, tokenization, masking, QLoRA attachment, CUDA memory, and artifact saving:
 
 ```bash
-python src/run_pilot_training.py --smoke --run-root runs/smoke-4090d
+python -m src.training.run_pilot_training --smoke --run-root runs/smoke-4090d
 ```
 
 Confirm that both directories contain `run_summary.json`, `run_config.json`, `environment.json`, `token_lengths.jsonl`, and `final_adapter/`, and that `truncated_examples` is zero.
@@ -40,7 +40,7 @@ Confirm that both directories contain `run_summary.json`, `run_config.json`, `en
 Only after the smoke test succeeds:
 
 ```bash
-python src/run_pilot_training.py --run-root runs/week5-4090d
+python -m src.training.run_pilot_training --run-root runs/week5-4090d
 ```
 
 Expected adapters:

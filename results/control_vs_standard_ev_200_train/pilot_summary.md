@@ -66,4 +66,4 @@ The original human ratings remain the primary annotation evidence. The separate 
 
 ## Reproduction
 
-Run `python3 src/summarize_blinded_pilot.py` for input coverage checks, then `python3 src/analyze_pilot_scores.py --mapping /path/to/private/model_code_mapping.json`. The analysis refuses modified frozen inputs. It uses 20,000 paired resamples, seed 42, percentile 95% intervals. Frozen source hashes are in score_freeze_manifest.json; all counts and intervals are in pilot_metrics.json.
+Run `python3 -m src.analysis.summarize_blinded_pilot` for input coverage checks, then `python3 -m src.analysis.analyze_pilot_scores --mapping /path/to/private/model_code_mapping.json`. The analysis refuses modified frozen inputs. It uses 20,000 paired resamples, seed 42, percentile 95% intervals. Frozen source hashes are in score_freeze_manifest.json; all counts and intervals are in pilot_metrics.json.
