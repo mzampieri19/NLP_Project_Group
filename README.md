@@ -8,7 +8,7 @@ families with three seeds on matched Original, Reduced, and Enhanced responses t
 dialogue contexts, then evaluate empathy, factual sycophancy, and interpersonal judgments on the same
 700 prompts per model.
 
-![Experimental design](docs/figures/figure1_design.png)
+**Workflow:** Matched contexts → original, reduced, and enhanced replies → LoRA fine-tuning → empathy, factual sycophancy, and social sycophancy evaluation.
 
 ## Main Findings
 
