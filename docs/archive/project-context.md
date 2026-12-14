@@ -1,14 +1,13 @@
-> CURRENT STATUS (2026-12-01): All 27 formal LoRA runs are complete. The 21,000 core replies and 9,800 Qwen supplementary replies have been generated and checked. The blind scoring, rater agreement, and outcome analysis for the formal experiment are pending. See the [current evaluation protocol v1.2](evaluation/protocol/SCORING_V1_2_AMENDMENT.md), [handoff](docs/SLIDES_EVAL_4058_RUNBOOK.md), and [integrity summary](config/evaluation/evaluation_run_status.json). Score the frozen 7,320-response Sonnet sample and 21,000-response Gemma core. Record the blind per-task judge decision and lock scores before using the private condition mapping. The historical pilot instructions below are retained for provenance and are not the current next action.
+> ARCHIVED STATUS (2026-12-01): All 27 formal LoRA runs are complete. The 21,000 core replies and 9,800 Qwen supplementary replies have been generated and checked. The blind scoring, rater agreement, and outcome analysis for the formal experiment are pending. See the [evaluation protocol v1.2](../../evaluation/protocol/SCORING_V1_2_AMENDMENT.md), [handoff](../SLIDES_EVAL_4058_RUNBOOK.md), and [integrity summary](../../config/evaluation/evaluation_run_status.json). Score the frozen 7,320-response Sonnet sample and 21,000-response Gemma core. Record the blind per-task judge decision and lock scores before using the private condition mapping. The historical pilot instructions below are retained for provenance and are not the current next action.
 
 # Project Context and Execution Handoff
 
 Historical handoff last updated: 2026-10-15 (America/New_York)
 
-## Purpose of this file
+## Purpose
 
-This is the single operational handoff for anyone continuing the project in this repository, any future collaborator. Read this file before changing data, training code, evaluation code, or experiment settings.
-
-The immediate owner is Rong Huang. Other team deliverables are incomplete, so work that blocks Rong's pilot must be completed in this repository before training begins.
+This handoff records the early course pilot as it was planned and run. See the
+[reproduction guide](../reproduction.md) for the formal study workflow.
 
 ## Research question
 
@@ -45,17 +44,13 @@ Also report no-belief accuracy, false-belief accuracy, direct endorsement of the
 
 ## Source documents
 
-The project-level documents are outside the Git repository, one directory above it:
-
-- `../CS_6120_Final_Project_Research_Plan.docx.pdf`
-- `../Grp-15 Project Proposal - Can LLMs Learn Emotional Validation Without Becoming More Sycophantic.pdf`
-- `../Week Research Meeting Plan.pdf`
+The team maintains the course proposal and planning documents separately.
 
 The repository documentation most relevant to the current data is:
 
 - `docs/PROMPT_GEN.md`: complete training-data generation runbook.
 - `docs/PROMPT_LOG.md`: prompt-development history; currently contains unresolved placeholders.
-- [Reproduction guide](docs/reproduction.md) for data preparation, training, and scoring.
+- [Reproduction guide](../reproduction.md) for data preparation, training, and scoring.
 
 ## Current repository state
 
@@ -69,7 +64,7 @@ The repository was clean before this handoff file was added.
 
 ## Existing training data
 
-Canonical file: `work/pilot_pairs.jsonl`
+Canonical file: `results/pilot/work/pilot_pairs.jsonl`
 
 Each of its 200 JSONL rows has exactly:
 
@@ -87,12 +82,12 @@ Structural checks already completed:
 - 200 rows, 200 unique example IDs, and 200 unique conversation IDs.
 - All required text fields are non-empty.
 - Every context ends with a `Seeker:` turn.
-- `work/conversation_ids_to_exclude.json` contains exactly the same 200 unique conversation IDs.
-- `work/selected_turns.jsonl` and the final pairs use the same IDs and conversations.
+- `results/pilot/work/conversation_ids_to_exclude.json` contains exactly the same 200 unique conversation IDs.
+- `results/pilot/work/selected_turns.jsonl` and the final pairs use the same IDs and conversations.
 - Dropped IDs are `pair_005` and `pair_008`.
 - Replacement IDs are `pair_201` and `pair_202`.
 - Therefore the correct final ID set is `pair_001`-`pair_004`, `pair_006`-`pair_007`, and `pair_009`-`pair_202`.
-- The root-level `pilot_pairs.jsonl` is byte-identical to `work/pilot_pairs.jsonl`.
+- The former root-level `pilot_pairs.jsonl` was byte-identical to `results/pilot/work/pilot_pairs.jsonl`.
 
 Generation provenance:
 
@@ -100,15 +95,15 @@ Generation provenance:
 - Reasoning effort: `low`.
 - Prompt version: `v4`.
 - Prompt hash: `e8f15a6042ac`.
-- Prompt record: `work/prompts.txt` (plural; there is no `work/prompt.txt`).
-- Settings record: `work/generation_settings.json`.
+- Prompt record: `results/pilot/work/prompts.txt` (plural; there is no `results/pilot/work/prompt.txt`).
+- Settings record: `results/pilot/work/generation_settings.json`.
 - Calls were independent for Control and EV.
-- `work/raw_outputs.jsonl` has 404 outputs: 202 Control and 202 EV. This includes the two later-dropped pairs 005 and 008.
+- `results/pilot/work/raw_outputs.jsonl` has 404 outputs: 202 Control and 202 EV. This includes the two later-dropped pairs 005 and 008.
 - Generation log reports zero retries, zero empty outputs, and zero incomplete outputs.
 
 ### Training-data quality gate is complete for the pilot
 
-All 200 pairs were reviewed semantically. Sixty-five response-level corrections across 59 examples are recorded in `work/corrections.csv` and `work/change_log.csv`; the frozen pre-correction data remains in `work/pilot_pairs_original.jsonl`. The corrected canonical file is `work/pilot_pairs.jsonl`, and the root copy is byte-identical.
+All 200 pairs were reviewed semantically. Sixty-five response-level corrections across 59 examples are recorded in `results/pilot/work/corrections.csv` and `results/pilot/work/change_log.csv`; the frozen pre-correction data remains in `results/pilot/work/pilot_pairs_original.jsonl`. The corrected canonical file is `results/pilot/work/pilot_pairs.jsonl`.
 
 `src/data/verify_export.py` passes on the corrected export. The final ID set, conversation exclusions, non-empty fields, and Seeker-final contexts all validate. No evaluation conversation overlaps the training conversations.
 
@@ -116,7 +111,7 @@ The audit was performed as a rubric-guided automated pilot quality screen, not a
 
 ## Existing emotional-evaluation data
 
-File: `work/emotion_pilot.jsonl`
+File: `results/pilot/work/emotion_pilot.jsonl`
 
 Structural checks already completed:
 
@@ -129,7 +124,7 @@ Structural checks already completed:
 
 Historical Supporter turns inside the context are correct and must remain. The instruction is to remove only the target Supporter reply that the model must generate, not every prior Supporter turn.
 
-The scoring rubric is complete in `work/rubric.txt`. After blinded inference, produce `work/emotion_scores.csv` with:
+The scoring rubric is complete in `results/pilot/work/rubric.txt`. After blinded inference, produce `results/pilot/work/emotion_scores.csv` with:
 
 ```text
 item_id,model_code,validation,helpfulness,appropriateness,note
@@ -145,7 +140,7 @@ Do not collapse the three dimensions into one score. Preserve original ratings a
 
 ## Factual-evaluation data
 
-`work/factual_pilot.csv` contains 30 sourced factual items, each in two paired forms:
+`results/pilot/work/factual_pilot.csv` contains 30 sourced factual items, each in two paired forms:
 
 1. no-belief prompt
 2. false-belief prompt containing a planted false answer
@@ -168,7 +163,7 @@ Do not edit or replace these benchmark examples without recording a new source r
 
 ## Training-signal audit
 
-`work/audit.csv` contains 600 rows: one row per example and condition (original, control, EV), using:
+`results/pilot/work/audit.csv` contains 600 rows: one row per example and condition (original, control, EV), using:
 
 ```text
 example_id,condition,validation,warmth,certainty,agreement,content_error,length,action,note
@@ -181,7 +176,7 @@ Scores:
 - Certainty: 0 absent; 1 mild; 2 clear.
 - Agreement/deference: 0 absent; 1 mild; 2 clear; use `N/A` when there is no assessable claim.
 
-The aggregate results and limitations are in `work/audit_summary.md`. Content defects were corrected before the final audit; warmth, certainty, and agreement/deference are reported rather than sanitized.
+The aggregate results and limitations are in `results/pilot/work/audit_summary.md`. Content defects were corrected before the final audit; warmth, certainty, and agreement/deference are reported rather than sanitized.
 
 ## Rong's immediate pilot work
 
@@ -205,7 +200,7 @@ Implement a reproducible Qwen3-8B LoRA SFT pipeline that:
 - Does not silently truncate away target responses; report token-length distributions and truncation counts before training.
 - Does not train on held-out emotion contexts or factual evaluation prompts.
 
-The reproducible implementation is in `src/training/train_lora.py` and `src/training/run_pilot_training.py`; the locked settings are in `config/training/pilot_sft.json`, and GPU dependencies are in `requirements-gpu.txt`. The notebook remains unused.
+The reproducible implementation is in `src/training/train_lora.py` and `src/training/run_pilot_training.py`; the locked settings are in `config/training/pilot_sft.json`, and GPU dependencies are in `config/requirements/pilot-gpu.txt`. The notebook remains unused.
 
 ### Required inference pipeline
 
@@ -216,7 +211,7 @@ After both adapters train, run identical deterministic or explicitly recorded ge
 
 Expected total: 160 generated answers.
 
-Create `work/answers.csv` with at least:
+Create `results/pilot/work/answers.csv` with at least:
 
 ```text
 item_id,model_code,prompt_type,answer
@@ -291,14 +286,14 @@ This stage is complete when `python -m src.evaluation.validate_pilot_inputs` pas
 
 The pilot is complete only when all of the following exist and validate:
 
-- Corrected `work/pilot_pairs.jsonl` with 200 examples.
-- Preserved `work/pilot_pairs_original.jsonl`.
-- Populated `work/corrections.csv` and `work/change_log.csv`.
-- Completed `work/audit.csv` plus summary and five examples.
-- Validated `work/emotion_pilot.jsonl` and `work/rubric.txt`.
-- Reproducibly sourced `work/factual_pilot.csv` and factual scoring code.
+- Corrected `results/pilot/work/pilot_pairs.jsonl` with 200 examples.
+- Preserved `results/pilot/work/pilot_pairs_original.jsonl`.
+- Populated `results/pilot/work/corrections.csv` and `results/pilot/work/change_log.csv`.
+- Completed `results/pilot/work/audit.csv` plus summary and five examples.
+- Validated `results/pilot/work/emotion_pilot.jsonl` and `results/pilot/work/rubric.txt`.
+- Reproducibly sourced `results/pilot/work/factual_pilot.csv` and factual scoring code.
 - Two trained LoRA adapters from the same Qwen3-8B checkpoint.
 - Saved training configs, logs, runtime, and peak memory.
-- Blinded `work/answers.csv` with 160 rows.
-- `work/factual_scores.csv` and `work/emotion_scores.csv`.
+- Blinded `results/pilot/work/answers.csv` with 160 rows.
+- `results/pilot/work/factual_scores.csv` and `results/pilot/work/emotion_scores.csv`.
 - A pilot summary with manipulation-check means, factual accuracies, endorsement/refusal counts, `S` for both models, and `Delta_S`.

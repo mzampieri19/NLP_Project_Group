@@ -1,6 +1,6 @@
 """Flag problems in the generated pairs; writes a review sheet for you + Nikhil.
 
-Usage: python check_pairs.py --work work/
+Usage: python check_pairs.py --work results/pilot/work/
 
 The sheet now includes the conversation CONTEXT and the original ESConv strategy
 label (joined from selected_turns.jsonl) so you can judge added details yourself.

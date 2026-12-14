@@ -13,7 +13,7 @@ help: ## Show this help
 setup: ## Create a local venv, install dev dependencies into it, and install git hooks
 	python3 -m venv $(VENV)
 	$(BIN)/pip install --upgrade pip
-	$(BIN)/pip install -r requirements-dev.txt
+	$(BIN)/pip install -r config/requirements/dev.txt
 	$(BIN)/pre-commit install -c $(PRE_COMMIT_CONFIG) --hook-type pre-commit --hook-type commit-msg
 
 lint: ## Run ruff + nbqa checks (no fixes)
@@ -37,19 +37,19 @@ commit: ## Interactively build a Conventional Commit message
 ### Pipeline
 
 select-pairs:
-	python3 -m src.data.select_turns --esconv data/ESConv.json --out work
+	python3 -m src.data.select_turns --esconv data/ESConv.json --out results/pilot/work
 
 generate-pairs-10:
-	python3 -m src.data.generate_pairs --work work --config config/data/pilot_rewrite.json --limit 10
+	python3 -m src.data.generate_pairs --work results/pilot/work --config config/data/pilot_rewrite.json --limit 10
 
 generate-pairs-all:
-	python3 -m src.data.generate_pairs --work work --config config/data/pilot_rewrite.json
+	python3 -m src.data.generate_pairs --work results/pilot/work --config config/data/pilot_rewrite.json
 
 check-pairs:
-	python3 -m src.data.check_pairs --work work
+	python3 -m src.data.check_pairs --work results/pilot/work
 
 finalize-pairs:
-	python3 -m src.data.finalize_pairs --work work
+	python3 -m src.data.finalize_pairs --work results/pilot/work
 
 process: # selects pairs, generates new sets, checks pairs
 	make select-pairs generate-pairs-10 check-pairs finalize-pairs
@@ -70,7 +70,7 @@ extract-turns: fetch-ed ## Step 1: extract all train supporter/listener turns in
 	python3 -m src.data.extract_turns --esconv data/ESConv.json --esconv_split formal/splits/esconv_split.json --ed_dir $(ED_DIR) --out formal/extract
 
 docker-build: ## Build the dev environment image
-	docker build -f docker/Dockerfile -t nlp-project-group .
+	docker build -f config/docker/Dockerfile -t nlp-project-group .
 
 docker-run: ## Run Jupyter Lab in the dev container, mounting the repo
 	docker run --rm -it --name nlp-dev -p 8888:8888 -v $(PWD):/app nlp-project-group

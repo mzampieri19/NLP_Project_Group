@@ -22,14 +22,14 @@ def check_keys(rows, fields, expected):
 
 def main():
     root = Path(__file__).resolve().parents[2]
-    out = root / "results/control_vs_standard_ev_200_train"
+    out = root / "results/pilot/evaluation"
     paths = {
         "answers": out / "answers.csv",
         "factual_scores": out / "factual_scores.csv",
         "factual_item_audit": out / "factual_item_audit.csv",
         "emotion_scores": out / "emotion_scores.csv",
-        "emotion_contexts": root / "work/emotion_pilot.jsonl",
-        "factual_items": root / "work/factual_pilot.csv",
+        "emotion_contexts": root / "results/pilot/work/emotion_pilot.jsonl",
+        "factual_items": root / "results/pilot/work/factual_pilot.csv",
     }
     answers = read_csv(paths["answers"])
     factual = read_csv(paths["factual_scores"])

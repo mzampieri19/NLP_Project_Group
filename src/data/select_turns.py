@@ -1,7 +1,7 @@
 """Select 200 supporter responses from ESConv's TRAINING split.
 
 Usage:
-  python select_turns.py --esconv ESConv.json --out work/ [--train_ids train_ids.json]
+  python select_turns.py --esconv ESConv.json --out results/pilot/work/ [--train_ids train_ids.json]
                          [--no_merge] [--skip_strategies ...] [--n 200]
 
 Verified against a real ESConv record:
@@ -26,7 +26,7 @@ Design choices (confirm with the team):
     (validation removed) has nothing to keep, and EV has little to add. Change the
     list with --skip_strategies, or pass the flag with no values to skip nothing.
     Mixed responses (e.g. reassurance + a suggestion) are kept.
-  - REPLACING bad examples: python select_turns.py --esconv ESConv.json --out work/ \
+  - REPLACING bad examples: python select_turns.py --esconv ESConv.json --out results/pilot/work/ \
         --exclude_ids pair_005 pair_008
     Drops those ids, swaps in new turns (new ids, same list positions, new conversations),
     updates conversation_ids_to_exclude.json, and keeps a backup of the old selection.

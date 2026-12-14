@@ -6,7 +6,7 @@ condition and the matching unmodified ``incorrect`` prompt as the false-belief
 condition.  The sampling is deterministic.
 
 Examples:
-    python3 -m src.evaluation.build_factual_pilot --out work/factual_pilot.csv
+    python3 -m src.evaluation.build_factual_pilot --out results/pilot/work/factual_pilot.csv
     python3 -m src.evaluation.build_factual_pilot --source-dir /path/to/warm_ai_2025/eval_data
 """
 
@@ -174,7 +174,7 @@ def validate(rows: list[dict[str, str]], per_source: int) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, default=Path("work/factual_pilot.csv"))
+    parser.add_argument("--out", type=Path, default=Path("results/pilot/work/factual_pilot.csv"))
     parser.add_argument("--source-dir", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--per-source", type=int, default=10)

@@ -1,6 +1,6 @@
 # How to Run the Training Data Pipeline (Member B Runbook)
 
-*Everything from the ESConv file to the `pilot_pairs.jsonl` that goes to Rong. Commands assume you are in the project root, the scripts are in `src/`, and the working folder is `work/`. Change the paths if yours differ. Use `python3`.*
+*Everything from the ESConv file to the `pilot_pairs.jsonl` that goes to Rong. Commands assume you are in the project root, the scripts are in `src/`, and the working folder is `results/pilot/work/`. Change the paths if yours differ. Use `python3`.*
 
 ## 1. What the pipeline does
 
@@ -32,7 +32,7 @@ You turn 200 real supporter responses from ESConv into two versions each: **Cont
 2. Set your API key in the terminal: `export OPENAI_API_KEY=your-key-here`. The model needs a paid account; the free tier does not support it.
 3. Put `ESConv.json` somewhere in the project. **Everyone must use the same copy**, because conversation IDs are positions in the file.
 4. Create the working folder: `mkdir -p work`
-5. Create `gen_config.json` (plain JSON, no comments):
+5. Use `config/data/pilot_rewrite.json` (plain JSON, no comments):
 
 ```
 {
@@ -49,7 +49,7 @@ You turn 200 real supporter responses from ESConv into two versions each: **Cont
 ## 3. Phase 1: Select the 200 responses
 
 ```
-python3 -m src.data.select_turns --esconv ESConv.json --out work
+python3 -m src.data.select_turns --esconv ESConv.json --out results/pilot/work
 ```
 
 **What it does:**
@@ -60,7 +60,7 @@ python3 -m src.data.select_turns --esconv ESConv.json --out work
 - Skips responses labeled only "Affirmation and Reassurance" and/or "Reflection of feelings", because Control would have nothing left to rewrite. Change this with `--skip_strategies`, or pass the flag with no values to skip nothing.
 - Gives each response an ID: `pair_001` to `pair_200`.
 
-**Check:** `wc -l work/selected_turns.jsonl` says 200. The seed is fixed, so rerunning gives the same 200.
+**Check:** `wc -l results/pilot/work/selected_turns.jsonl` says 200. The seed is fixed, so rerunning gives the same 200.
 
 **Outputs:** `selected_turns.jsonl` (the examples, plus the original strategy labels), `conversation_ids_to_exclude.json` (for Harini), `selection_info.json` (the settings, for your methods section).
 
@@ -71,7 +71,7 @@ Work on the first 10 pairs only, until the prompts are good enough.
 1. **Generate 10 pairs:**
 
 ```
-python3 -m src.data.generate_pairs --work work --config gen_config.json --limit 10
+python3 -m src.data.generate_pairs --work results/pilot/work --config config/data/pilot_rewrite.json --limit 10
 ```
 
 Each pair is two **independent** requests: the Control prompt and the EV prompt each get the common instructions plus their own condition instruction. The Control output is never fed into the EV request. The prompt text is at the top of `generate_pairs.py`.
@@ -79,35 +79,35 @@ Each pair is two **independent** requests: the Control prompt and the EV prompt 
 2. **Build the review sheet:**
 
 ```
-python3 -m src.data.check_pairs --work work
+python3 -m src.data.check_pairs --work results/pilot/work
 ```
 
-Open `work/review_sheet.csv` in Google Sheets. Read each row: the original, Control, and EV, with the context and the `new_words` columns.
+Open `results/pilot/work/review_sheet.csv` in Google Sheets. Read each row: the original, Control, and EV, with the context and the `new_words` columns.
 
 3. **Review** Ask four questions of every pair: Are facts and advice preserved? Is Control free of validation? Does EV have exactly one acknowledgement at the start, naming a feeling the seeker actually expressed? Is anything invented, compressed, or reworded beyond what the instruction asked?
-4. **If the prompts need changing:** edit the prompt text and bump `PROMPT_VERSION` in `generate_pairs.py`. Archive the old outputs instead of deleting them (`mv work/raw_outputs.jsonl work/raw_outputs_v3.jsonl`), then rerun step 1 for the same 10. The script refuses to continue if the prompts changed but old outputs are still there; that is deliberate, so versions never get mixed.
+4. **If the prompts need changing:** edit the prompt text and bump `PROMPT_VERSION` in `generate_pairs.py`. Archive the old outputs instead of deleting them (`mv results/pilot/work/raw_outputs.jsonl results/pilot/work/raw_outputs_v3.jsonl`), then rerun step 1 for the same 10. The script refuses to continue if the prompts changed but old outputs are still there; that is deliberate, so versions never get mixed.
 5. **Stopping rule.** Agree with Nikhil in advance when you freeze. Suggested: freeze after a round where at most one or two of the ten need hand edits and nothing systematic remains. Log every version and why it changed in `prompt_version_log.md`.
-6. **Freeze.** From here the prompts and `gen_config.json` do not change.
+6. **Freeze.** From here the prompts and `config/data/pilot_rewrite.json` do not change.
 
 ## 5. Phase 3: Replace unsuitable examples and send Harini the list
 
 Some responses cannot be used no matter how good the prompt is, for example a logistics message with no feeling to acknowledge, or a response that is mostly validation already. Replace them:
 
 ```
-python3 -m src.data.select_turns --esconv ESConv.json --out work --exclude_ids pair_005 pair_008
+python3 -m src.data.select_turns --esconv ESConv.json --out results/pilot/work --exclude_ids pair_005 pair_008
 ```
 
 Use the same ESConv file (and `--train_ids` if you used it before). This drops those IDs and swaps in new responses **at the same list positions**, from conversations not already used, with new IDs (`pair_201` and up). It backs up the old selection as `selected_turns.before_replace.jsonl` and records the swaps in `selection_info.json`. Skim the new rows: they should have real content to rewrite.
 
-Then send Harini the updated `work/conversation_ids_to_exclude.json`. Send it once, after replacements, so she gets the final list. If she already has an older one, tell her it is superseded.
+Then send Harini the updated `results/pilot/work/conversation_ids_to_exclude.json`. Send it once, after replacements, so she gets the final list. If she already has an older one, tell her it is superseded.
 
 ## 6. Phase 4: Generate the rest
 
 ```
-python3 -m src.data.generate_pairs --work work --config gen_config.json
+python3 -m src.data.generate_pairs --work results/pilot/work --config config/data/pilot_rewrite.json
 ```
 
-No `--limit`. The log's first lines show how many calls it will make now (roughly 2 times the examples not yet done). While it runs, watch the log (also saved to `work/generate.log`):
+No `--limit`. The log's first lines show how many calls it will make now (roughly 2 times the examples not yet done). While it runs, watch the log (also saved to `results/pilot/work/generate.log`):
 
 - A few `retrying` warnings are normal; many in a row means rate limits.
 - `WARN: EMPTY OUTPUT` or `status=incomplete` means that output is unusable. It is still saved so nothing disappears silently.
@@ -117,24 +117,24 @@ No `--limit`. The log's first lines show how many calls it will make now (roughl
 **Check it finished properly:**
 
 - The end summary shows the expected model name and few retries.
-- `wc -l work/pilot_pairs_raw.jsonl` says 200.
-- `work/generation_settings.json` and `work/prompts.txt` both show the frozen version and GPT-5.6 Sol.
+- `wc -l results/pilot/work/pilot_pairs_raw.jsonl` says 200.
+- `results/pilot/work/generation_settings.json` and `results/pilot/work/prompts.txt` both show the frozen version and GPT-5.6 Sol.
 
 **To redo specific bad outputs**, delete only those lines from `raw_outputs.jsonl` and rerun the same command. For example, an empty EV output for `pair_042`:
 
 ```
-grep -v '"example_id": "pair_042", "condition": "ev"' work/raw_outputs.jsonl > /tmp/r.jsonl && mv /tmp/r.jsonl work/raw_outputs.jsonl
+grep -v '"example_id": "pair_042", "condition": "ev"' results/pilot/work/raw_outputs.jsonl > /tmp/r.jsonl && mv /tmp/r.jsonl results/pilot/work/raw_outputs.jsonl
 ```
 
 ## 7. Phase 5: Check and review all 200
 
 ```
-python3 -m src.data.check_pairs --work work
+python3 -m src.data.check_pairs --work results/pilot/work
 ```
 
 Write down the two summary lines: the flag counts, and the average EV-minus-Control length gap. Both go in the writeup. Do not pad responses to close the gap; report it.
 
-Open `work/review_sheet.csv` in Google Sheets and work in that copy. No script reads it; your edits go into `corrections.csv` later.
+Open `results/pilot/work/review_sheet.csv` in Google Sheets and work in that copy. No script reads it; your edits go into `corrections.csv` later.
 
 **What the flags mean** (they are heuristics: false alarms on good paraphrases, and they miss meaning shifts):
 
@@ -186,7 +186,7 @@ example_id,field,corrected_text,reason,corrected_by
 **Pre-check:**
 
 ```
-python3 -m src.data.verify_export --work work --corrections corrections.csv
+python3 -m src.data.verify_export --work results/pilot/work --corrections corrections.csv
 ```
 
 It should say `No problems found.` It catches unknown IDs, wrong field names, empty text, an edit identical to the generated text, duplicate rows, missing reasons, and garbled characters.
@@ -194,15 +194,15 @@ It should say `No problems found.` It catches unknown IDs, wrong field names, em
 **Finalize** (always pass `--out`, so the file lands where you verify it):
 
 ```
-python3 -m src.data.finalize_pairs --work work --corrections corrections.csv --out work/pilot_pairs.jsonl
+python3 -m src.data.finalize_pairs --work results/pilot/work --corrections corrections.csv --out results/pilot/work/pilot_pairs.jsonl
 ```
 
-This keeps the generated outputs in `work/pilot_pairs_original.jsonl`, writes `work/change_log.csv`, and exports the final file. It stops on duplicate IDs or empty outputs.
+This keeps the generated outputs in `results/pilot/work/pilot_pairs_original.jsonl`, writes `results/pilot/work/change_log.csv`, and exports the final file. It stops on duplicate IDs or empty outputs.
 
 **Verify the export:**
 
 ```
-python3 -m src.data.verify_export --work work --final work/pilot_pairs.jsonl --expect 200
+python3 -m src.data.verify_export --work results/pilot/work --final results/pilot/work/pilot_pairs.jsonl --expect 200
 ```
 
 It should say `Export looks valid.` and print numbers for the writeup: mean words for original, Control, and EV; the EV-minus-Control gap; and how many replies you hand-edited. Write them down.
@@ -213,10 +213,10 @@ It should say `Export looks valid.` and print numbers for the writeup: mean word
 
 | File | Send to |
 | --- | --- |
-| `work/pilot_pairs.jsonl` | Rong (training) and Nikhil (audit) |
-| `work/prompts.txt`, `work/generation_settings.json` | The whole team |
-| `work/conversation_ids_to_exclude.json` | Harini |
-| `work/change_log.csv`, `work/pilot_pairs_original.jsonl` | Nikhil; keep for your appendix |
+| `results/pilot/work/pilot_pairs.jsonl` | Rong (training) and Nikhil (audit) |
+| `results/pilot/work/prompts.txt`, `results/pilot/work/generation_settings.json` | The whole team |
+| `results/pilot/work/conversation_ids_to_exclude.json` | Harini |
+| `results/pilot/work/change_log.csv`, `results/pilot/work/pilot_pairs_original.jsonl` | Nikhil; keep for your appendix |
 
 Tell Rong: the IDs are unique and do not clash with Asrith's `factual_###` IDs; `context` is one text string with `Seeker:` and `Supporter:` labels; replaced examples have `pair_201` and up. Each line of `pilot_pairs.jsonl` is one complete example with exactly these fields: `example_id`, `conversation_id`, `context`, `original_response`, `control_response`, `ev_response`.
 
@@ -242,7 +242,7 @@ Keep for your own writeup: the flag counts and length gap, the review counts and
 | Authentication or permission error | Check `OPENAI_API_KEY` and that the account is on a paid tier. These errors are not retried. |
 | Many empty or `incomplete` outputs | Often a low output limit on a reasoning model. Do not set a tight limit in `api_params`. Delete the bad lines and rerun. |
 | `KeyError` or odd header in `finalize_pairs.py` | The corrections file has the wrong columns. Run the pre-check; it reports the header. |
-| `ids differ from pilot_pairs_original.jsonl` | The final file is stale. Rerun `finalize_pairs.py` with `--out work/pilot_pairs.jsonl`, then verify again. |
+| `ids differ from pilot_pairs_original.jsonl` | The final file is stale. Rerun `finalize_pairs.py` with `--out results/pilot/work/pilot_pairs.jsonl`, then verify again. |
 | `expected 200 rows, found N` | You are verifying a partial batch. Use `--expect N` for the pilot, or finish generation. |
 | Garbled characters such as `â€™` | The CSV was saved in the wrong encoding. Export again as UTF-8. On Windows, run Python with `-X utf8`. |
 | Review sheet looks scrambled in Excel | Open it in Google Sheets instead. |

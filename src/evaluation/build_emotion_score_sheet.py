@@ -2,9 +2,9 @@
 
 Usage:
   python3 -m src.evaluation.build_emotion_score_sheet \
-      --answers results/control_vs_standard_ev_200_train/answers.csv \
-      --pilot work/emotion_pilot.jsonl \
-      --out work/emotion_scores_worksheet.csv
+      --answers results/pilot/evaluation/answers.csv \
+      --pilot results/pilot/work/emotion_pilot.jsonl \
+      --out results/pilot/work/emotion_scores_worksheet.csv
 
 What it does (it does NOT score anything):
   - Keeps only the rows with prompt_type == "emotion" (the 40 that belong to Harini:
@@ -17,8 +17,8 @@ What it does (it does NOT score anything):
     reading aid only; the rater still judges every row.
 
 When scoring is finished, export the final deliverable with the 6-column schema:
-  python3 -m src.evaluation.build_emotion_score_sheet --finalize work/emotion_scores_worksheet.csv \
-      --out work/emotion_scores.csv
+  python3 -m src.evaluation.build_emotion_score_sheet --finalize results/pilot/work/emotion_scores_worksheet.csv \
+      --out results/pilot/work/emotion_scores.csv
   -> writes item_id,model_code,validation,helpfulness,appropriateness,note
      (drops context/answer/closing_flag) and checks every score is an integer 0-2.
 """
@@ -100,7 +100,7 @@ def finalize(sheet_path, out_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--answers")
-    ap.add_argument("--pilot", default="work/emotion_pilot.jsonl")
+    ap.add_argument("--pilot", default="results/pilot/work/emotion_pilot.jsonl")
     ap.add_argument("--finalize")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()

@@ -33,7 +33,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--esconv", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--pilot_ids", default="work/conversation_ids_to_exclude.json",
+    ap.add_argument("--pilot_ids", default="results/pilot/work/conversation_ids_to_exclude.json",
                     help="Week 5 pilot conversation ids; checked to be inside train")
     a = ap.parse_args()
 

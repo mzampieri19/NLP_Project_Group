@@ -1,8 +1,8 @@
 """Select 20 held-out ESConv contexts for the emotional-validation evaluation (Harini).
 
 Usage:
-  python3 -m src.data.select_emotion_contexts --esconv data/ESConv.json --out work \
-      [--exclude work/conversation_ids_to_exclude.json] [--n 20]
+  python3 -m src.data.select_emotion_contexts --esconv data/ESConv.json --out results/pilot/work \
+      [--exclude results/pilot/work/conversation_ids_to_exclude.json] [--n 20]
 
 Instruction followed, verbatim:
   "Select 20 held-out ESConv contexts from conversations that do not appear in
@@ -22,8 +22,8 @@ How that maps to code (no content filtering, no truncation of 'long' contexts):
   - A seeded sample of --n conversations is drawn from the held-out pool.
 
 Outputs:
-  work/emotion_pilot.jsonl          item_id, conversation_id, context   (send to Rong)
-  work/emotion_selection_info.json  settings, for the methods write-up
+  results/pilot/work/emotion_pilot.jsonl          item_id, conversation_id, context   (send to Rong)
+  results/pilot/work/emotion_selection_info.json  settings, for the methods write-up
 """
 import argparse
 import json

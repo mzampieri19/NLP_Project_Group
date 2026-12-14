@@ -3,14 +3,14 @@
 If you'd rather not install Python/dependencies locally, there's a dev container with everything pre-installed:
 
 ```bash
-make docker-build   # build the image (first time, or after requirements.txt changes)
+make docker-build   # build the image (first time, or after config/requirements/runtime.txt changes)
 make docker-run      # start Jupyter Lab at http://localhost:8888
 make docker-stop     # stop the container (from another terminal, if docker-run is running in the foreground)
 ```
 
-The repo is mounted into the container, so edits you make locally are reflected immediately — no rebuild needed unless `requirements.txt` changes. `requirements.txt` holds the project's runtime dependencies (NLP libraries, etc.); `requirements-dev.txt` is separate and only used for local linting/formatting tooling outside Docker.
+The repo is mounted into the container, so edits you make locally are reflected immediately — rebuild when the Dockerfile or `config/requirements/runtime.txt` changes. `config/requirements/runtime.txt` holds the project's runtime dependencies (NLP libraries, etc.); `config/requirements/dev.txt` is separate and only used for local linting/formatting tooling outside Docker.
 
-Notebooks autosave to disk every 15 seconds while you're editing (configured in `docker/jupyter_overrides.json`), so changes land in your repo folder without a manual save. Autosave only writes to disk, though — you still need to `git add`/commit when you want a checkpoint in history.
+Notebooks autosave to disk every 15 seconds while you're editing (configured in `config/docker/jupyter_overrides.json`), so changes land in your repo folder without a manual save. Autosave only writes to disk, though — you still need to `git add`/commit when you want a checkpoint in history.
 
 ### Fixing "403 Forbidden" errors in JupyterLab
 

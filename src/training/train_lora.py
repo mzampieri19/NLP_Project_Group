@@ -27,7 +27,7 @@ from src.data.pilot_common import (
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--condition", choices=sorted(TARGET_FIELD), required=True)
-    parser.add_argument("--pairs", type=Path, default=Path("work/pilot_pairs.jsonl"))
+    parser.add_argument("--pairs", type=Path, default=Path("results/pilot/work/pilot_pairs.jsonl"))
     parser.add_argument("--config", type=Path, default=Path("config/training/pilot_sft.json"))
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--limit", type=int)
@@ -49,7 +49,7 @@ def main() -> None:
         )
     except ImportError as exc:
         raise SystemExit(
-            "Missing GPU training dependency. Install requirements-gpu.txt in the 4090D environment."
+            "Missing GPU training dependency. Install config/requirements/pilot-gpu.txt in the 4090D environment."
         ) from exc
 
     if not torch.cuda.is_available():

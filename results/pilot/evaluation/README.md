@@ -13,7 +13,7 @@ The adapter weights, checkpoints, and base-model cache are retained in the local
 ## Scoring and analysis, 2026-10-20
 
 - `factual_item_audit.csv` and `factual_scores.csv`: Asrith's original human handoff, unchanged.
-- `emotion_scores.csv`: Harini's original human ratings, unchanged from `work/emotion_scores.csv`.
+- `emotion_scores.csv`: Harini's original human ratings, unchanged from `results/pilot/work/emotion_scores.csv`.
 - `factual_item_decisions.csv`: blinded, post hoc item decisions; screened 20-item analysis plus repaired 21-item and original 30-item sensitivities.
 - `emotion_scores_reviewed.csv` and `emotion_score_revisions.csv`: four targeted AI-assisted cell revisions, kept separate from original human evidence.
 - `adjudication_policy.md` and `score_freeze_manifest.json`: rules and input hashes frozen before opening the private mapping.

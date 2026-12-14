@@ -55,7 +55,7 @@ def validate_answers(path: Path, require_complete: bool = True) -> list[dict[str
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", type=Path, nargs="?", default=Path("work/answers.csv"))
+    parser.add_argument("path", type=Path, nargs="?", default=Path("results/pilot/work/answers.csv"))
     parser.add_argument("--partial", action="store_true")
     args = parser.parse_args()
     rows = validate_answers(args.path, require_complete=not args.partial)

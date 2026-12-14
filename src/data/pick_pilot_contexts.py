@@ -46,7 +46,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", default="formal/extract/records_base.jsonl")
     ap.add_argument("--qc", default="formal/qc/source_qc.csv")
-    ap.add_argument("--week5", default="work/selected_turns.jsonl")
+    ap.add_argument("--week5", default="results/pilot/work/selected_turns.jsonl")
     ap.add_argument("--out", default="formal/teacher_pilot/pilot_contexts.jsonl")
     a = ap.parse_args()
 

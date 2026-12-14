@@ -174,7 +174,7 @@ python -m src.training.formal_sft_4058 validate-cache --model qwen --root "$SFT_
 ```bash
 python3.12 -m venv .venv-4058
 source .venv-4058/bin/activate
-python -m pip install -r requirements-sft-4058-linux.lock.txt
+python -m pip install -r config/requirements/sft-4058-linux.lock.txt
 export SFT_ROOT=/mnt/persistent/nlp-4058
 for model in qwen llama mistral; do
   python -m src.training.formal_sft_4058 prepare --model "$model" --root "$SFT_ROOT" || exit

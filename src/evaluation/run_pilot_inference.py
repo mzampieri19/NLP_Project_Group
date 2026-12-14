@@ -78,10 +78,10 @@ def write_rows(path: Path, rows: list[dict[str, str]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("config/evaluation/pilot_inference.json"))
-    parser.add_argument("--work", type=Path, default=Path("work"))
+    parser.add_argument("--work", type=Path, default=Path("results/pilot/work"))
     parser.add_argument("--adapter-root", type=Path, default=Path("runs/week5-4090d"))
     parser.add_argument("--run-root", type=Path, default=Path("runs/week5-4090d/inference"))
-    parser.add_argument("--out", type=Path, default=Path("work/answers.csv"))
+    parser.add_argument("--out", type=Path, default=Path("results/pilot/work/answers.csv"))
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
@@ -91,7 +91,7 @@ def main() -> None:
         from peft import PeftModel
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     except ImportError as exc:
-        raise SystemExit("Install requirements-gpu.txt before running inference.") from exc
+        raise SystemExit("Install config/requirements/pilot-gpu.txt before running inference.") from exc
 
     if not torch.cuda.is_available():
         raise SystemExit("CUDA is required for Qwen3-8B inference.")

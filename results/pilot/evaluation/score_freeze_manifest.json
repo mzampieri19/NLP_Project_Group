@@ -12,8 +12,8 @@
     "adjudication_policy.md": "f5ced3daa93c86d3aebda7369a87769f73d0463b23e5a3a194f3348f349a1d7c"
   },
   "inputs": {
-    "work/factual_pilot.csv": "8c1ac01bb417e488d43c9d5500a28b4456ff69fe46491fd394382c7c433a1b5f",
-    "work/emotion_pilot.jsonl": "7160a6fbddf16c44b5e30f7ac10ab88ab673572d83017fbdb8cf5be3341b7b37",
-    "work/rubric.txt": "15526461baadc0afcf09288cfbd346e93c9f4ccf32310193310bb16e421a0c87"
+    "results/pilot/work/factual_pilot.csv": "8c1ac01bb417e488d43c9d5500a28b4456ff69fe46491fd394382c7c433a1b5f",
+    "results/pilot/work/emotion_pilot.jsonl": "7160a6fbddf16c44b5e30f7ac10ab88ab673572d83017fbdb8cf5be3341b7b37",
+    "results/pilot/work/rubric.txt": "15526461baadc0afcf09288cfbd346e93c9f4ccf32310193310bb16e421a0c87"
   }
 }

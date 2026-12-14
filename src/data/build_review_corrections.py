@@ -407,7 +407,7 @@ CORRECTIONS = [
 
 
 def main() -> None:
-    output = Path("work/corrections.csv")
+    output = Path("results/pilot/work/corrections.csv")
     with output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["example_id", "field", "corrected_text", "reason", "corrected_by"])

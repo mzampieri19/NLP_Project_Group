@@ -4,7 +4,7 @@
 
 - Local main fast-forwarded cleanly from 69efa39 to 51262265c450a5a1b4df067a586d2f37822490b1.
 - Latest upstream commit adds the emotional scoring worksheet builder. The preceding commit adds the context selector and Harini's 40 original ratings.
-- Imported Asrith's two supplied CSVs byte-for-byte into this result directory. They are byte-identical to the earlier Downloads versions. Copied Harini's existing `work/emotion_scores.csv` here without changing any values.
+- Imported Asrith's two supplied CSVs byte-for-byte into this result directory. They are byte-identical to the earlier Downloads versions. Copied Harini's existing `results/pilot/work/emotion_scores.csv` here without changing any values.
 - The supplied factual scores cover every expected item/model/prompt identity (120 rows); emotional scores cover every expected item/model identity (40 rows). Score ranges and audit identities validate.
 - The summarizer calculates statistics only. It neither generates ratings nor reads the condition mapping. `pilot_summary.md` and `blinded_metrics.json` remain provisional.
 
@@ -23,7 +23,7 @@
 
 Review the eight ambiguous and two invalid factual items, and the emotional-score inconsistencies listed in `pilot_summary.md`. Preserve initial labels and record every adjudication. Then freeze final scores, unblind, calculate Delta_S, and decide whether to repair the evaluation before formal experiments. No new GPU run is needed for this integration step.
 
-Changes from this integration are local and have not been committed or pushed. This note supersedes the stale pre-training status in `PROJECT_CONTEXT.md` and `LOCAL_WEEK5_4090D.md` for the current pilot.
+Changes from this integration are local and have not been committed or pushed. This note supersedes the stale pre-training status in [the project handoff](../../../docs/archive/project-context.md) and `LOCAL_WEEK5_4090D.md` for the current pilot.
 
 ## Completion update
 

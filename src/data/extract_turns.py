@@ -264,8 +264,8 @@ def main():
     with open(f"{a.out}/source_metadata.jsonl", "w", encoding="utf-8") as f:
         for m in metas:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")
-    pilot = set(json.load(open("work/conversation_ids_to_exclude.json"))) \
-        if os.path.exists("work/conversation_ids_to_exclude.json") else set()
+    pilot = set(json.load(open("results/pilot/work/conversation_ids_to_exclude.json"))) \
+        if os.path.exists("results/pilot/work/conversation_ids_to_exclude.json") else set()
     with open(f"{a.out}/source_manifest.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["example_id", "source_dataset", "source_split", "conversation_id", "turn_id",

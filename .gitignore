@@ -36,7 +36,9 @@ data/raw/
 # Data
 /data/
 runs/
-work/answers.csv
+/results/pilot/work/answers.csv
+/pilot_pairs.jsonl
+/work/
 
 # Formal dataset: large regenerable extraction outputs (rebuild with `make extract-turns`)
 formal/extract/records_base.jsonl
@@ -54,7 +56,7 @@ formal/release/*/paired_rewrites_*.jsonl
 formal/release/*/*_sft_*.jsonl
 formal/generation/*/raw_rewrites.jsonl
 formal/generation/*/pairs.jsonl
-WORK/
+/WORK/
 
 # Completed human rating sheets contain source text and model outputs; keep them private
 evaluation/Human_Blind_Evaluation_v1.0-final/

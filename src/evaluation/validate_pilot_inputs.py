@@ -19,7 +19,7 @@ from src.data.pilot_common import (
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--work", type=Path, default=Path("work"))
+    parser.add_argument("--work", type=Path, default=Path("results/pilot/work"))
     args = parser.parse_args()
 
     pairs_path = args.work / "pilot_pairs.jsonl"

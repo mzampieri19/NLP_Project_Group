@@ -32,7 +32,7 @@ def main():
     parser.add_argument("--mapping", required=True, type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    out = root / "results/control_vs_standard_ev_200_train"
+    out = root / "results/pilot/evaluation"
     manifest = json.loads((out / "score_freeze_manifest.json").read_text())
     for name, expected in manifest["files"].items():
         if hashlib.sha256((out / name).read_bytes()).hexdigest() != expected:

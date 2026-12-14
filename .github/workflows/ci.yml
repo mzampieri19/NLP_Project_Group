@@ -37,10 +37,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: requirements-sft-4058.txt
+          cache-dependency-path: config/requirements/sft-4058.txt
       - name: Install CPU test dependencies
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
-          python -m pip install pytest -r requirements-sft-4058.txt
+          python -m pip install pytest -r config/requirements/sft-4058.txt
       - name: Run tests
         run: python -m pytest -q

@@ -11,7 +11,7 @@ from pathlib import Path
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="config/training/pilot_sft.json")
-    parser.add_argument("--pairs", default="work/pilot_pairs.jsonl")
+    parser.add_argument("--pairs", default="results/pilot/work/pilot_pairs.jsonl")
     parser.add_argument("--run-root", type=Path, default=Path("runs/pilot"))
     parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()

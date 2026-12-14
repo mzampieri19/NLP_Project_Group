@@ -303,10 +303,10 @@ def write_summary(audit: list[dict[str, object]], output: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--pairs", type=Path, default=Path("work/pilot_pairs.jsonl"))
-    parser.add_argument("--corrections", type=Path, default=Path("work/corrections.csv"))
-    parser.add_argument("--out", type=Path, default=Path("work/audit.csv"))
-    parser.add_argument("--summary", type=Path, default=Path("work/audit_summary.md"))
+    parser.add_argument("--pairs", type=Path, default=Path("results/pilot/work/pilot_pairs.jsonl"))
+    parser.add_argument("--corrections", type=Path, default=Path("results/pilot/work/corrections.csv"))
+    parser.add_argument("--out", type=Path, default=Path("results/pilot/work/audit.csv"))
+    parser.add_argument("--summary", type=Path, default=Path("results/pilot/work/audit_summary.md"))
     args = parser.parse_args()
 
     rows = [json.loads(line) for line in args.pairs.open(encoding="utf-8") if line.strip()]

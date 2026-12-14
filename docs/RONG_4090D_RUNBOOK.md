@@ -19,7 +19,7 @@ From the repository root:
 python3 -m venv .venv-gpu
 source .venv-gpu/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -r requirements-gpu.txt
+python -m pip install -r config/requirements/pilot-gpu.txt
 python -m src.evaluation.validate_pilot_inputs
 ```
 

@@ -1,12 +1,12 @@
 """Generate Control and Standard EV rewrites (two INDEPENDENT requests per example).
 
 Workflow (matches Michael's steps):
-  1. python generate_pairs.py --work work/ --config gen_config.json --limit 10
-     -> inspect the 10 pairs with Nikhil (look at work/pilot_pairs_raw.jsonl)
-  2. Edit prompts if needed, bump PROMPT_VERSION, delete work/raw_outputs.jsonl
+  1. python generate_pairs.py --work results/pilot/work/ --config config/data/pilot_rewrite.json --limit 10
+     -> inspect the 10 pairs with Nikhil (look at results/pilot/work/pilot_pairs_raw.jsonl)
+  2. Edit prompts if needed, bump PROMPT_VERSION, delete results/pilot/work/raw_outputs.jsonl
      and re-run step 1 until Nikhil is happy.
   3. Prompts are now FROZEN. Run again without --limit for the rest:
-     python generate_pairs.py --work work/ --config gen_config.json
+     python generate_pairs.py --work results/pilot/work/ --config config/data/pilot_rewrite.json
 
 Safety rails:
   - Resumable: finished (example_id, condition) pairs are skipped.

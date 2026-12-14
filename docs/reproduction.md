@@ -36,6 +36,6 @@ models and judge providers.
 ## Offline tests
 
 Install the training test dependencies with the versions in
-[`requirements-sft-4058.txt`](../requirements-sft-4058.txt) plus pytest. Run
+[`config/requirements/sft-4058.txt`](../config/requirements/sft-4058.txt) plus pytest. Run
 `python -m pytest -q` from the repository root. GitHub Actions uses the CPU build
 of Torch and runs the tests with Hugging Face access disabled.

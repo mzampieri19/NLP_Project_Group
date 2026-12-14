@@ -49,34 +49,45 @@ make setup          # creates .venv, installs dev dependencies and git hooks
 make help           # lists the available targets
 ```
 
-Training dependencies are pinned in `requirements-sft-4058.txt` and
-`requirements-sft-4058-linux.lock.txt`. GPU runs use Modal or a single A100; see the runbooks below.
+Training dependencies are pinned in `config/requirements/sft-4058.txt` and
+`config/requirements/sft-4058-linux.lock.txt`. GPU runs use Modal or a single A100; see the runbooks below.
 Rewrite generation and LLM judging call external APIs and incur provider charges.
 
 ## Repository Structure
 
 ```text
-README.md                 Project overview and reproduction entry points
-Makefile                  Setup, data preparation, and development commands
-pyproject.toml            Python tooling configuration
-src/
-  data/                   Dialogue extraction, matched rewrites, and quality checks
-  training/               LoRA training, checkpoint resume, and run verification
-  evaluation/             Prompt preparation, inference support, and judging
-  analysis/               Paired estimates, bootstrap intervals, and diagnostics
-scripts/modal/            Cloud launchers and run synchronization
+.github/                  GitHub Actions workflows
 config/
   data/                   Data preparation settings
-  training/               Training settings and run manifests
+  docker/                 Dockerfile and JupyterLab settings
   evaluation/             Inference settings and integrity records
+  requirements/           Runtime, development, pilot GPU, and formal SFT dependencies
+  training/               Training settings and run manifests
+docs/
+  archive/                Historical project handoff
+  reproduction.md        Experimental reproduction guide
+  data-access.md         Source data and rerun inputs
 evaluation/               Rubrics, scoring protocols, and data sources
-formal/                   Frozen prompts, teacher configs, and study artifacts
+formal/                   Frozen prompts, teacher configs, and formal study artifacts
 results/
   main/                   Main analysis output guide
-  control_vs_standard_ev_200_train/
-                          Earlier pilot results
-docs/                     Reproduction guide, data access, and runbooks
+  pilot/
+    evaluation/           Earlier pilot evaluation results
+    work/                 Pilot inputs, corrections, and working artifacts
+scripts/
+  modal/                  Cloud launchers and run synchronization
+src/
+  data/                   Dialogue extraction, matched rewrites, and quality checks
+  training/               LoRA training, checkpoint resume, and verification
+  evaluation/             Prompt preparation, inference support, and judging
+  analysis/               Paired estimates, bootstrap intervals, and diagnostics
 tests/                    Offline tests
+.dockerignore             Docker build context exclusions
+.gitignore                Local outputs and files excluded from Git
+CONTRIBUTING.md           Development and commit conventions
+Makefile                  Setup, data preparation, and development commands
+pyproject.toml            Python tooling configuration
+README.md                 Project overview and reproduction entry points
 ```
 
 ## Pipeline

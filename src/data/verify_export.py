@@ -1,10 +1,10 @@
 """Sanity checks before and after finalize_pairs.py, plus numbers for your writeup.
 
 BEFORE finalizing (checks your corrections file):
-  python -X utf8 verify_export.py --work work/ --corrections corrections.csv
+  python -X utf8 verify_export.py --work results/pilot/work/ --corrections corrections.csv
 
 AFTER finalizing (checks the file you send to Rong):
-  python -X utf8 verify_export.py --work work/ --final pilot_pairs.jsonl [--expect 200]
+  python -X utf8 verify_export.py --work results/pilot/work/ --final results/pilot/work/pilot_pairs.jsonl [--expect 200]
 
 (-X utf8 makes Python read/write UTF-8 on Windows, so curly quotes don't turn into
  garbage like 'â€™'.)
@@ -73,7 +73,7 @@ def check_final(work, path, expect):
         bad.append("garbled characters found (check encoding)")
     extra, missing = sorted(set(ids) - set(orig)), sorted(set(orig) - set(ids))
     if extra or missing:
-        bad.append("ids differ from work/pilot_pairs_original.jsonl: "
+        bad.append("ids differ from results/pilot/work/pilot_pairs_original.jsonl: "
                    f"in final but not original: {extra or 'none'}; "
                    f"in original but not final: {missing or 'none'}. "
                    "The final file is probably stale: rerun finalize_pairs.py")

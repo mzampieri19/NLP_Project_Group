@@ -40,7 +40,7 @@ outputs = modal.Volume.from_name("nlp-4058-output", create_if_missing=True)
 locks = modal.Dict.from_name("nlp-4058-job-locks", create_if_missing=True)
 image = (
     modal.Image.debian_slim(python_version=PYTHON_VERSION)
-    .pip_install_from_requirements(ROOT / "requirements-sft-4058-linux.lock.txt")
+    .pip_install_from_requirements(ROOT / "config/requirements/sft-4058-linux.lock.txt")
     .add_local_file(ROOT / "src/training/formal_sft_4058.py", "/workspace/formal_sft_4058.py")
     .add_local_file(ROOT / "src/training/sft_4058_resume.py", "/workspace/sft_4058_resume.py")
     .add_local_file(ROOT / "config/training/4058/llama_modelscope_mirror.json", str(LLAMA_MIRROR))
