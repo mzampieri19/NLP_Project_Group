@@ -11,7 +11,7 @@
 ## GPU inspection
 
 - Successfully connected to the authorized GPU instance. NVIDIA GeForce RTX 4090, 24,564 MiB; no compute processes, 0% utilization at inspection. Both saved training environments also record RTX 4090. Use this hardware name in reporting, rather than the earlier 4090D description.
-- Remote repository: `/root/rivermind-data/NLP_Project_Group`; HEAD c3d55fd. It contains the historical uncommitted Transformers compatibility change in `src/train_lora.py` and two local configuration files. These were inspected and left intact. No remote pull, reset, installation, training, or inference was performed.
+- Remote repository: `/root/rivermind-data/NLP_Project_Group`; HEAD c3d55fd. It contains the historical uncommitted Transformers compatibility change in `src/training/train_lora.py` and two local configuration files. These were inspected and left intact. No remote pull, reset, installation, training, or inference was performed.
 - Both 200-example, three-epoch adapters are present. Reported training runtimes are 362.64 s (Control) and 367.65 s (EV); inference runtime is 354.83 s for 160 answers. These exclude provisioning/download/setup overhead.
 - Final adapter weight size: 174,655,536 bytes each.
 - Control adapter SHA-256: `c60fcfccc8532360761f683701716f3714deb25684a7ca50149fef315cde3c27`.

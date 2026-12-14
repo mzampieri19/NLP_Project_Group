@@ -4,14 +4,14 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.analyze_slides_eval import VARIANTS, analyze
-from src.finalize_slides_eval_v1_2 import (
+from src.analysis.analyze_slides_eval import VARIANTS, analyze
+from src.analysis.finalize_slides_eval_v1_2 import (
     assemble_primary,
     common_scores,
     input_scope,
     load_decision,
 )
-from src.judge_slides_eval import (
+from src.evaluation.judge_slides_eval import (
     CONFIG,
     RUBRIC_SHA,
     confirm_batch,
@@ -20,8 +20,8 @@ from src.judge_slides_eval import (
     run,
     sha,
 )
-from src.scoring_v1_1 import ids_sha, load_candidate
-from src.select_judge_v1_2 import field_report, read_csv
+from src.evaluation.scoring_v1_1 import ids_sha, load_candidate
+from src.evaluation.select_judge_v1_2 import field_report, read_csv
 
 
 class ProtocolTest(unittest.TestCase):
@@ -45,7 +45,7 @@ class ProtocolTest(unittest.TestCase):
 
         with (
             tempfile.TemporaryDirectory() as temp,
-            patch("src.judge_slides_eval.read_api", side_effect=api) as mock,
+            patch("src.evaluation.judge_slides_eval.read_api", side_effect=api) as mock,
         ):
             root = Path(temp)
             source = root / "main.csv"

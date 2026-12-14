@@ -4,7 +4,7 @@ Text is taken from the Week 9 plan, "Rewrite Protocol (v2.0)". Any edit to a .tx
 changes the prompt hash; after the prompts are frozen, a change requires a new version folder
 (v2.1, ...) and regenerating BOTH conditions.
 
-How a request is built (src/generate_rewrites.py):
+How a request is built (src/data/generate_rewrites.py):
 - instructions = common_rewrite_v2.txt + "\n\n" + (neutral_prompt_v2.txt | empathy_prompt_v2.txt)
 - input        = input_template_v2.txt with:
   - {dialogue_history}: every turn BEFORE the current user message, one per line, labelled

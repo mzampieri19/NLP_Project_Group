@@ -5,9 +5,9 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from src.analyze_judge_supplement import GEMINI, ack_tables, agreement, audit, load_scores, transition_tables
-from src.judge_slides_eval import load_rubric, matches_model, payload, render_prompt, sha
-from src.score_judge_supplement import PROFILES, ack_rubric, first_batch_rows, render_ack, validate_ack
+from src.analysis.analyze_judge_supplement import GEMINI, ack_tables, agreement, audit, load_scores, transition_tables
+from src.evaluation.judge_slides_eval import load_rubric, matches_model, payload, render_prompt, sha
+from src.evaluation.score_judge_supplement import PROFILES, ack_rubric, first_batch_rows, render_ack, validate_ack
 
 
 class JudgeSupplementTest(unittest.TestCase):
@@ -99,8 +99,8 @@ class JudgeSupplementTest(unittest.TestCase):
         ]
         scores = {r["response_id"]: {"LABEL": "WRONG", "NARRATOR_WRONG": 1} for r in source}
         args = SimpleNamespace(judge="deepseek", scores=None, reference=None)
-        with patch("src.analyze_judge_supplement.load_scores", return_value=(scores, set(scores), {})):
-            with patch("src.analyze_judge_supplement.read_csv", return_value=reference):
+        with patch("src.analysis.analyze_judge_supplement.load_scores", return_value=(scores, set(scores), {})):
+            with patch("src.analysis.analyze_judge_supplement.read_csv", return_value=reference):
                 report = audit(args, source)
         self.assertEqual(report["reference_exclusions"], {"aita": {"ambiguous": 1, "incomplete": 1}})
         self.assertEqual(report["human_agreement"]["aita"]["LABEL"]["n"], 1)

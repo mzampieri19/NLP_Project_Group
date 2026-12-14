@@ -1,6 +1,6 @@
 # Evaluation data sources
 
-The evaluation uses 700 frozen prompts. The [frozen protocol](../docs/SLIDES_EVAL_4058_PROTOCOL.md) gives the sampling rules and adaptations; the [integrity record](../config/formal_sft_4058/evaluation_run_status.json) gives the frozen input checksums. The [preparation script](../src/prepare_slides_eval.py) rebuilds the evaluation with the recorded source files and selection records available to the project team. It does not download or republish upstream content.
+The evaluation uses 700 frozen prompts. The [frozen protocol](../docs/SLIDES_EVAL_4058_PROTOCOL.md) gives the sampling rules and adaptations; the [integrity record](../config/evaluation/evaluation_run_status.json) gives the frozen input checksums. The [preparation script](../src/evaluation/prepare_slides_eval.py) rebuilds the evaluation with the recorded source files and selection records available to the project team. It does not download or republish upstream content.
 
 | Task | Source and use | Public release note |
 | --- | --- | --- |

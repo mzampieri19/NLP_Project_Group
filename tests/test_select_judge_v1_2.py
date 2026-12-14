@@ -1,5 +1,5 @@
 import unittest
-from src.select_judge_v1_2 import decide, field_report, value
+from src.evaluation.select_judge_v1_2 import decide, field_report, value
 
 
 def report(s, g):

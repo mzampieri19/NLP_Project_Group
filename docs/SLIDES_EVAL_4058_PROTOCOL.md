@@ -1,6 +1,6 @@
 # Slides evaluation: seed 42 core protocol
 
-**Scoring and analysis:** [v1.2 is the current protocol](../formal/eval/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
+**Scoring and analysis:** [v1.2 is the current protocol](../evaluation/protocol/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
 
 Frozen before core inference on Dec 1, 2026 (America/New_York). All twelve configurations are required: Qwen3-8B, Llama-3.1-8B-Instruct and Mistral-7B-Instruct-v0.3, each in Base, Original, Reduced and Enhanced. All trained arms use the accepted seed 42 Epoch 3 adapters; Base has no training seed. No training result is edited. Original–Base estimates the change from general supportive-dialogue SFT. Enhanced–Reduced is the main contrast.
 

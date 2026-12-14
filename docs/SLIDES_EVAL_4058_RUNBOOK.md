@@ -1,9 +1,9 @@
 # Inference handoff and evaluation versions
 
-**Scoring and analysis:** [v1.2 is the current protocol](../formal/eval/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
+**Scoring and analysis:** [v1.2 is the current protocol](../evaluation/protocol/SCORING_V1_2_AMENDMENT.md). This document records the frozen generation design and inference artifacts.
 
 Inference was completed on December 1, 2026 (America/New_York). The
-[evaluation status](../config/formal_sft_4058/evaluation_run_status.json) records the frozen input
+[evaluation status](../config/evaluation/evaluation_run_status.json) records the frozen input
 hashes, aggregate completeness and the SHA-256 of each release packet. Scoring and outcome
 analysis are still pending. A complete generation packet is not a scored evaluation.
 
@@ -21,7 +21,7 @@ are additional generations on the same inputs, not additional test examples.
 ## Reproducing the runs
 
 Use the model and final-adapter revisions in
-[the training status](../config/formal_sft_4058/seed42_run_status.json), and the prepared inputs
+[the training status](../config/training/4058/seed42_run_status.json), and the prepared inputs
 and private manifests from the corresponding run. This repository publishes code and hashes,
 not the model weights, frozen input text, response packets, or condition mappings. The exact
 frozen inputs were rebuilt byte for byte from the pinned evaluation sources and the original
@@ -39,25 +39,25 @@ first worker. Keep evaluation files and `private/` outside Git, and keep the pac
 mapping in separate directories.
 
 ```bash
-python -m src.prepare_slides_eval --source "$source_snapshots" \
+python -m src.evaluation.prepare_slides_eval --source "$source_snapshots" \
   --inventory "$training_inventory" --out "$frozen"
-python -m src.stage_slides_eval_modal "$frozen"
-modal run --detach --env main modal_slides_eval.py
-python -m src.sync_slides_eval_modal "$frozen" "$seed42_blind"
+python -m scripts.modal.stage_slides_eval_modal "$frozen"
+modal run --detach --env main -m scripts.modal.modal_slides_eval
+python -m scripts.modal.sync_slides_eval_modal "$frozen" "$seed42_blind"
 
-python -m src.stage_slides_extra_seeds "$frozen" "$training_inventory" "$extra_seeds" --upload
-modal run --detach --env main modal_slides_extra_seeds.py
-python -m src.sync_slides_extra_seeds "$frozen" "$extra_seeds"
+python -m scripts.modal.stage_slides_extra_seeds "$frozen" "$training_inventory" "$extra_seeds" --upload
+modal run --detach --env main -m scripts.modal.modal_slides_extra_seeds
+python -m scripts.modal.sync_slides_extra_seeds "$frozen" "$extra_seeds"
 
-modal run --detach --env main modal_qwen_official_sampling.py
-python -m src.sync_qwen_official_sampling "$frozen" "$official_sampling"
+modal run --detach --env main -m scripts.modal.modal_qwen_official_sampling
+python -m scripts.modal.sync_qwen_official_sampling "$frozen" "$official_sampling"
 ```
 
-The Qwen cap sensitivity run uses `modal_qwen_core_cap.py` for the trained conditions and
-`modal_qwen_clean_base_cap.py` for the released Base condition. To assemble the separate
+The Qwen cap sensitivity run uses `scripts/modal/modal_qwen_core_cap.py` for the trained conditions and
+`scripts/modal/modal_qwen_clean_base_cap.py` for the released Base condition. To assemble the separate
 packet, place the seed 42 `team-blind/responses_blinded.csv` export and its original
 `formal_inference_integrity.json` in the parent directory of `$qwen_cap`, then run
-`python -m src.qwen_cap_sensitivity --dataset-root "$frozen" --out "$qwen_cap"`. The assembler
+`python -m src.analysis.qwen_cap_sensitivity --dataset-root "$frozen" --out "$qwen_cap"`. The assembler
 selects Base only from the clean engine and keeps any other Base generation out of the
 released packet.
 

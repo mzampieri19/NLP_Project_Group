@@ -10,7 +10,7 @@ import transformers.trainer
 from peft import LoraConfig, get_peft_model
 from transformers import LlamaConfig, LlamaForCausalLM, TrainerCallback, TrainingArguments, set_seed
 
-from src.formal_sft_4058 import (
+from src.training.formal_sft_4058 import (
     EFFECTIVE_BATCH,
     EPOCHS,
     ROWS,
@@ -18,7 +18,7 @@ from src.formal_sft_4058 import (
     collate_rows,
     recorded_trainer_class,
 )
-from src.sft_4058_resume import preserve_epoch_on_skip
+from src.training.sft_4058_resume import preserve_epoch_on_skip
 
 
 class StopAndSave(TrainerCallback):
