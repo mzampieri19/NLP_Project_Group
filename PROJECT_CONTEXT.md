@@ -55,7 +55,7 @@ The repository documentation most relevant to the current data is:
 
 - `docs/PROMPT_GEN.md`: complete training-data generation runbook.
 - `docs/PROMPT_LOG.md`: prompt-development history; currently contains unresolved placeholders.
-- `report/methods.md`: draft training-data methods and statistics.
+- [Reproduction guide](docs/reproduction.md) for data preparation, training, and scoring.
 
 ## Current repository state
 
